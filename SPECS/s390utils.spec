@@ -5,7 +5,7 @@ Name:           s390utils
 Summary:        Utilities and daemons for IBM System/z
 Group:          System Environment/Base
 Version:        1.23.0
-Release:        12%{?dist}
+Release:        12%{?dist}.1
 Epoch:          2
 License:        GPLv2 and GPLv2+ and CPL
 ExclusiveArch:  s390 s390x
@@ -734,6 +734,10 @@ User-space development files for the s390/s390x architecture.
 
 
 %changelog
+* Thu Jul 24 2014 Dan Horák <dan[at]danny.cz> - 2:1.23.0-12.1
+- dbginfo.sh: Add collection of journalctl (#1122635)
+- Resolves: #1122635
+
 * Wed Mar 05 2014 Dan Horák <dan[at]danny.cz> - 2:1.23.0-12
 - udpdate the device_cio_free script for #1054691
 - Resolves: #1054691
