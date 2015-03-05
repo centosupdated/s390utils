@@ -1,11 +1,11 @@
 %define cmsfsver 1.1.8c
-%define vipaver 2.0.4
+%define vipaver 2.1.0
 
 Name:           s390utils
 Summary:        Utilities and daemons for IBM System/z
 Group:          System Environment/Base
 Version:        1.23.0
-Release:        12%{?dist}.1
+Release:        17%{?dist}
 Epoch:          2
 License:        GPLv2 and GPLv2+ and CPL
 ExclusiveArch:  s390 s390x
@@ -39,8 +39,6 @@ Patch2:         s390-tools-1.23.0-hardening.patch
 Patch1000:      cmsfs-1.1.8-warnings.patch
 Patch1001:      cmsfs-1.1.8-kernel26.patch
 Patch1002:      cmsfs-1.1.8-use-detected-filesystem-block-size-on-FBA-devices.patch
-
-Patch2000:      src_vipa-2.0.4-locations.patch
 
 Requires:       s390utils-base = %{epoch}:%{version}-%{release}
 Requires:       s390utils-osasnmpd = %{epoch}:%{version}-%{release}
@@ -79,15 +77,6 @@ pushd cmsfs-%{cmsfsver}
 # use detected filesystem block size (#651012)
 %patch1002 -p1 -b .use-detected-block-size
 popd
-
-#
-# src_vipa
-#
-pushd src_vipa-%{vipaver}
-# fix location of the library
-%patch2000 -p1 -b .locations
-popd
-
 
 # remove --strip from install
 find . -name Makefile | xargs sed -i 's/$(INSTALL) -s/$(INSTALL)/g'
@@ -165,7 +154,7 @@ install -p -m 644 cmsfs-%{cmsfsver}/cmsfsck.8  $RPM_BUILD_ROOT%{_mandir}/man8
 
 # src_vipa
 pushd src_vipa-%{vipaver}
-make install LIBDIR=%{_libdir} SBINDIR=%{_bindir} INSTROOT=$RPM_BUILD_ROOT
+make install LIBDIR=%{_libdir} SBINDIR=%{_bindir} INSTROOT=$RPM_BUILD_ROOT LDCONFIG=/bin/true
 popd
 
 # install usefull headers for devel subpackage
@@ -591,7 +580,17 @@ fi
 License:        GPLv2
 Summary:        S390 ziomon tools
 Group:          Applications/System
-Requires:       perl lsscsi coreutils blktrace >= 1.0.1
+Requires:       blktrace
+Requires:       coreutils
+Requires:       device-mapper-multipath
+Requires:       gawk
+Requires:       grep
+Requires:       lsscsi
+Requires:       procps-ng
+Requires:       rsync
+Requires:       sed
+Requires:       tar
+Requires:       util-linux
 
 %description ziomon
 Tool set to collect data for zfcp performance analysis and report.
@@ -719,6 +718,23 @@ This package contains the CMS file system based on FUSE.
 %{_mandir}/man1/cmsfs-fuse.1*
 
 #
+# *********************** zdsfs package  ***********************
+#
+%package zdsfs
+License:        GPLv2
+Summary:        z/OS data set access based on FUSE
+Group:          System Environment/Base
+BuildRequires:  fuse-devel
+Requires:       fuse
+
+%description zdsfs
+This package contains the z/OS data set access based on FUSE.
+
+%files zdsfs
+%{_bindir}/zdsfs
+%{_mandir}/man1/zdsfs.1*
+
+#
 # *********************** devel package  ***********************
 #
 %package devel
@@ -734,9 +750,37 @@ User-space development files for the s390/s390x architecture.
 
 
 %changelog
-* Thu Jul 24 2014 Dan Horák <dan[at]danny.cz> - 2:1.23.0-12.1
-- dbginfo.sh: Add collection of journalctl (#1122635)
-- Resolves: #1122635
+* Thu Dec 04 2014 Dan Horák <dhorak@redhat.com> - 2:1.23.0-17
+- cpuplugd: allow more than 64 CPUs (#1155717)
+- Resolves: #1155717
+
+* Fri Oct 03 2014 Dan Horák <dhorak@redhat.com> - 2:1.23.0-16
+- dbginfo.sh: Add option to specify directory for data collection (#1148733)
+- dbginfo.sh: Improve data collection for systemd and lsdasd (#1148732)
+- Resolves: #1148732, #1148733
+
+* Fri Sep 05 2014 Dan Horák <dan[at]danny.cz> - 2:1.23.0-15
+- rebase src_vipa to 2.1.0 (#1088514)
+- Resolves: #1088514
+
+* Thu Jul 24 2014 Dan Horák <dan[at]danny.cz> - 2:1.23.0-14
+- qethqoat: buffer overflow (#1101262)
+- Resolves: #1101262
+
+* Wed Jul 23 2014 Dan Horák <dan[at]danny.cz> - 2:1.23.0-13
+- update Requires for s390utils-ziomon subpackage (#1079474)
+- qetharp: limit interface name argument to 15 characters (#1081980)
+- dbginfo.sh: Add collection of journalctl (#1087799)
+- zdsfs: add new tool to allow to access z/OS legacy data directly on the DASD storage devices (#1088515)
+- qethqoat: OSA-Express5S Support (#1088541)
+- lszcrypt: Support EP11 crypto adapters (#1088580)
+- znetconf: Handle removal of offline'd ccwgroup devices (#1094382)
+- lsreipl: Show "fcp" instead of "fcp_dump" for fcp re-IPL target (#1094383)
+- iucvterm: provide ttyrun/iucvtty system instance units (#1098575)
+- lsqeth: put grep regex in quotes (#1107778)
+- zipl: Fix virtblk device detection (#1115980)
+- Resolves: #1079474, #1081980, #1087799, #1088515, #1088541, #1088580, #1094382
+- Resolves: #1094383, #1098575, #1107778, #1115980
 
 * Wed Mar 05 2014 Dan Horák <dan[at]danny.cz> - 2:1.23.0-12
 - udpdate the device_cio_free script for #1054691
