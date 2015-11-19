@@ -5,7 +5,7 @@ Name:           s390utils
 Summary:        Utilities and daemons for IBM System/z
 Group:          System Environment/Base
 Version:        1.23.0
-Release:        17%{?dist}
+Release:        24%{?dist}
 Epoch:          2
 License:        GPLv2 and GPLv2+ and CPL
 ExclusiveArch:  s390 s390x
@@ -116,6 +116,7 @@ make install \
         MANDIR=$RPM_BUILD_ROOT%{_mandir} \
         LIBDIR=${RPM_BUILD_ROOT}/%{_lib} \
         DISTRELEASE=%{release} \
+        SYSTEMDSYSTEMUNITDIR=$RPM_BUILD_ROOT%{_unitdir} \
         V=1
 
 install -p -m 644 zipl/boot/tape0.bin $RPM_BUILD_ROOT/boot/tape0
@@ -207,6 +208,7 @@ Requires(pre):   chkconfig
 Requires(preun): chkconfig
 Requires(preun): initscripts
 BuildRequires:  ncurses-devel
+BuildRequires:  libpfm-devel
 
 
 %description base
@@ -386,10 +388,12 @@ fi
 /sbin/zgetdump
 /sbin/znetconf
 /sbin/dbginfo.sh
+%{_bindir}/lscpumf
 %{_sbindir}/lsluns
 %{_sbindir}/lsmem
 %{_sbindir}/lsreipl
 %{_sbindir}/lsshut
+%{_sbindir}/chcpumf
 %{_sbindir}/chmem
 %{_sbindir}/chreipl
 %{_sbindir}/chshut
@@ -405,10 +409,12 @@ fi
 /lib/s390-tools
 %{_mandir}/man1/dbginfo.sh.1*
 %{_mandir}/man1/zfcpdbf.1*
+%{_mandir}/man1/lscpumf.1*
 %{_mandir}/man4/prandom.4*
 %{_mandir}/man5/zipl.conf.5*
 %{_mandir}/man8/chccwdev.8*
 %{_mandir}/man8/chchp.8*
+%{_mandir}/man8/chcpumf.8*
 %{_mandir}/man8/chmem.8*
 %{_mandir}/man8/chreipl.8*
 %{_mandir}/man8/chshut.8*
@@ -446,6 +452,8 @@ fi
 %{_mandir}/man8/zgetdump.8*
 %{_mandir}/man8/znetconf.8*
 %{_mandir}/man8/zipl.8*
+%dir %{_datadir}/s390-tools/
+%{_datadir}/s390-tools/cpumf/
 
 # Additional Redhat specific stuff
 /boot/tape0
@@ -624,6 +632,7 @@ Requires(pre):  shadow-utils
 Requires(post): grep
 Requires(postun): grep
 BuildRequires:  gettext
+BuildRequires:  systemd
 
 %description iucvterm
 A set of applications to provide terminal access via the z/VM Inter-User
@@ -672,6 +681,8 @@ fi
 %{_mandir}/man7/af_iucv.7*
 %{_mandir}/man8/chiucvallow.8*
 %{_mandir}/man9/hvc_iucv.9*
+%{_unitdir}/iucvtty-login@.service
+%{_unitdir}/ttyrun-getty@.service
 
 #
 # *********************** cmsfs package  ***********************
@@ -735,6 +746,26 @@ This package contains the z/OS data set access based on FUSE.
 %{_mandir}/man1/zdsfs.1*
 
 #
+# *********************** hmcdrvfs package  ***********************
+#
+%package hmcdrvfs
+License:       GPLv2
+Summary:       HMC drive file system based on FUSE
+Group:         System Environment/Base
+BuildRequires: fuse-devel
+Requires:      fuse
+
+%description hmcdrvfs
+This package contains a HMC drive file system based on FUSE and a tool
+to list files and directories.
+
+%files hmcdrvfs
+%{_bindir}/hmcdrvfs
+%{_sbindir}/lshmc
+%{_mandir}/man1/hmcdrvfs.1*
+%{_mandir}/man8/lshmc.8*
+
+#
 # *********************** devel package  ***********************
 #
 %package devel
@@ -750,6 +781,53 @@ User-space development files for the s390/s390x architecture.
 
 
 %changelog
+* Tue Sep 08 2015 Dan Horák <dhorak@redhat.com> - 2:1.23.0-24
+- lsluns: do not scan FCP devices no longer online or in bad state (#1259822)
+- Resolves: #1259822
+
+* Mon Aug 31 2015 Dan Horák <dhorak@redhat.com> - 2:1.23.0-23
+- lszfcp: display of incorrect device types (#1257064)
+- Resolves: #1257064
+
+* Wed Aug 19 2015 Dan Horák <dhorak@redhat.com> - 2:1.23.0-22
+- zipl: Fix IPL from logical volumes (#1250902)
+- Resolves: #1250902
+
+* Tue Jul 28 2015 Dan Horák <dhorak@redhat.com> - 2:1.23.0-21
+- zipl/zfcpdump: Re-add file system based dump (#1247531)
+- Resolves: #1247531
+
+* Tue Jul 28 2015 Dan Horák <dhorak@redhat.com> - 2:1.23.0-20
+- dumpconf: Fix DELAY_MINUTES feature on systemd installations (#1247360)
+- Resolves: #1247360
+
+* Tue Jul 21 2015 Dan Horák <dhorak@redhat.com> - 2:1.23.0-19
+- drop "lsdasd: add path information" (#1243503)
+- Resolves: #1243503
+
+* Thu Jun 25 2015 Dan Horák <dhorak@redhat.com> - 2:1.23.0-18
+- hyptop: Exploit diag 0c data (#1182291)
+- hyptop: Support for SMT (#1182148)
+- zipl: Re-write boot loaders in C (#1182312)
+- zipl: Add MT dump support for zipl dump tools (#1182164)
+- zipl: Add vector register support (#1182162)
+- lszcrypt: Add support for CEX5S crypto adapters (#1182170)
+- s390/perf: add support for the CPU-measurement sampling (#1182188)
+- lsqeth: Add support for switch port attributes (#1182286)
+- fdasd: Add new partition type for IBM GPFS (#1182288)
+- lsdasd: add path information (#1182289)
+- hmcdrvfs: SE/HMC file access (#1182293)
+- dasdstat: avoid inconsistent data due to multiple (#1186408)
+- qethqoat and qetharp: return codes fixed (#1193549)
+- chreipl: virtio_ccw based disks cannot be used (#1193550)
+- dbginfo.sh: Extend data collection for libvirt and multipath (#1211276)
+- dbginfo.sh: Query virtual network settings for VM (#1211283)
+- ziomon/ziorep: fix wrong assumption of 0.0.xxxx busids (#1211979)
+- remove bashism from zfcpconf.sh (#1209447)
+- Resolves: #1182291, #1182148, #1182312, #1182164, #1182162, #1182170
+- Resolves: #1182188, #1182286, #1182288, #1182289, #1182293, #1186408
+- Resolves: #1193549, #1193550, #1211276, #1211283, #1211979, #1209447
+
 * Thu Dec 04 2014 Dan Horák <dhorak@redhat.com> - 2:1.23.0-17
 - cpuplugd: allow more than 64 CPUs (#1155717)
 - Resolves: #1155717
