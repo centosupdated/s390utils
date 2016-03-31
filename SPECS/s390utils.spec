@@ -5,7 +5,7 @@ Name:           s390utils
 Summary:        Utilities and daemons for IBM System/z
 Group:          System Environment/Base
 Version:        1.23.0
-Release:        24%{?dist}
+Release:        24%{?dist}.1
 Epoch:          2
 License:        GPLv2 and GPLv2+ and CPL
 ExclusiveArch:  s390 s390x
@@ -781,6 +781,10 @@ User-space development files for the s390/s390x architecture.
 
 
 %changelog
+* Thu Feb 18 2016 Dan Horák <dhorak@redhat.com> - 2:1.23.0-24.1
+- cpuplugd: load the cmm kernel module on start
+- Resolves: #1309628
+
 * Tue Sep 08 2015 Dan Horák <dhorak@redhat.com> - 2:1.23.0-24
 - lsluns: do not scan FCP devices no longer online or in bad state (#1259822)
 - Resolves: #1259822
