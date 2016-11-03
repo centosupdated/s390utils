@@ -5,7 +5,7 @@ Name:           s390utils
 Summary:        Utilities and daemons for IBM System/z
 Group:          System Environment/Base
 Version:        1.23.0
-Release:        24%{?dist}.1
+Release:        28%{?dist}
 Epoch:          2
 License:        GPLv2 and GPLv2+ and CPL
 ExclusiveArch:  s390 s390x
@@ -781,9 +781,34 @@ User-space development files for the s390/s390x architecture.
 
 
 %changelog
+* Wed Sep 07 2016 Dan Horák <dhorak@redhat.com> - 2:1.23.0-28
+- zipl: Fix installation on multipath target with failed paths (#1373570)
+- Resolves: #1373570
+
+* Thu Jul 21 2016 Dan Horák <dhorak@redhat.com> - 2:1.23.0-27
+- chreipl/virtio: fix chreipl node for virtio-blk disks (#1358528)
+- Resolves: #1358528
+
+* Thu Jun 30 2016 Dan Horák <dhorak@redhat.com> - 2:1.23.0-26
+- zipl/boot: fix failed start subchannel in FBA loader (#1351403)
+- Resolves: #1351403
+
+* Thu May 05 2016 Dan Horák <dhorak@redhat.com> - 2:1.23.0-25
+- cmsfs-fuse: Fix time stamp handling for data sets (#1262935)
+- znetconf: cannot handle that no device is there (#1266121)
+- dbginfo.sh: Extend data collection for Open vSwitch (#1309254)
+- dbginfo.sh: Grant access of collected data only to root user (#1309255)
+- dbginfo.sh: Replace plain text passwords to asterisks (#1309256)
+- dbginfo.sh: Add collection of domain xml files (#1309252)
+- chmem: fix memory block number calculation with memory holes (#1309253)
+- libu2s: Fix busid parsing (#1333121)
+- dbginfo.sh: Extend data collection for network (#1333126)
+- Resolves: #1262935, #1266121, #1309254, #1309255, #1309256, #1309252
+- Resolves: #1309253, #1333121, #1333126
+
 * Thu Feb 18 2016 Dan Horák <dhorak@redhat.com> - 2:1.23.0-24.1
 - cpuplugd: load the cmm kernel module on start
-- Resolves: #1309628
+- Resolves: #1291892
 
 * Tue Sep 08 2015 Dan Horák <dhorak@redhat.com> - 2:1.23.0-24
 - lsluns: do not scan FCP devices no longer online or in bad state (#1259822)

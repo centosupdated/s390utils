@@ -1,7 +1,7 @@
 From 9b225fac81186176075f673dfe5cf8e373b2068a Mon Sep 17 00:00:00 2001
 From: Dan Horak <dan@danny.cz>
 Date: Sun, 20 Jul 2008 09:24:05 +0200
-Subject: [PATCH 01/48] s390-tools-1.5.3-zipl-zfcpdump-2
+Subject: [PATCH 01/60] s390-tools-1.5.3-zipl-zfcpdump-2
 
 ---
  common.mak | 4 ++--
@@ -23,13 +23,13 @@ index 44adc6e..4373da5 100644
  export ZFCPDUMP_DIR ZFCPDUMP_IMAGE ZFCPDUMP_RD
  
 -- 
-2.4.3
+2.7.4
 
 
 From a3d9221076f9eb7cc8434baac71327f786351c63 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 23 Apr 2009 11:46:01 +0200
-Subject: [PATCH 02/48] s390-tools-1.8.1-fdasd-su
+Subject: [PATCH 02/60] s390-tools-1.8.1-fdasd-su
 
 ---
  fdasd/fdasd.c | 10 ++++++----
@@ -57,13 +57,13 @@ index ba22475..f2ac417 100644
  
  		if (anc->verbose) printf("disk layout check   : ok\n");
 -- 
-2.4.3
+2.7.4
 
 
 From d13c754f68ea838a47b8125006b9b493cfbbb7f4 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 21 Aug 2013 12:13:30 +0200
-Subject: [PATCH 03/48] dbginfo.sh: Avoiding exclusion list for pipes in sysfs
+Subject: [PATCH 03/60] dbginfo.sh: Avoiding exclusion list for pipes in sysfs
 
 Description:  dbginfo.sh: Avoiding exclusion list for pipes in sysfs
 Symptom:      The dbginfo.sh script hangs
@@ -127,13 +127,13 @@ index 6d07132..0ada40b 100755
  	touch "${WORKDIR_BASE}${SCRIPTNAME}".lock
      fi
 -- 
-2.4.3
+2.7.4
 
 
 From 7d540e7f40c731092ac655d1d38af7d69ceee706 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 21 Aug 2013 12:13:58 +0200
-Subject: [PATCH 04/48] zipl: Fix zipl "--force" option for DASD multi-volume
+Subject: [PATCH 04/60] zipl: Fix zipl "--force" option for DASD multi-volume
  dump
 
 Description:  zipl: Fix zipl "--force" option for DASD multi-volume dump
@@ -178,13 +178,13 @@ index f1cec78..529d6b3 100644
  .Lmem_upper_limit:
  	.long 0xffffffff,0xffffffff           # can be used for memsize=xxx
 -- 
-2.4.3
+2.7.4
 
 
 From 21caf0d0dc05c5e950f369f72027a203a7d3e772 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Tue, 5 Nov 2013 12:23:18 +0100
-Subject: [PATCH 05/48] zipl: Use "possible_cpus" kernel parameter
+Subject: [PATCH 05/60] zipl: Use "possible_cpus" kernel parameter
 
 Description:  zipl: Use "possible_cpus" kernel parameter
 Symptom:      The zfcpdump system might run out-of memory.
@@ -218,13 +218,13 @@ index cc2ed16..68dffe1 100644
  	return result;
  }
 -- 
-2.4.3
+2.7.4
 
 
 From d3792e20601152ac2deea8d592b9fc176590ec5f Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Tue, 19 Nov 2013 18:02:03 +0100
-Subject: [PATCH 06/48] dbginfo.sh: enhancements for script execution and man
+Subject: [PATCH 06/60] dbginfo.sh: enhancements for script execution and man
  page
 
 Description:  dbginfo.sh: enhancements for script execution and man page
@@ -780,13 +780,13 @@ index cdef849..c0975cc 100644
  Run the script with root authority.
  .br
 -- 
-2.4.3
+2.7.4
 
 
 From 31cd858e82efd289c4ea8ea4801346746aefcd2c Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Tue, 19 Nov 2013 18:02:35 +0100
-Subject: [PATCH 07/48] dbginfo.sh: avoid double data collection
+Subject: [PATCH 07/60] dbginfo.sh: avoid double data collection
 
 Description:  dbginfo.sh: avoid double data collection
 Symptom:      Execution of dbginfo.sh fails with 'no space left on device'
@@ -828,13 +828,13 @@ index 9b64076..e83774b 100755
  
  ########################################
 -- 
-2.4.3
+2.7.4
 
 
 From 4009f4a16c96f7fee65d77de112ef61109fdc0bb Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 15 Jan 2014 15:08:29 +0100
-Subject: [PATCH 08/48] zipl: fix segmentation fault in automenu array
+Subject: [PATCH 08/60] zipl: fix segmentation fault in automenu array
 
 Description:  zipl: fix segmentation fault in automenu array
 Symptom:      Building an automenu with a large number of entries may
@@ -871,13 +871,13 @@ index 597b01c..c357418 100644
  	new_scan = misc_malloc(size);
  	if (!new_scan)
 -- 
-2.4.3
+2.7.4
 
 
 From 5eca8bced9faf6a15bdb7a0c43b53b6817a53473 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 29 Jan 2014 10:37:03 +0100
-Subject: [PATCH 09/48] zipl: Fix zfcpdump "struct job_ipl_data" initialization
+Subject: [PATCH 09/60] zipl: Fix zfcpdump "struct job_ipl_data" initialization
 
 Description:  zipl: Fix zfcpdump "struct job_ipl_data" initialization
 Symptom:      When zfcpdump starts, dump fails and the following error
@@ -913,13 +913,13 @@ index 68dffe1..d573eda 100644
  	ipl.image_addr = dump_fs->image_addr;
  	ipl.ramdisk = dump_fs->ramdisk;
 -- 
-2.4.3
+2.7.4
 
 
 From 89e147e16348335cdfe6438e43171e7848e94dce Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 3 Feb 2014 09:55:38 +0100
-Subject: [PATCH 10/48] znetconf,lsqeth: Allow for 16-char network interface
+Subject: [PATCH 10/60] znetconf,lsqeth: Allow for 16-char network interface
  name
 
 Description:  znetconf,lsqeth: Allow for 16-char network interface names
@@ -985,13 +985,13 @@ index 73bbe32..87c881b 100755
  	then
  		printf "$LIST_FORMAT_STRING" "Device IDs" "Type" \
 -- 
-2.4.3
+2.7.4
 
 
 From 78560f75fa2ce043ff63647cc1618f69251dbbf7 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 10 Feb 2014 10:20:51 +0100
-Subject: [PATCH 11/48] znetconf: Allow for 16-char network interface names
+Subject: [PATCH 11/60] znetconf: Allow for 16-char network interface names
 
 Description:  znetconf: Allow for 16-char network interface names
 Symptom:      In the output of `znetconf -r/R` interface name is truncated.
@@ -1028,13 +1028,13 @@ index 87c881b..09f0904 100755
  	return 0
  }
 -- 
-2.4.3
+2.7.4
 
 
 From 883724cff09a02a19268a47102816e161a4b01af Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 10 Feb 2014 10:21:23 +0100
-Subject: [PATCH 12/48] qetharp: Allow for 16-char network interface names
+Subject: [PATCH 12/60] qetharp: Allow for 16-char network interface names
 
 Description:  qetharp: Allow for 16-char network interface names
 Symptom:      In the output of `qetharp -p` interface name is truncated.
@@ -1088,13 +1088,13 @@ index 58debdc..5eccda3 100644
  			(flags==OSA_TR_FLAGS)? "tr":"n/a",
  			opin->dev_name);
 -- 
-2.4.3
+2.7.4
 
 
 From e7c5ab26f13a84df52c6cd772eb80d1d44c7db49 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 23 Jul 2014 14:45:08 +0200
-Subject: [PATCH 13/48] qetharp: limit interface name argument to 15 characters
+Subject: [PATCH 13/60] qetharp: limit interface name argument to 15 characters
 
 Description:  qetharp: limit interface name argument to 15 characters
 Symptom:      when given interface name argument 16 characters long,
@@ -1135,13 +1135,13 @@ index 5eccda3..c7126cf 100644
  		return -1;
  	}
 -- 
-2.4.3
+2.7.4
 
 
 From 2e0a9e2e947035334264de9ada288ae3daad4779 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 23 Jul 2014 14:45:46 +0200
-Subject: [PATCH 14/48] dbginfo.sh: Add collection of journalctl
+Subject: [PATCH 14/60] dbginfo.sh: Add collection of journalctl
 
 Description:  dbginfo.sh: Add collection of journalctl
 Symptom:      * Incomplete data collection. Specifically, the journalctl is
@@ -1682,13 +1682,13 @@ index e83774b..b290202 100755
  pr_log_stdout ""
  
 -- 
-2.4.3
+2.7.4
 
 
 From faee7005cdb796752c7e98855f237c2dd815b8e3 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 23 Jul 2014 14:47:06 +0200
-Subject: [PATCH 15/48] zdsfs: backport of prerequisite util_list cleanup
+Subject: [PATCH 15/60] zdsfs: backport of prerequisite util_list cleanup
 
 Summary:     zdsfs: backport of prerequisite util_list cleanup
 Description: The zdsfs implementation uses the s390-tools common code list
@@ -2407,13 +2407,13 @@ index e068a02..d0060be 100644
  	l.dump.size = MAX(l.dump.size, dfo_chunk->end + 1);
  }
 -- 
-2.4.3
+2.7.4
 
 
 From 4153f8fe9846e32e92e2d1a23b64c81835d4c60c Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 23 Jul 2014 14:59:04 +0200
-Subject: [PATCH 16/48] zdsfs: add new tool to access z/OS data sets
+Subject: [PATCH 16/60] zdsfs: add new tool to access z/OS data sets
 
 Summary:     zdsfs: add new tool to access z/OS data sets
 Description: This feature introduces the new tool zdsfs, which is a FUSE file
@@ -10235,13 +10235,13 @@ index 0000000..0fe921a
 +	return rc;
 +}
 -- 
-2.4.3
+2.7.4
 
 
 From 3695fd9337d142046c0dd03793ac25c84b6a5b15 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 23 Jul 2014 14:59:54 +0200
-Subject: [PATCH 17/48] qethqoat: OSA-Express5S Support
+Subject: [PATCH 17/60] qethqoat: OSA-Express5S Support
 
 Summary:     qethqoat: OSA-Express5S Support
 Description: Add support for OSA-Express5s cards.
@@ -10277,13 +10277,13 @@ index 221c474..8e9ee8b 100644
  #define OAT_PORT_SPEED_UNKNOWN      0x00
  #define OAT_PORT_SPEED_10mbs_half   0x01
 -- 
-2.4.3
+2.7.4
 
 
 From 483b24d1ee7e4231f0e92b4d8a5b276dc41ec3df Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 23 Jul 2014 15:00:32 +0200
-Subject: [PATCH 18/48] lszcrypt: Support EP11 crypto adapters
+Subject: [PATCH 18/60] lszcrypt: Support EP11 crypto adapters
 
 Summary:    lszcrypt: Support EP11 crypto adapters
 Description: This feature extends the lszcrypt command by a new capability
@@ -10344,13 +10344,13 @@ index e8ca6ce..3b9c122 100644
 -Felix Beck <felix.beck@de.ibm.com>.
 -.fi
 -- 
-2.4.3
+2.7.4
 
 
 From 259ad6e825da6a18ef7c1a7ba1117c3a39d09736 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 23 Jul 2014 15:01:04 +0200
-Subject: [PATCH 19/48] znetconf: Handle removal of offline'd ccwgroup devices
+Subject: [PATCH 19/60] znetconf: Handle removal of offline'd ccwgroup devices
 
 Description:  znetconf: Handle removal of offline'd ccwgroup devices
 Symptom:      "znetconf -r" does not remove ccwgroup device
@@ -10416,13 +10416,13 @@ index 09f0904..383236d 100755
  		print_error "$ONLINE_FILE does not exist."
  		return 2
 -- 
-2.4.3
+2.7.4
 
 
 From 8f8926ff0e84f024788eed10eca42391dc0f0936 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 23 Jul 2014 15:01:43 +0200
-Subject: [PATCH 20/48] lsreipl: Show "fcp" instead of "fcp_dump" for fcp
+Subject: [PATCH 20/60] lsreipl: Show "fcp" instead of "fcp_dump" for fcp
  re-IPL target
 
 Description:  lsreipl: Show "fcp" instead of "fcp_dump" for fcp re-IPL target
@@ -10459,13 +10459,13 @@ index 4daac82..39fc892 100644
  		print_fcp(l.ipl_set, 1);
  	else if (strcmp(reipl_type_str, "ccw") == 0)
 -- 
-2.4.3
+2.7.4
 
 
 From 401ff485af52aea17a41879573963d3bfcd7cd5a Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 23 Jul 2014 15:04:28 +0200
-Subject: [PATCH 21/48] iucvterm: provide ttyrun/iucvtty system instance units
+Subject: [PATCH 21/60] iucvterm: provide ttyrun/iucvtty system instance units
 
 Description:  iucvterm: provide ttyrun/iucvtty system instance units
 Symptom:      The /etc/inittab can no longer be used to configure ttyrun
@@ -10646,13 +10646,13 @@ index 0000000..8a979b0
 +[Install]
 +WantedBy=getty.target
 -- 
-2.4.3
+2.7.4
 
 
 From c7c67510fff9a980131e038180075f74ceb6a42a Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 23 Jul 2014 15:05:07 +0200
-Subject: [PATCH 22/48] lsqeth: put grep regex in quotes
+Subject: [PATCH 22/60] lsqeth: put grep regex in quotes
 
 Description:  lsqeth: put grep regex in quotes
 Symptom:      `lsqeth` output depends on the presence of '?' file
@@ -10682,13 +10682,13 @@ index bcd6277..7845c68 100755
  
  device_list_temp="`ls $interface_dir`"
 -- 
-2.4.3
+2.7.4
 
 
 From d49bebf2f51c4cf10330ff08ace1d08ea235ed3b Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 23 Jul 2014 15:05:58 +0200
-Subject: [PATCH 23/48] zipl: Fix virtblk device detection
+Subject: [PATCH 23/60] zipl: Fix virtblk device detection
 
 Description:  zipl: Fix virtblk device detection
 Symptom:      SCSI backed virtblk devices are recognized as FBA
@@ -10720,13 +10720,13 @@ index 804300f..a8db97f 100644
  		data->type = disk_type_scsi;
  		data->partnum = stats->st_rdev & SCSI_PARTN_MASK;
 -- 
-2.4.3
+2.7.4
 
 
 From 4f1b5f1d87d36f4418629835f81d20b6fc85a315 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 24 Jul 2014 09:53:14 +0200
-Subject: [PATCH 24/48] qethqoat: buffer overflow
+Subject: [PATCH 24/60] qethqoat: buffer overflow
 
 Description:  qethqoat: buffer overflow
 Symptom:      If too long string is passed as the interface name to the
@@ -10771,13 +10771,13 @@ index 6185da9..3029441 100644
  	ifr.ifr_ifru.ifru_data = (void *)&oat_data;
  
 -- 
-2.4.3
+2.7.4
 
 
 From 2fe663dc725cc225638b165a6bbfcf94805f9d60 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Fri, 3 Oct 2014 10:39:00 +0200
-Subject: [PATCH 25/48] dbginfo.sh: Add option to specify directory for data
+Subject: [PATCH 25/60] dbginfo.sh: Add option to specify directory for data
  collection
 
 Description:  dbginfo.sh: Add option to specify directory for data collection
@@ -11138,13 +11138,13 @@ index c0975cc..bd2b09b 100644
  Run the script with root authority.
  .br
 -- 
-2.4.3
+2.7.4
 
 
 From 71073da18298010780834af7d964b507e42db87a Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Fri, 3 Oct 2014 10:39:30 +0200
-Subject: [PATCH 26/48] dbginfo.sh: Improve data collection for systemd and
+Subject: [PATCH 26/60] dbginfo.sh: Improve data collection for systemd and
  lsdasd
 
 Description:  dbginfo.sh: Improve data collection for systemd and lsdasd
@@ -11191,13 +11191,13 @@ index 64fa622..4cb9f3f 100755
  
  ########################################
 -- 
-2.4.3
+2.7.4
 
 
 From f2544e24b74251617f0c3f4200af7e7303612adb Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 4 Dec 2014 10:47:49 +0100
-Subject: [PATCH 27/48] cpuplugd: allow more than 64 CPUs
+Subject: [PATCH 27/60] cpuplugd: allow more than 64 CPUs
 
 Description:  cpuplugd: allow more than 64 CPUs
 Symptom:      If more than 64 CPUs are present, they will be mostly ignored,
@@ -11315,13 +11315,13 @@ index a786607..243ca4d 100644
  #define PIDFILE		"/var/run/cpuplugd.pid"
  #define LOCKFILE	"/var/lock/cpuplugd.lock"
 -- 
-2.4.3
+2.7.4
 
 
 From 85efd4983d15bb71cbd5f5729792c3ee0a5ba0d3 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 10:34:38 +0200
-Subject: [PATCH 28/48] hyptop: Exploit diag 0c data
+Subject: [PATCH 28/60] hyptop: Exploit diag 0c data
 
 Summary:     hyptop: Exploit diag 0c data
 Description: The hyptop tool now reads the binary debugfs file
@@ -12351,13 +12351,13 @@ index 79eb092..686f152 100644
  }
  
 -- 
-2.4.3
+2.7.4
 
 
 From 723c3a67338212cdb8288a06b993d664785bce0c Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 10:35:22 +0200
-Subject: [PATCH 29/48] hyptop: Support for SMT
+Subject: [PATCH 29/60] hyptop: Support for SMT
 
 Summary:     hyptop: Support for SMT (SMT base support)
 Description: Add the following new fields to hyptop:
@@ -12907,109 +12907,108 @@ index bd0d511..7a32556 100644
  }
  
 -- 
-2.4.3
+2.7.4
 
 
 From ff0235be30e3d417b68ebd43cd911feced035817 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 10:42:24 +0200
-Subject: [PATCH 30/48] zipl: Re-write boot loaders in C
+Subject: [PATCH 30/60] zipl: Re-write boot loaders in C
 
 Summary:     zipl: Re-write boot loaders in C
 Description: Convert the zipl bootloader and dumper from assembler to
              C programming language for better serviceability.
 ---
- include/util_part.h                |   17 +
- include/util_proc.h                |   35 +
- include/zt_common.h                |    3 +
- libutil/Makefile                   |    4 +-
- libutil/util_part.c                |  284 ++++++++
- libutil/util_proc.c                |  394 ++++++++++
- zdump/df_s390.h                    |   56 +-
- zdump/dfi_s390mv.c                 |    9 +-
- zdump/dt.c                         |   13 +-
- zdump/dt_s390sv.c                  |    6 +-
- zipl/boot/Makefile                 |  103 ++-
- zipl/boot/cio.c                    |  273 +++++++
- zipl/boot/cio.h                    |  145 ++++
- zipl/boot/common.S                 |  400 -----------
- zipl/boot/dumpcommon.S             | 1383 ------------------------------------
- zipl/boot/eckd.h                   |   42 ++
- zipl/boot/eckd0_cdl.S              |    4 +-
- zipl/boot/eckd0_ldl.S              |    4 +-
- zipl/boot/eckd1b.S                 |   56 ++
- zipl/boot/eckd2.S                  |  134 ----
- zipl/boot/eckd2.c                  |   97 +++
- zipl/boot/eckd2dump.S              |  768 --------------------
- zipl/boot/eckd2dump.c              |  200 ++++++
- zipl/boot/eckd2dump.h              |   49 ++
- zipl/boot/eckd2dump_mv.c           |  206 ++++++
- zipl/boot/eckd2dump_sv.c           |   83 +++
- zipl/boot/eckd2mvdump.S            |  594 ----------------
- zipl/boot/entry.S                  |   18 +
- zipl/boot/error.h                  |   17 +-
- zipl/boot/fba.h                    |   56 ++
- zipl/boot/fba0.S                   |    4 +-
- zipl/boot/fba1b.S                  |   28 +-
- zipl/boot/fba2.S                   |  136 ----
- zipl/boot/fba2.c                   |  122 ++++
- zipl/boot/fba2dump.S               |  557 ---------------
- zipl/boot/fba2dump.c               |  186 +++++
- zipl/boot/head.S                   |   27 +
- zipl/boot/kdump.S                  |  336 ---------
- zipl/boot/kdump.c                  |   37 +
- zipl/boot/kdump.h                  |   43 ++
- zipl/boot/kdump2.c                 |   46 ++
- zipl/boot/kdump3.c                 |  108 +++
- zipl/boot/libc.c                   |  380 ++++++++++
- zipl/boot/libc.h                   |  103 +++
- zipl/boot/menu.S                   |  640 -----------------
- zipl/boot/menu.c                   |  194 +++++
- zipl/boot/menu.h                   |   41 ++
- zipl/boot/s390.h                   |  372 ++++++++++
- zipl/boot/sclp.S                   |  907 -----------------------
- zipl/boot/sclp.c                   |  361 ++++++++++
- zipl/boot/sclp.h                   |  156 ++++
- zipl/boot/sclp_stage3.c            |  163 +++++
- zipl/boot/sclp_stage3.h            |   52 ++
- zipl/boot/stage2.c                 |  137 ++++
- zipl/boot/stage2.h                 |   76 ++
- zipl/boot/stage2.lds               |   61 ++
- zipl/boot/stage2dump.c             |  300 ++++++++
- zipl/boot/stage2dump.h             |  127 ++++
- zipl/boot/stage3.S                 |  229 ------
- zipl/boot/stage3.c                 |  298 ++++++++
- zipl/boot/stage3.h                 |   38 +
- zipl/boot/stage3.lds               |   45 ++
- zipl/boot/tape0.S                  |   22 +-
- zipl/boot/tape2dump.c              |  214 ++++++
- zipl/boot/tapedump.S               |  875 -----------------------
- zipl/include/boot.h                |   44 +-
- zipl/include/bootmap.h             |    1 +
- zipl/include/disk.h                |    6 +-
- zipl/include/install.h             |    2 +
- zipl/include/job.h                 |   28 +-
- zipl/include/misc.h                |    3 +
- zipl/include/proc.h                |   37 -
- zipl/include/zipl.h                |   14 +-
- zipl/man/zipl.8                    |   36 +-
- zipl/man/zipl.conf.5               |   30 +-
- zipl/src/Makefile                  |   22 +-
- zipl/src/boot.c                    |   38 +-
- zipl/src/bootmap.c                 |  190 +++--
- zipl/src/disk.c                    |  103 ++-
- zipl/src/install.c                 |   56 +-
- zipl/src/job.c                     |  160 +----
- zipl/src/misc.c                    |   32 +
- zipl/src/proc.c                    |  331 ---------
- zipl/src/scan.c                    |    5 +-
- zipl/src/zipl.c                    |   43 +-
- zipl/src/zipl_helper.device-mapper |   28 +-
- 86 files changed, 6324 insertions(+), 7759 deletions(-)
+ include/util_part.h                    |   17 +
+ include/util_proc.h                    |   35 +
+ include/zt_common.h                    |    3 +
+ libutil/Makefile                       |    4 +-
+ libutil/util_part.c                    |  284 +++++++
+ zipl/src/proc.c => libutil/util_proc.c |  127 ++-
+ zdump/df_s390.h                        |   56 +-
+ zdump/dfi_s390mv.c                     |    9 +-
+ zdump/dt.c                             |   13 +-
+ zdump/dt_s390sv.c                      |    6 +-
+ zipl/boot/Makefile                     |  103 ++-
+ zipl/boot/cio.c                        |  273 +++++++
+ zipl/boot/cio.h                        |  145 ++++
+ zipl/boot/common.S                     |  400 ---------
+ zipl/boot/dumpcommon.S                 | 1383 --------------------------------
+ zipl/boot/eckd.h                       |   42 +
+ zipl/boot/eckd0_cdl.S                  |    4 +-
+ zipl/boot/eckd0_ldl.S                  |    4 +-
+ zipl/boot/eckd1b.S                     |   56 ++
+ zipl/boot/eckd2.S                      |  134 ----
+ zipl/boot/eckd2.c                      |   97 +++
+ zipl/boot/eckd2dump.S                  |  768 ------------------
+ zipl/boot/eckd2dump.c                  |  200 +++++
+ zipl/boot/eckd2dump.h                  |   49 ++
+ zipl/boot/eckd2dump_mv.c               |  206 +++++
+ zipl/boot/eckd2dump_sv.c               |   83 ++
+ zipl/boot/eckd2mvdump.S                |  594 --------------
+ zipl/boot/entry.S                      |   18 +
+ zipl/boot/error.h                      |   17 +-
+ zipl/boot/fba.h                        |   56 ++
+ zipl/boot/fba0.S                       |    4 +-
+ zipl/boot/fba1b.S                      |   28 +-
+ zipl/boot/fba2.S                       |  136 ----
+ zipl/boot/fba2.c                       |  122 +++
+ zipl/boot/fba2dump.S                   |  557 -------------
+ zipl/boot/fba2dump.c                   |  186 +++++
+ zipl/boot/head.S                       |   27 +
+ zipl/boot/kdump.S                      |  336 --------
+ zipl/boot/kdump.c                      |   37 +
+ zipl/boot/kdump.h                      |   43 +
+ zipl/boot/kdump2.c                     |   46 ++
+ zipl/boot/kdump3.c                     |  108 +++
+ zipl/boot/libc.c                       |  380 +++++++++
+ zipl/boot/libc.h                       |  103 +++
+ zipl/boot/menu.S                       |  640 ---------------
+ zipl/boot/menu.c                       |  194 +++++
+ zipl/boot/menu.h                       |   41 +
+ zipl/boot/s390.h                       |  372 +++++++++
+ zipl/boot/sclp.S                       |  907 ---------------------
+ zipl/boot/sclp.c                       |  361 +++++++++
+ zipl/boot/sclp.h                       |  156 ++++
+ zipl/boot/sclp_stage3.c                |  163 ++++
+ zipl/boot/sclp_stage3.h                |   52 ++
+ zipl/boot/stage2.c                     |  137 ++++
+ zipl/boot/stage2.h                     |   76 ++
+ zipl/boot/stage2.lds                   |   61 ++
+ zipl/boot/stage2dump.c                 |  300 +++++++
+ zipl/boot/stage2dump.h                 |  127 +++
+ zipl/boot/stage3.S                     |  229 ------
+ zipl/boot/stage3.c                     |  298 +++++++
+ zipl/boot/stage3.h                     |   38 +
+ zipl/boot/stage3.lds                   |   45 ++
+ zipl/boot/tape0.S                      |   22 +-
+ zipl/boot/tape2dump.c                  |  214 +++++
+ zipl/boot/tapedump.S                   |  875 --------------------
+ zipl/include/boot.h                    |   44 +-
+ zipl/include/bootmap.h                 |    1 +
+ zipl/include/disk.h                    |    6 +-
+ zipl/include/install.h                 |    2 +
+ zipl/include/job.h                     |   28 +-
+ zipl/include/misc.h                    |    3 +
+ zipl/include/proc.h                    |   37 -
+ zipl/include/zipl.h                    |   14 +-
+ zipl/man/zipl.8                        |   36 +-
+ zipl/man/zipl.conf.5                   |   30 +-
+ zipl/src/Makefile                      |   22 +-
+ zipl/src/boot.c                        |   38 +-
+ zipl/src/bootmap.c                     |  190 +++--
+ zipl/src/disk.c                        |  103 ++-
+ zipl/src/install.c                     |   56 +-
+ zipl/src/job.c                         |  160 +---
+ zipl/src/misc.c                        |   32 +
+ zipl/src/scan.c                        |    5 +-
+ zipl/src/zipl.c                        |   43 +-
+ zipl/src/zipl_helper.device-mapper     |   28 +-
+ 85 files changed, 6025 insertions(+), 7460 deletions(-)
  create mode 100644 include/util_part.h
  create mode 100644 include/util_proc.h
  create mode 100644 libutil/util_part.c
- create mode 100644 libutil/util_proc.c
+ rename zipl/src/proc.c => libutil/util_proc.c (67%)
  create mode 100644 zipl/boot/cio.c
  create mode 100644 zipl/boot/cio.h
  delete mode 100644 zipl/boot/common.S
@@ -13058,7 +13057,6 @@ Description: Convert the zipl bootloader and dumper from assembler to
  create mode 100644 zipl/boot/tape2dump.c
  delete mode 100644 zipl/boot/tapedump.S
  delete mode 100644 zipl/include/proc.h
- delete mode 100644 zipl/src/proc.c
 
 diff --git a/include/util_part.h b/include/util_part.h
 new file mode 100644
@@ -13446,40 +13444,40 @@ index 0000000..659c7e3
 +	close(fh);
 +	return rc;
 +}
-diff --git a/libutil/util_proc.c b/libutil/util_proc.c
-new file mode 100644
-index 0000000..31afba0
---- /dev/null
+diff --git a/zipl/src/proc.c b/libutil/util_proc.c
+similarity index 67%
+rename from zipl/src/proc.c
+rename to libutil/util_proc.c
+index 8716368..31afba0 100644
+--- a/zipl/src/proc.c
 +++ b/libutil/util_proc.c
-@@ -0,0 +1,394 @@
-+/*
-+ * s390-tools/zipl/src/proc.c
-+ *   Scanner for the /proc/ files
-+ *
-+ * Copyright IBM Corp. 2001, 2007.
-+ *
-+ * Author(s): Peter Oberparleiter <Peter.Oberparleiter@de.ibm.com>
-+ */
-+
+@@ -7,7 +7,7 @@
+  * Author(s): Peter Oberparleiter <Peter.Oberparleiter@de.ibm.com>
+  */
+ 
+-#include "proc.h"
 +#include "util_proc.h"
-+
-+#include <stdlib.h>
-+#include <stdio.h>
-+#include <unistd.h>
-+#include <fcntl.h>
-+#include <string.h>
-+#include <sys/stat.h>
-+#include <sys/sysmacros.h>
-+
+ 
+ #include <stdlib.h>
+ #include <stdio.h>
+@@ -17,26 +17,87 @@
+ #include <sys/stat.h>
+ #include <sys/sysmacros.h>
+ 
+-#include "misc.h"
+-
+-static const char proc_part_filename[] = "/proc/partitions";
+-static const char proc_dev_filename[] = "/proc/devices";
 +static const char util_proc_part_filename[] = "/proc/partitions";
 +static const char util_proc_dev_filename[] = "/proc/devices";
-+
-+struct file_buffer {
+ 
+ struct file_buffer {
+-	char* buffer;
 +	char *buffer;
-+	off_t pos;
-+	size_t length;
-+};
-+
+ 	off_t pos;
+ 	size_t length;
+ };
+ 
 +#define INITIAL_FILE_BUFFER_SIZE	1024
 +
 +/* Read file into buffer without querying its size (necessary for reading files
@@ -13542,310 +13540,208 @@ index 0000000..31afba0
 +		*size = count;
 +	return 0;
 +}
-+
-+/* Get the contents of a file and fill in the respective fields of
-+ * FILE. Return 0 on success, non-zero otherwise. */
-+static int
+ 
+ /* Get the contents of a file and fill in the respective fields of
+  * FILE. Return 0 on success, non-zero otherwise. */
+ static int
+-get_file_buffer(struct file_buffer* file, const char *filename)
 +get_file_buffer(struct file_buffer *file, const char *filename)
-+{
-+	int rc;
-+
+ {
+ 	int rc;
+ 
+-	rc = misc_read_special_file(filename, &file->buffer, &file->length, 0);
 +	rc = util_proc_read_special_file(filename, &file->buffer,
 +					 &file->length, 0);
-+	file->pos = 0;
-+	return rc;
-+}
-+
-+
-+/* Free resources allocated for file buffer identified by
-+ * FILE. */
-+static void
+ 	file->pos = 0;
+ 	return rc;
+ }
+@@ -45,7 +106,7 @@ get_file_buffer(struct file_buffer* file, const char *filename)
+ /* Free resources allocated for file buffer identified by
+  * FILE. */
+ static void
+-free_file_buffer(struct file_buffer* file)
 +free_file_buffer(struct file_buffer *file)
-+{
-+	if (file->buffer != NULL) {
-+		free(file->buffer);
-+		file->buffer = NULL;
-+		file->pos = 0;
-+		file->length = 0;
-+	}
-+}
-+
-+
-+/* Return character at current FILE buffer position or EOF if at end of
-+ * file. */
-+static int
+ {
+ 	if (file->buffer != NULL) {
+ 		free(file->buffer);
+@@ -59,7 +120,7 @@ free_file_buffer(struct file_buffer* file)
+ /* Return character at current FILE buffer position or EOF if at end of
+  * file. */
+ static int
+-current_char(struct file_buffer* file)
 +current_char(struct file_buffer *file)
-+{
-+	if (file->buffer != NULL)
-+		if (file->pos < (off_t) file->length)
-+			return file->buffer[file->pos];
-+	return EOF;
-+}
-+
-+
-+/* Advance the current file pointer of file buffer FILE until the current
-+ * character is no longer a whitespace or until the end of line or file is
-+ * reached. Return 0 if at least one whitespace character was encountered,
-+ * non-zero otherwise. */
-+static int
+ {
+ 	if (file->buffer != NULL)
+ 		if (file->pos < (off_t) file->length)
+@@ -73,7 +134,7 @@ current_char(struct file_buffer* file)
+  * reached. Return 0 if at least one whitespace character was encountered,
+  * non-zero otherwise. */
+ static int
+-skip_whitespaces(struct file_buffer* file)
 +skip_whitespaces(struct file_buffer *file)
-+{
-+	int rc;
-+
-+	rc = -1;
-+	while ((current_char(file) != '\n') && isspace(current_char(file))) {
-+		rc = 0;
-+		file->pos++;
-+	}
-+	return rc;
-+}
-+
-+
-+/* Scan a positive integer number at the current position of file buffer FILE
-+ * and advance the position respectively. Upon success, return zero and set
-+ * NUMBER to contain the scanned number. Return non-zero otherwise. */
-+static int
+ {
+ 	int rc;
+ 
+@@ -90,12 +151,12 @@ skip_whitespaces(struct file_buffer* file)
+  * and advance the position respectively. Upon success, return zero and set
+  * NUMBER to contain the scanned number. Return non-zero otherwise. */
+ static int
+-scan_number(struct file_buffer* file, size_t* number)
 +scan_number(struct file_buffer *file, size_t *number)
-+{
-+	int rc;
-+	size_t old_number;
-+
+ {
+ 	int rc;
+ 	size_t old_number;
+ 
+-	*number=0;
 +	*number = 0;
-+	rc = -1;
-+	while (isdigit(current_char(file))) {
-+		rc = 0;
-+		old_number = *number;
-+		*number = *number * 10 + current_char(file) - '0';
-+		/* Check for overflow */
-+		if (old_number > *number) {
-+			rc = -1;
-+			break;
-+		}
-+		file->pos++;
-+	}
-+	return rc;
-+}
-+
-+
-+/* Scan a device node name at the current position of file buffer FILE and
-+ * advance the position respectively. Upon success, return zero and set
-+ * NAME to contain a copy of the scanned name. Return non-zero otherwise. */
-+static int
+ 	rc = -1;
+ 	while (isdigit(current_char(file))) {
+ 		rc = 0;
+@@ -116,7 +177,7 @@ scan_number(struct file_buffer* file, size_t* number)
+  * advance the position respectively. Upon success, return zero and set
+  * NAME to contain a copy of the scanned name. Return non-zero otherwise. */
+ static int
+-scan_name(struct file_buffer* file, char** name)
 +scan_name(struct file_buffer *file, char **name)
-+{
-+	off_t start_pos;
-+
-+	start_pos = file->pos;
-+	while (!isspace(current_char(file)) &&
-+	       (current_char(file) != EOF))
-+			file->pos++;
-+	if (file->pos > start_pos) {
-+		*name = (char *) malloc(file->pos - start_pos + 1);
-+		if (*name == NULL)
-+			return -1;
-+		memcpy((void *) *name, (void *) &file->buffer[start_pos],
-+		       file->pos - start_pos);
-+		(*name)[file->pos - start_pos] = 0;
-+		return 0;
-+	} else
-+		return -1;
-+}
-+
-+/* Scan for the specified STRING at the current position of file buffer FILE
-+ * and advance the position respectively. Upon success, return zero. Return
-+ * non-zero otherwise. */
-+static int
+ {
+ 	off_t start_pos;
+ 
+@@ -140,13 +201,14 @@ scan_name(struct file_buffer* file, char** name)
+  * and advance the position respectively. Upon success, return zero. Return
+  * non-zero otherwise. */
+ static int
+-scan_string(struct file_buffer* file, const char *string)
 +scan_string(struct file_buffer *file, const char *string)
-+{
-+	int i;
-+
+ {
+ 	int i;
+ 
+-	i=0;
+-	for (i=0; string[i] && (current_char(file) == string[i]);
+-	     i++, file->pos++);
 +	i = 0;
 +	for (i = 0; string[i] && (current_char(file) == string[i]);
 +	     i++, file->pos++)
 +		;
-+	if (string[i] == '\0')
-+		return 0;
-+	return -1;
-+}
-+
-+
-+/* Advance the current file position to beginning of next line in file buffer
-+ * FILE or to end of file. */
-+static void
+ 	if (string[i] == '\0')
+ 		return 0;
+ 	return -1;
+@@ -156,7 +218,7 @@ scan_string(struct file_buffer* file, const char *string)
+ /* Advance the current file position to beginning of next line in file buffer
+  * FILE or to end of file. */
+ static void
+-skip_line(struct file_buffer* file)
 +skip_line(struct file_buffer *file)
-+{
-+	while ((current_char(file) != '\n') && (current_char(file) != EOF))
-+		file->pos++;
-+	if (current_char(file) == '\n')
-+		file->pos++;
-+}
-+
-+
-+/* Return non-zero if the current file position of file buffer FILE is at the
-+ * end of file. Return zero otherwise. */
-+static int
+ {
+ 	while ((current_char(file) != '\n') && (current_char(file) != EOF))
+ 		file->pos++;
+@@ -168,7 +230,7 @@ skip_line(struct file_buffer* file)
+ /* Return non-zero if the current file position of file buffer FILE is at the
+  * end of file. Return zero otherwise. */
+ static int
+-eof(struct file_buffer* file)
 +eof(struct file_buffer *file)
-+{
-+	return file->pos >= (off_t) file->length;
-+}
-+
-+
-+/* Scan a line of the specified /proc/partitions FILE buffer and advance the
-+ * current file position pointer respectively. If the current line matches
-+ * the correct pattern, fill in the corresponding data into ENTRY and return 0.
-+ * Return non-zero otherwise. */
-+static int
+ {
+ 	return file->pos >= (off_t) file->length;
+ }
+@@ -179,13 +241,13 @@ eof(struct file_buffer* file)
+  * the correct pattern, fill in the corresponding data into ENTRY and return 0.
+  * Return non-zero otherwise. */
+ static int
+-scan_part_entry(struct file_buffer* file, struct proc_part_entry* entry)
 +scan_part_entry(struct file_buffer *file, struct util_proc_part_entry *entry)
-+{
-+	int rc;
-+	size_t dev_major;
-+	size_t dev_minor;
-+	size_t blockcount;
+ {
+ 	int rc;
+ 	size_t dev_major;
+ 	size_t dev_minor;
+ 	size_t blockcount;
+-	char* name;
 +	char *name;
-+
-+	/* Scan for: (\s*)(\d+)(\s+)(\d+)(\s+)(\d+)(\s+)(\S+)(\.*)$ */
-+	skip_whitespaces(file);
-+	rc = scan_number(file, &dev_major);
-+	if (rc)
-+		return rc;
-+	rc = skip_whitespaces(file);
-+	if (rc)
-+		return rc;
-+	rc = scan_number(file, &dev_minor);
-+	if (rc)
-+		return rc;
-+	rc = skip_whitespaces(file);
-+	if (rc)
-+		return rc;
-+	rc = scan_number(file, &blockcount);
-+	if (rc)
-+		return rc;
-+	rc = skip_whitespaces(file);
-+	if (rc)
-+		return rc;
-+	rc = scan_name(file, &name);
-+	if (rc)
-+		return rc;
-+	skip_line(file);
-+	entry->device = makedev(dev_major, dev_minor);
-+	entry->blockcount = blockcount;
-+	entry->name = name;
-+	return 0;
-+}
-+
-+
-+/* Release resources associated with ENTRY. */
-+void
+ 
+ 	/* Scan for: (\s*)(\d+)(\s+)(\d+)(\s+)(\d+)(\s+)(\S+)(\.*)$ */
+ 	skip_whitespaces(file);
+@@ -220,7 +282,7 @@ scan_part_entry(struct file_buffer* file, struct proc_part_entry* entry)
+ 
+ /* Release resources associated with ENTRY. */
+ void
+-proc_part_free_entry(struct proc_part_entry* entry)
 +util_proc_part_free_entry(struct util_proc_part_entry *entry)
-+{
-+	if (entry->name != NULL) {
-+		free(entry->name);
-+		entry->name = NULL;
-+	}
-+}
-+
-+/* Scan a line of the specified /proc/devices FILE buffer and advance the
-+ * current file position pointer respectively. If the current line matches
-+ * the correct pattern, fill in the corresponding data into ENTRY and return 0.
-+ * Return non-zero otherwise. */
-+static int
+ {
+ 	if (entry->name != NULL) {
+ 		free(entry->name);
+@@ -233,12 +295,12 @@ proc_part_free_entry(struct proc_part_entry* entry)
+  * the correct pattern, fill in the corresponding data into ENTRY and return 0.
+  * Return non-zero otherwise. */
+ static int
+-scan_dev_entry(struct file_buffer* file, struct proc_dev_entry* entry,
 +scan_dev_entry(struct file_buffer *file, struct util_proc_dev_entry *entry,
-+	       int blockdev)
-+{
-+	int rc;
-+	size_t dev_major;
+ 	       int blockdev)
+ {
+ 	int rc;
+ 	size_t dev_major;
+-	char* name;
 +	char *name;
-+
-+	/* Scan for: (\s*)(\d+)(\s+)(\S+)(\.*)$ */
-+	skip_whitespaces(file);
-+	rc = scan_number(file, &dev_major);
-+	if (rc)
-+		return rc;
-+	rc = skip_whitespaces(file);
-+	if (rc)
-+		return rc;
-+	rc = scan_name(file, &name);
-+	if (rc)
-+		return rc;
-+	skip_line(file);
-+	entry->device = makedev(dev_major, 0);
-+	entry->name = name;
-+	entry->blockdev = blockdev;
-+	return 0;
-+}
-+
-+
-+/* Release resources associated with ENTRY. */
-+void
+ 
+ 	/* Scan for: (\s*)(\d+)(\s+)(\S+)(\.*)$ */
+ 	skip_whitespaces(file);
+@@ -261,7 +323,7 @@ scan_dev_entry(struct file_buffer* file, struct proc_dev_entry* entry,
+ 
+ /* Release resources associated with ENTRY. */
+ void
+-proc_dev_free_entry(struct proc_dev_entry* entry)
 +util_proc_dev_free_entry(struct util_proc_dev_entry *entry)
-+{
-+	if (entry->name != NULL) {
-+		free(entry->name);
-+		entry->name = NULL;
-+	}
-+}
-+
-+
-+/* Scan /proc/partitions for an entry matching DEVICE. When there is a match,
-+ * store entry data in ENTRY and return 0. Return non-zero otherwise. */
-+int
+ {
+ 	if (entry->name != NULL) {
+ 		free(entry->name);
+@@ -273,12 +335,12 @@ proc_dev_free_entry(struct proc_dev_entry* entry)
+ /* Scan /proc/partitions for an entry matching DEVICE. When there is a match,
+  * store entry data in ENTRY and return 0. Return non-zero otherwise. */
+ int
+-proc_part_get_entry(dev_t device, struct proc_part_entry* entry)
 +util_proc_part_get_entry(dev_t device, struct util_proc_part_entry *entry)
-+{
-+	struct file_buffer file;
-+	int rc;
-+
+ {
+ 	struct file_buffer file;
+ 	int rc;
+ 
+-	rc = get_file_buffer(&file, proc_part_filename);
 +	rc = get_file_buffer(&file, util_proc_part_filename);
-+	if (rc)
-+		return rc;
-+	rc = -1;
-+	while (!eof(&file)) {
-+		if (scan_part_entry(&file, entry) == 0) {
-+			if (entry->device == device) {
-+				rc = 0;
-+				break;
-+			}
+ 	if (rc)
+ 		return rc;
+ 	rc = -1;
+@@ -288,7 +350,7 @@ proc_part_get_entry(dev_t device, struct proc_part_entry* entry)
+ 				rc = 0;
+ 				break;
+ 			}
+-			proc_part_free_entry(entry);
 +			util_proc_part_free_entry(entry);
-+		} else
-+			skip_line(&file);
-+	}
-+	free_file_buffer(&file);
-+	return rc;
-+}
-+
-+/* Scan /proc/devices for a blockdevice (BLOCKDEV is 1) or a character
-+ * device (BLOCKDEV is 0) with a major number matching the major number of DEV.
-+ * When there is a match, store entry data in ENTRY and return 0. Return
-+ * non-zero otherwise. */
-+int
+ 		} else
+ 			skip_line(&file);
+ 	}
+@@ -301,13 +363,14 @@ proc_part_get_entry(dev_t device, struct proc_part_entry* entry)
+  * When there is a match, store entry data in ENTRY and return 0. Return
+  * non-zero otherwise. */
+ int
+-proc_dev_get_entry(dev_t device, int blockdev, struct proc_dev_entry* entry)
 +util_proc_dev_get_entry(dev_t device, int blockdev,
 +			struct util_proc_dev_entry *entry)
-+{
-+	struct file_buffer file;
-+	int rc;
-+	int scan_blockdev = 0;
-+
+ {
+ 	struct file_buffer file;
+ 	int rc;
+ 	int scan_blockdev = 0;
+ 
+-	rc = get_file_buffer(&file, proc_dev_filename);
 +	rc = get_file_buffer(&file, util_proc_dev_filename);
-+	if (rc)
-+		return rc;
-+	rc = -1;
-+	while (!eof(&file)) {
-+		if (scan_string(&file, "Block") == 0) {
-+			skip_line(&file);
-+			scan_blockdev = 1;
-+			continue;
-+		} else if (scan_dev_entry(&file, entry, scan_blockdev) == 0) {
-+			if ((major(entry->device) == major(device)) &&
-+			    blockdev == scan_blockdev) {
-+				rc = 0;
-+				break;
-+			}
+ 	if (rc)
+ 		return rc;
+ 	rc = -1;
+@@ -322,7 +385,7 @@ proc_dev_get_entry(dev_t device, int blockdev, struct proc_dev_entry* entry)
+ 				rc = 0;
+ 				break;
+ 			}
+-			proc_dev_free_entry(entry);
 +			util_proc_dev_free_entry(entry);
-+		} else
-+			skip_line(&file);
-+	}
-+	free_file_buffer(&file);
-+	return rc;
-+}
+ 		} else
+ 			skip_line(&file);
+ 	}
 diff --git a/zdump/df_s390.h b/zdump/df_s390.h
 index 81b519b..46dfe32 100644
 --- a/zdump/df_s390.h
@@ -28274,343 +28170,6 @@ index ab409c9..a3f1ef1 100644
  /* Read COUNT bytes of data from file identified by file descriptor FD to
   * memory at location BUFFER. Return 0 when all bytes were successfully read,
   * non-zero otherwise. */
-diff --git a/zipl/src/proc.c b/zipl/src/proc.c
-deleted file mode 100644
-index 8716368..0000000
---- a/zipl/src/proc.c
-+++ /dev/null
-@@ -1,331 +0,0 @@
--/*
-- * s390-tools/zipl/src/proc.c
-- *   Scanner for the /proc/ files
-- *
-- * Copyright IBM Corp. 2001, 2007.
-- *
-- * Author(s): Peter Oberparleiter <Peter.Oberparleiter@de.ibm.com>
-- */
--
--#include "proc.h"
--
--#include <stdlib.h>
--#include <stdio.h>
--#include <unistd.h>
--#include <fcntl.h>
--#include <string.h>
--#include <sys/stat.h>
--#include <sys/sysmacros.h>
--
--#include "misc.h"
--
--static const char proc_part_filename[] = "/proc/partitions";
--static const char proc_dev_filename[] = "/proc/devices";
--
--struct file_buffer {
--	char* buffer;
--	off_t pos;
--	size_t length;
--};
--
--
--/* Get the contents of a file and fill in the respective fields of
-- * FILE. Return 0 on success, non-zero otherwise. */
--static int
--get_file_buffer(struct file_buffer* file, const char *filename)
--{
--	int rc;
--
--	rc = misc_read_special_file(filename, &file->buffer, &file->length, 0);
--	file->pos = 0;
--	return rc;
--}
--
--
--/* Free resources allocated for file buffer identified by
-- * FILE. */
--static void
--free_file_buffer(struct file_buffer* file)
--{
--	if (file->buffer != NULL) {
--		free(file->buffer);
--		file->buffer = NULL;
--		file->pos = 0;
--		file->length = 0;
--	}
--}
--
--
--/* Return character at current FILE buffer position or EOF if at end of
-- * file. */
--static int
--current_char(struct file_buffer* file)
--{
--	if (file->buffer != NULL)
--		if (file->pos < (off_t) file->length)
--			return file->buffer[file->pos];
--	return EOF;
--}
--
--
--/* Advance the current file pointer of file buffer FILE until the current
-- * character is no longer a whitespace or until the end of line or file is
-- * reached. Return 0 if at least one whitespace character was encountered,
-- * non-zero otherwise. */
--static int
--skip_whitespaces(struct file_buffer* file)
--{
--	int rc;
--
--	rc = -1;
--	while ((current_char(file) != '\n') && isspace(current_char(file))) {
--		rc = 0;
--		file->pos++;
--	}
--	return rc;
--}
--
--
--/* Scan a positive integer number at the current position of file buffer FILE
-- * and advance the position respectively. Upon success, return zero and set
-- * NUMBER to contain the scanned number. Return non-zero otherwise. */
--static int
--scan_number(struct file_buffer* file, size_t* number)
--{
--	int rc;
--	size_t old_number;
--
--	*number=0;
--	rc = -1;
--	while (isdigit(current_char(file))) {
--		rc = 0;
--		old_number = *number;
--		*number = *number * 10 + current_char(file) - '0';
--		/* Check for overflow */
--		if (old_number > *number) {
--			rc = -1;
--			break;
--		}
--		file->pos++;
--	}
--	return rc;
--}
--
--
--/* Scan a device node name at the current position of file buffer FILE and
-- * advance the position respectively. Upon success, return zero and set
-- * NAME to contain a copy of the scanned name. Return non-zero otherwise. */
--static int
--scan_name(struct file_buffer* file, char** name)
--{
--	off_t start_pos;
--
--	start_pos = file->pos;
--	while (!isspace(current_char(file)) &&
--	       (current_char(file) != EOF))
--			file->pos++;
--	if (file->pos > start_pos) {
--		*name = (char *) malloc(file->pos - start_pos + 1);
--		if (*name == NULL)
--			return -1;
--		memcpy((void *) *name, (void *) &file->buffer[start_pos],
--		       file->pos - start_pos);
--		(*name)[file->pos - start_pos] = 0;
--		return 0;
--	} else
--		return -1;
--}
--
--/* Scan for the specified STRING at the current position of file buffer FILE
-- * and advance the position respectively. Upon success, return zero. Return
-- * non-zero otherwise. */
--static int
--scan_string(struct file_buffer* file, const char *string)
--{
--	int i;
--
--	i=0;
--	for (i=0; string[i] && (current_char(file) == string[i]);
--	     i++, file->pos++);
--	if (string[i] == '\0')
--		return 0;
--	return -1;
--}
--
--
--/* Advance the current file position to beginning of next line in file buffer
-- * FILE or to end of file. */
--static void
--skip_line(struct file_buffer* file)
--{
--	while ((current_char(file) != '\n') && (current_char(file) != EOF))
--		file->pos++;
--	if (current_char(file) == '\n')
--		file->pos++;
--}
--
--
--/* Return non-zero if the current file position of file buffer FILE is at the
-- * end of file. Return zero otherwise. */
--static int
--eof(struct file_buffer* file)
--{
--	return file->pos >= (off_t) file->length;
--}
--
--
--/* Scan a line of the specified /proc/partitions FILE buffer and advance the
-- * current file position pointer respectively. If the current line matches
-- * the correct pattern, fill in the corresponding data into ENTRY and return 0.
-- * Return non-zero otherwise. */
--static int
--scan_part_entry(struct file_buffer* file, struct proc_part_entry* entry)
--{
--	int rc;
--	size_t dev_major;
--	size_t dev_minor;
--	size_t blockcount;
--	char* name;
--
--	/* Scan for: (\s*)(\d+)(\s+)(\d+)(\s+)(\d+)(\s+)(\S+)(\.*)$ */
--	skip_whitespaces(file);
--	rc = scan_number(file, &dev_major);
--	if (rc)
--		return rc;
--	rc = skip_whitespaces(file);
--	if (rc)
--		return rc;
--	rc = scan_number(file, &dev_minor);
--	if (rc)
--		return rc;
--	rc = skip_whitespaces(file);
--	if (rc)
--		return rc;
--	rc = scan_number(file, &blockcount);
--	if (rc)
--		return rc;
--	rc = skip_whitespaces(file);
--	if (rc)
--		return rc;
--	rc = scan_name(file, &name);
--	if (rc)
--		return rc;
--	skip_line(file);
--	entry->device = makedev(dev_major, dev_minor);
--	entry->blockcount = blockcount;
--	entry->name = name;
--	return 0;
--}
--
--
--/* Release resources associated with ENTRY. */
--void
--proc_part_free_entry(struct proc_part_entry* entry)
--{
--	if (entry->name != NULL) {
--		free(entry->name);
--		entry->name = NULL;
--	}
--}
--
--/* Scan a line of the specified /proc/devices FILE buffer and advance the
-- * current file position pointer respectively. If the current line matches
-- * the correct pattern, fill in the corresponding data into ENTRY and return 0.
-- * Return non-zero otherwise. */
--static int
--scan_dev_entry(struct file_buffer* file, struct proc_dev_entry* entry,
--	       int blockdev)
--{
--	int rc;
--	size_t dev_major;
--	char* name;
--
--	/* Scan for: (\s*)(\d+)(\s+)(\S+)(\.*)$ */
--	skip_whitespaces(file);
--	rc = scan_number(file, &dev_major);
--	if (rc)
--		return rc;
--	rc = skip_whitespaces(file);
--	if (rc)
--		return rc;
--	rc = scan_name(file, &name);
--	if (rc)
--		return rc;
--	skip_line(file);
--	entry->device = makedev(dev_major, 0);
--	entry->name = name;
--	entry->blockdev = blockdev;
--	return 0;
--}
--
--
--/* Release resources associated with ENTRY. */
--void
--proc_dev_free_entry(struct proc_dev_entry* entry)
--{
--	if (entry->name != NULL) {
--		free(entry->name);
--		entry->name = NULL;
--	}
--}
--
--
--/* Scan /proc/partitions for an entry matching DEVICE. When there is a match,
-- * store entry data in ENTRY and return 0. Return non-zero otherwise. */
--int
--proc_part_get_entry(dev_t device, struct proc_part_entry* entry)
--{
--	struct file_buffer file;
--	int rc;
--
--	rc = get_file_buffer(&file, proc_part_filename);
--	if (rc)
--		return rc;
--	rc = -1;
--	while (!eof(&file)) {
--		if (scan_part_entry(&file, entry) == 0) {
--			if (entry->device == device) {
--				rc = 0;
--				break;
--			}
--			proc_part_free_entry(entry);
--		} else
--			skip_line(&file);
--	}
--	free_file_buffer(&file);
--	return rc;
--}
--
--/* Scan /proc/devices for a blockdevice (BLOCKDEV is 1) or a character
-- * device (BLOCKDEV is 0) with a major number matching the major number of DEV.
-- * When there is a match, store entry data in ENTRY and return 0. Return
-- * non-zero otherwise. */
--int
--proc_dev_get_entry(dev_t device, int blockdev, struct proc_dev_entry* entry)
--{
--	struct file_buffer file;
--	int rc;
--	int scan_blockdev = 0;
--
--	rc = get_file_buffer(&file, proc_dev_filename);
--	if (rc)
--		return rc;
--	rc = -1;
--	while (!eof(&file)) {
--		if (scan_string(&file, "Block") == 0) {
--			skip_line(&file);
--			scan_blockdev = 1;
--			continue;
--		} else if (scan_dev_entry(&file, entry, scan_blockdev) == 0) {
--			if ((major(entry->device) == major(device)) &&
--			    blockdev == scan_blockdev) {
--				rc = 0;
--				break;
--			}
--			proc_dev_free_entry(entry);
--		} else
--			skip_line(&file);
--	}
--	free_file_buffer(&file);
--	return rc;
--}
 diff --git a/zipl/src/scan.c b/zipl/src/scan.c
 index c357418..ce77dc4 100644
 --- a/zipl/src/scan.c
@@ -28782,13 +28341,13 @@ index 8caf0bc..c38a0fc 100644
  ($phy_type, $phy_blocksize, $phy_geometry, $phy_bootsectors, $phy_partstart) =
  	get_device_characteristics($phy_major, $phy_minor);
 -- 
-2.4.3
+2.7.4
 
 
 From 8b36462b03f24625b5f8647d5b9593440fa8cc55 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 10:53:47 +0200
-Subject: [PATCH 31/48] zipl: Add MT dump support for zipl dump tools
+Subject: [PATCH 31/60] zipl: Add MT dump support for zipl dump tools
 
 Summary:     zipl: Add MT dump support for zipl dump tools
 Description: Store register context of threads in case dumped system had
@@ -28936,13 +28495,13 @@ index 27771fb..d58db1d 100644
  	dt_dump_mem();
  	printf("Dump successful");
 -- 
-2.4.3
+2.7.4
 
 
 From b4247e7ae0df2223a27d002f8c584eb322a19504 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 10:54:10 +0200
-Subject: [PATCH 32/48] zipl: Add vector register support
+Subject: [PATCH 32/60] zipl: Add vector register support
 
 Summary:     zipl: Add vector register support
 Description: Save vector registers to "vector_save_area_addr" address
@@ -29577,13 +29136,13 @@ index d58db1d..f1bdd6a 100644
  	/* Restore absolute zero lowcore */
  	memcpy((void *) 0x1000, (void *) page, PAGE_SIZE);
 -- 
-2.4.3
+2.7.4
 
 
 From 7483cba930476e02be4be397630c4d78ca629a42 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 10:54:45 +0200
-Subject: [PATCH 33/48] lszcrypt: Add support for CEX5S crypto adapters
+Subject: [PATCH 33/60] lszcrypt: Add support for CEX5S crypto adapters
 
 Summary:     lszcrypt: Add support for CEX5S crypto adapters.
 Description: CEX5S crypto adapters are now detected and presented by lszcrypt.
@@ -29605,13 +29164,13 @@ index 99664bb..5e3a5b6 100755
  			if (( FUNC_VAL&$MASK_RSA4K )) ; then
  				CAPS+="$CAP_RSA4K"
 -- 
-2.4.3
+2.7.4
 
 
 From 63fa885df005e83c76f0c52ebf75c10397dd7b58 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 10:57:02 +0200
-Subject: [PATCH 34/48] s390/perf: add support for the CPU-measurement sampling
+Subject: [PATCH 34/60] s390/perf: add support for the CPU-measurement sampling
  Facility
 
 Summary:     s390/perf: add support for the CPU-measurement sampling Facility
@@ -31904,13 +31463,13 @@ index 0000000..c3a47e3
 +.SH "SEE ALSO"
 +.BR chcpumf (8)
 -- 
-2.4.3
+2.7.4
 
 
 From b5452fdfaafadefc67b3179991ecad646ca03e94 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 10:57:45 +0200
-Subject: [PATCH 35/48] lsqeth: Add support for switch port attributes
+Subject: [PATCH 35/60] lsqeth: Add support for switch port attributes
 
 Summary:     lsqeth: Add support for switch port attributes
 Description: Include attribute 'switch_attrs' in lsqeth output
@@ -31942,13 +31501,13 @@ index 7845c68..e7c3f4a 100755
  				    fi
  				    count=$((count-1))
 -- 
-2.4.3
+2.7.4
 
 
 From 3ccd8f5be46c8ce179be4d86dd4b297ed779b74a Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 10:58:18 +0200
-Subject: [PATCH 36/48] fdasd: Add new partition type for IBM GPFS
+Subject: [PATCH 36/60] fdasd: Add new partition type for IBM GPFS
 
 Summary:     fdasd: Add new partition type for IBM GPFS
 Description: Introduce a new partition type to the fdasd tool to
@@ -32060,13 +31619,13 @@ index 572f6a6..f350ae1 100644
  static struct option fdasd_long_options[] = {
  	{ "version",     no_argument,       NULL, 'v'},
 -- 
-2.4.3
+2.7.4
 
 
 From 40718d32621be25f36da0eb2dfe9250b0d0aa1f7 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 11:04:27 +0200
-Subject: [PATCH 37/48] hmcdrvfs: SE/HMC file access
+Subject: [PATCH 37/60] hmcdrvfs: SE/HMC file access
 
 Summary:     hmcdrvfs: SE/HMC file access
 Description: Use the hmcdrvfs command to provide (read-only) access to
@@ -34404,13 +33963,13 @@ index 0000000..3d89a99
 +.B ls(1), chown(1), chgrp(1), chmod(1)
 +and Linux on System z: Device Drivers, Features and Commands
 -- 
-2.4.3
+2.7.4
 
 
 From 01be3ccd5975a7cb0344a8f6aadbd0efefedb84b Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 11:05:10 +0200
-Subject: [PATCH 38/48] dasdstat: avoid inconsistent data due to multiple
+Subject: [PATCH 38/60] dasdstat: avoid inconsistent data due to multiple
  reads/seeks
 
 Description:  dasdstat: avoid inconsistent data due to multiple reads/seeks
@@ -34444,13 +34003,13 @@ index 91b44f6..91c5085 100755
  	if [[ -n $total_requests ]] || [[ "$token" == "disabled" ]]
  	then
 -- 
-2.4.3
+2.7.4
 
 
 From 976bdce890474c2a930bec75842270fb4adc89b6 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 11:05:42 +0200
-Subject: [PATCH 39/48] qethqoat and qetharp: return codes fixed
+Subject: [PATCH 39/60] qethqoat and qetharp: return codes fixed
 
 Description:  qethqoat and qetharp: return codes fixed
 Symptom:      The qethqoat and qetharp tools did not return proper return
@@ -34831,13 +34390,13 @@ index 3029441..2c480a3 100644
  		parse_data((char *)(unsigned long)oat_data.ptr,
  			oat_data.response_len);
 -- 
-2.4.3
+2.7.4
 
 
 From 7141a5b39b1e0a61993248da7f77a039089e7c4a Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 11:06:14 +0200
-Subject: [PATCH 40/48] chreipl: virtio_ccw based disks cannot be used
+Subject: [PATCH 40/60] chreipl: virtio_ccw based disks cannot be used
 
 Description:  chreipl: virtio_ccw based disks cannot be used
 Symptom:      The chreipl tool cannot be used to configure a re-ipl device
@@ -34868,13 +34427,13 @@ index 35495db..edfe3a8 100644
  	if (access(path, R_OK) == 0)
  		return 1;
 -- 
-2.4.3
+2.7.4
 
 
 From 2cf9f11f6253d95c88126b30dd2301011fdcb423 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 11:06:53 +0200
-Subject: [PATCH 41/48] dbginfo.sh: Extend data collection for libvirt and
+Subject: [PATCH 41/60] dbginfo.sh: Extend data collection for libvirt and
  multipath
 
 Description:  dbginfo.sh: Extend data collection for libvirt and multipath
@@ -35211,13 +34770,13 @@ index bd2b09b..7c312b3 100644
  Run the script with root authority.
  .br
 -- 
-2.4.3
+2.7.4
 
 
 From ebfb2edeec1e145fd09e0ed1ec4236fdc577dc7d Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 11:07:33 +0200
-Subject: [PATCH 42/48] dbginfo.sh: Query virtual network settings for VM
+Subject: [PATCH 42/60] dbginfo.sh: Query virtual network settings for VM
  guests
 
 Description: dbginfo.sh: Query virtual network settings for VM guests
@@ -35247,13 +34806,13 @@ index ed49d4e..96c4df3 100755
    :q xstore\
    :q xstore user system\
 -- 
-2.4.3
+2.7.4
 
 
 From c24204aa3431d22a10c8c560fefb91756bb4a4a8 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 11:07:58 +0200
-Subject: [PATCH 43/48] ziomon/ziorep: fix wrong assumption of 0.0.xxxx busids
+Subject: [PATCH 43/60] ziomon/ziorep: fix wrong assumption of 0.0.xxxx busids
 
 Description:  ziomon/ziorep: fix wrong assumption of 0.0.xxxx busids
 Symptom:      The ziorep tools can't parse the ziomon configuration file.
@@ -35526,13 +35085,13 @@ index ea59987..bb1af4b 100644
  #endif
  
 -- 
-2.4.3
+2.7.4
 
 
 From b8d38a988289a69e57cf0f3783614f568720ac43 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Tue, 28 Jul 2015 10:26:43 +0200
-Subject: [PATCH 44/48] dumpconf: Fix DELAY_MINUTES feature on systemd
+Subject: [PATCH 44/60] dumpconf: Fix DELAY_MINUTES feature on systemd
  installations
 
 Description:  dumpconf: Fix DELAY_MINUTES feature on systemd installations
@@ -35576,13 +35135,13 @@ index b6fcd02..07246aa 100755
  
  # chkconfig: 0123456 01 99
 -- 
-2.4.3
+2.7.4
 
 
 From 1cb5a95436b365ae80798dc8a3b8c98e173152b0 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Tue, 28 Jul 2015 15:08:43 +0200
-Subject: [PATCH 45/48] zipl/zfcpdump: Re-add file system based dump
+Subject: [PATCH 45/60] zipl/zfcpdump: Re-add file system based dump
 
 Description:  zipl/zfcpdump: Re-add file system based dump
 Symptom:      The zipl -D option is no longer working.
@@ -37205,13 +36764,13 @@ index c38a0fc..5538c15 100644
  ($phy_type, $phy_blocksize, $phy_geometry, $phy_bootsectors, $phy_partstart) =
  	get_device_characteristics($phy_major, $phy_minor);
 -- 
-2.4.3
+2.7.4
 
 
 From 69f74c691f541881569625c3777dc13603deb430 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 19 Aug 2015 16:29:31 +0200
-Subject: [PATCH 46/48] zipl: Fix IPL from logical volumes
+Subject: [PATCH 46/60] zipl: Fix IPL from logical volumes
 
 Description:  zipl: Fix IPL from logical volumes
 Symptom:      IPL fails after running zipl on a system where /boot is
@@ -37299,13 +36858,13 @@ index 5538c15..c1f0924 100644
  }
  
 -- 
-2.4.3
+2.7.4
 
 
 From 8c904e40031eb9648b1d32e75ca89b7771e73974 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 31 Aug 2015 12:37:51 +0200
-Subject: [PATCH 47/48] lszfcp: display of incorrect device types
+Subject: [PATCH 47/60] lszfcp: display of incorrect device types
 
 Description:  lszfcp: display of incorrect device types
 Symptom:      lszfcp displays non-zfcp-host devices
@@ -37360,13 +36919,13 @@ index a872d05..684386c 100755
  
  	if [ -z "$SCSI_DEVICE_LIST" ]; then
 -- 
-2.4.3
+2.7.4
 
 
 From 8b55d2a585131bdd162787787d3b46b96d2a438c Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Tue, 8 Sep 2015 12:16:44 +0200
-Subject: [PATCH 48/48] lsluns: do not scan FCP devices no longer online or in
+Subject: [PATCH 48/60] lsluns: do not scan FCP devices no longer online or in
  bad state
 
 Description:  lsluns: do not scan FCP devices no longer online or in bad state
@@ -37449,5 +37008,1122 @@ index 8cd236c..c3d3467 100755
          foreach my $p (@{$res_hash{$a}}) {
              next if (! -e $drv_dir."/$a/$p");
 -- 
-2.4.3
+2.7.4
+
+
+From 92d066bb40f6b82c77b2475e250e8a6f430ee5b9 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Thu, 5 May 2016 15:10:51 +0200
+Subject: [PATCH 49/60] cmsfs-fuse: Fix time stamp handling for data sets
+
+Description:  cmsfs-fuse: Fix time stamp handling for data sets
+Symptom:      Timestamps of files created on Linux are an hour ahead of z/VM
+Problem:      The CMS file system stores time stamps in local time. The
+              cmsfs-fuse file system has to report time in UTC to the Linux
+              VFS layer. Therefore local time has to be converted to UTC for
+              reading and UTC to local time for writing. This is currently
+              done incorrectly.
+Solution:     1) The usage of the global glibc variable "daylight" was
+                 incorrect. The intention was to signal whether daylight
+                 saving was enabled. In fact the meaning of "daylight" is the
+                 following (from "man tzset"):
+
+                    daylight is set: to 0 if this timezone does not have any
+                    daylight saving time rules, or to nonzero if there is a
+                    time during the year when daylight saving time applies.
+
+                 So fix this and set tm.tm_isdst to -1 for mktime(). From
+                 "man mktime":
+
+                    A negative value means that mktime() should (use timezone
+                    information and system databases to) attempt  to determine
+                    whether DST is in effect at the specified time.
+
+              2) Additionally fix the wrong offset calculation for "tm_hour"
+                 which incorrectly added / subtracted one.
+Reproduction: 1) Create file under z/VM (time = 10:59:28)
+                 pipe cp query time |> thetime fromvm f
+              2) Boot Linux and mount cmsfs from Linux:
+                 $ cmsfs-fuse -a /dev/dasde /srv/CMSdisk
+              3) Create file form Linux (time = 11:03:12):
+                 $ date > /srv/CMSdisk/thetime.onlinux
+              4) Boot CMS, access disk and list time stamps:
+                 filel * * z
+                 THETIME ONLINUX  Z1 V   28     1      1  9/04/15 12:03:12
+                 THETIME FROMVM   Z1 V   54     2      1  9/04/15 10:59:28
+              The Linux time stamp is one hour ahead.
+---
+ cmsfs-fuse/cmsfs-fuse.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/cmsfs-fuse/cmsfs-fuse.c b/cmsfs-fuse/cmsfs-fuse.c
+index fb86fd4..a451e3d 100644
+--- a/cmsfs-fuse/cmsfs-fuse.c
++++ b/cmsfs-fuse/cmsfs-fuse.c
+@@ -554,7 +554,7 @@ static void update_fst_date(struct fst_entry *fst, struct tm *tm)
+ 	fst->date[0] = tm->tm_year;
+ 	fst->date[1] = tm->tm_mon + 1;
+ 	fst->date[2] = tm->tm_mday;
+-	fst->date[3] = tm->tm_hour + 1;
++	fst->date[3] = tm->tm_hour;
+ 	fst->date[4] = tm->tm_min;
+ 	fst->date[5] = tm->tm_sec;
+ 
+@@ -650,10 +650,9 @@ static time_t fst_date_to_time_t(char *date, int century)
+ 	tm.tm_min = res[4];
+ 	tm.tm_sec = res[5];
+ 	/* see man 3 tzset */
+-	tm.tm_isdst = daylight;
++	tm.tm_isdst = -1;
+ 
+ 	/* prepare for mktime */
+-	tm.tm_hour--;
+ 	tm.tm_mon--;
+ 	if (century == FST_FLAG_CENTURY)
+ 		tm.tm_year += 100;
+-- 
+2.7.4
+
+
+From 0d8af1a2aee910aee565d0d48d1d87c6d0145ba8 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Thu, 5 May 2016 15:11:35 +0200
+Subject: [PATCH 50/60] znetconf: cannot handle that no device is there
+
+Description:  znetconf: cannot handle that no device is there
+Symptom:      znetconf -c shows an error message
+Problem:      znetconf applies to ccwgroup devices only.
+              There are no ccwgroup devices on KVM guests.
+              But znetconf can't handle this situation
+Solution:     Check the existence of ccwgroup devices and
+              show warning message if user tries to use
+              znetconf in non ccwgroup devices environment
+Reproduction: Use znetconf in systems where there are no
+              ccwgroup devices with different flags
+              (znetconf -c, znetconf -A etc. )
+---
+ zconf/znetconf   | 12 ++++++++++++
+ zconf/znetconf.8 |  3 +++
+ 2 files changed, 15 insertions(+)
+
+diff --git a/zconf/znetconf b/zconf/znetconf
+index 383236d..0474a49 100755
+--- a/zconf/znetconf
++++ b/zconf/znetconf
+@@ -48,6 +48,8 @@ readonly RC_NET_DEVICE_NOT_ONLINE=28
+ readonly RC_SOME_DEVICES_FAILED=29
+ # 30 Syntax error on command line, e.g. missing argument to option
+ readonly RC_SYNTAX_ERROR=30
++# 31 There are no ccwgroup devices. Nothing to do.
++readonly RC_NO_CCWGROUP=31
+ # 99 internal error, this should never happen
+ readonly RC_INTERNAL_ERROR=99
+ 
+@@ -1117,6 +1119,12 @@ then
+ 	exit 1
+ fi
+ 
++# check existence of ccwgroup devices
++if ! [ -d $CCWGROUPBUS_DIR ]; then
++	print_error "There are no ccwgroup devices"
++	exit $RC_NO_CCWGROUP
++fi
++
+ # determine environment
+ check_vm_env
+ 
+@@ -1389,6 +1397,10 @@ then
+ 	echo "Remove network device $CCWGROUPDEVID_TO_REMOVE" \
+ 	 	"($CCWDEVBUSIDS_TO_REMOVE)?"
+ 	echo "Warning: this may affect network connectivity!"
++	NETWORK_DEVICES_NUMBER=$(find $CCWGROUPBUS_DEVICEDIR -type l| wc -l)
++	if [ $NETWORK_DEVICES_NUMBER -eq 0 ]; then
++		exit 0
++	fi
+ 	ask_for_remove "$NONINTERACTIVE" "$REMOVE_QUESTION"
+ 
+ 	# remove it
+diff --git a/zconf/znetconf.8 b/zconf/znetconf.8
+index deb9cbd..9fd0e90 100644
+--- a/zconf/znetconf.8
++++ b/zconf/znetconf.8
+@@ -450,6 +450,9 @@ some devices could not be added or failed
+ .BR 30
+ syntax error on command line
+ .TP
++.BR 31
++ccwgroup devices do not exist
++.TP
+ .BR 99
+ internal znetconf bug
+ .SH AUTHOR
+-- 
+2.7.4
+
+
+From 9dc1b07b9116afed5755c51e5e32b4c8f7f83267 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Thu, 5 May 2016 15:13:45 +0200
+Subject: [PATCH 51/60] dbginfo.sh: Extend data collection for Open vSwitch
+
+Description:  dbginfo.sh: Extend data collection for Open vSwitch.
+Symptom:      dbginfo.sh does not collect data for Open vSwitch and some
+              network commands.
+Problem:      Following problems exist:
+              - No analysis is possible for Open vSwitch
+              - Missing important network data
+Solution:     - Extend the data collection to collect Open vSwitch data:
+                - Log files
+                - Summary of configured datapaths
+                - Open vSwitch database contents.
+                - Output of each Open vSwitch bridge on the host.
+               - Extend the data collection to collect additional network data.
+Reproduction: Run this script and verify the output
+---
+ scripts/dbginfo.sh | 49 +++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 47 insertions(+), 2 deletions(-)
+
+diff --git a/scripts/dbginfo.sh b/scripts/dbginfo.sh
+index 96c4df3..6d2129b 100755
+--- a/scripts/dbginfo.sh
++++ b/scripts/dbginfo.sh
+@@ -188,6 +188,9 @@ readonly OUTPUT_FILE_OSAOAT="${WORKPATH}osa_oat"
+ # File that includes the output of journalctl
+ readonly OUTPUT_FILE_JOURNALCTL="${WORKPATH}journalctl.out"
+ 
++# File that includes the output of OpenVSwitch
++readonly OUTPUT_FILE_OVS="${WORKPATH}openvswitch"
++
+ # Mount point of the debug file system
+ readonly MOUNT_POINT_DEBUGFS="/sys/kernel/debug"
+ 
+@@ -310,6 +313,8 @@ LOGFILES="\
+   /var/log/messages*\
+   /var/log/sa\
+   /var/log/yum.log\
++  /var/log/openvswitch/ovs-vswitchd.log\
++  /var/log/openvswitch/ovsdb-server.log\
+   "
+ 
+ ########################################
+@@ -382,6 +387,8 @@ CMDS="uname -a\
+   :ip neigh list\
+   :ip link show\
+   :ip ntable\
++  :ip a sh\
++  :firewall-cmd --list-all\
+   :ipcs -a\
+   :netstat -pantu\
+   :netstat -s\
+@@ -503,8 +510,6 @@ VM_CMDS="q userid\
+   :ind sp\
+   :ind user\
+   "
+-
+-
+ ###############################################################################
+ 
+ ########################################
+@@ -698,6 +703,44 @@ collect_osaoat() {
+     pr_log_stdout " "
+ }
+ 
++########################################
++# OpenVSwitch
++collect_ovs() {
++    local br_list=$(ovs-vsctl list-br)
++    local ovscmd
++    local bridge
++    local ovsbrcmd
++    local OVSCMDS="ovs-dpctl -s show\
++                  :ovs-vsctl -t 5 show\
++                  :ovsdb-client dump\
++                  "
++    local OVSBRCMDS
++
++    if test -n "${br_list}"; then
++        pr_syslog_stdout "8 of ${COLLECTION_COUNT}: Collecting OpenVSwitch output"
++        IFS=:
++          for ovscmd in ${OVSCMDS}; do
++            IFS=${ifs_orig} call_run_command "${ovscmd}" "${OUTPUT_FILE_OVS}.out"
++          done
++        IFS="${ifs_orig}"
++
++        while read -r bridge; do
++        OVSBRCMDS="ovs-ofctl show ${bridge}\
++                    :ovs-ofctl dump-flows ${bridge}\
++                    :ovs-appctl fdb/show ${bridge}\
++                    "
++         IFS=:
++          for ovsbrcmd in ${OVSBRCMDS}; do
++            IFS=${ifs_orig} call_run_command "${ovsbrcmd}" "${OUTPUT_FILE_OVS}.out"
++          done
++         IFS="${ifs_orig}"
++        done <<< "$br_list"
++    else
++        pr_syslog_stdout "8 of ${COLLECTION_COUNT}: Collecting OpenVSwitch output skipped"
++    fi
++
++    pr_log_stdout " "
++}
+ 
+ ########################################
+ post_processing() {
+@@ -945,6 +988,8 @@ collect_configfiles
+ 
+ collect_osaoat
+ 
++collect_ovs
++
+ post_processing
+ 
+ create_package
+-- 
+2.7.4
+
+
+From 2f320c0c02801ffe337fec6602d90568eb4dddf2 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Thu, 5 May 2016 15:14:24 +0200
+Subject: [PATCH 52/60] dbginfo.sh: Grant access of collected data only to root
+ user
+
+Description: dbginfo.sh: Grant access of collected data only to root user.
+Symptom:     During data collection the temporary directory and the final
+             archive file are accessible for all users.
+Problem:     Important system data can be accessed by all users.
+Solution:    Grant access right of the temporary directory and final archive
+             file only to root user.
+Reproduction: Run this script and verify the output
+---
+ scripts/dbginfo.sh | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/scripts/dbginfo.sh b/scripts/dbginfo.sh
+index 6d2129b..129bce7 100755
+--- a/scripts/dbginfo.sh
++++ b/scripts/dbginfo.sh
+@@ -864,6 +864,7 @@ environment_setup()
+ 	echo "       \"${WORKDIR_BASE}\" does not exist!"
+ 	exit 1
+     fi
++    chmod 0700 "${WORKPATH}"
+ }
+ 
+ 
+@@ -881,12 +882,15 @@ create_package()
+ 	pr_stdout "       Please check the directory \"${WORKDIR_BASE}\""
+ 	pr_stdout "       to provide enough free available space."
+     else
++	chmod 0600 "${WORKARCHIVE}"
+ 	pr_stdout " "
+ 	pr_stdout "Collected data was saved to:"
+ 	pr_stdout " >>  ${WORKARCHIVE}  <<"
+     fi
+ 
+     pr_stdout " "
++    pr_stdout "Review the collected data before sending to your service organization. "
++    pr_stdout " "
+ }
+ 
+ 
+-- 
+2.7.4
+
+
+From be7b51b054aff8a2e26c6ffdd14bbfc81911dbb1 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Thu, 5 May 2016 15:14:50 +0200
+Subject: [PATCH 53/60] dbginfo.sh: Replace plain text passwords to asterisks
+
+Description: dbginfo.sh: Replace plain text passwords to asterisks.
+Symptom:     dbginfo.sh collects data for libvirt. The files in the directory
+             /etc/libvirt/qemu can contain passwords.
+Problem:     Data collected for libvirt can contain plain text passwords.
+Solution:    Add a postprocessing to replace passwords to asterisks.
+Reproduction: Run this script and verify the output
+---
+ scripts/dbginfo.sh | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/scripts/dbginfo.sh b/scripts/dbginfo.sh
+index 129bce7..b9e3dad 100755
+--- a/scripts/dbginfo.sh
++++ b/scripts/dbginfo.sh
+@@ -1,6 +1,6 @@
+ #!/bin/sh
+ ###############################################################################
+-# Copyright IBM Corp. 2002, 2015
++# Copyright IBM Corp. 2002, 2016
+ #
+ # Collect some configuration, trace, and debug information about the
+ # Linux on System z machine
+@@ -766,6 +766,21 @@ post_processing() {
+ 	touch --time=mtime -t "${file_mtime}" "${file_name}"
+     done
+ 
++    find "${WORKPATH}etc/libvirt/" -name "auth.conf" 2>/dev/null | while IFS= read -r file_name; do
++        file_mtime_epoche=$(stat --format=%Y "${file_name}")
++        file_mtime=$(date +%Y%m%d%H%M.%S --date="@${file_mtime_epoche}")
++        tmp_file=${file_name}.$$
++
++        echo " ${file_name}"
++        if ! sed "s/\(password=\).*/\1********/g" "${file_name}" > "${tmp_file}"; then
++            echo "${SCRIPTNAME}: Warning: Postprocessing failed on ${file_name}"
++            echo
++        fi
++
++        mv "${tmp_file}" "${file_name}"
++        touch --time=mtime -t "${file_mtime}" "${file_name}"
++    done
++
+     pr_log_stdout " "
+ }
+ 
+-- 
+2.7.4
+
+
+From 39558f51983beb8a5e817bfe207048956c9c2b08 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Thu, 5 May 2016 15:15:12 +0200
+Subject: [PATCH 54/60] dbginfo.sh: Add collection of domain xml files
+
+Description:  dbginfo.sh: Add collection of domain xml files.
+Symptom:      dbginfo.sh does not collect domain xml files for transient and
+              running domains.
+Problem:      Domain xml files of running domains are not collected.
+Solution:     Add collection of domain xml files for running domains.
+              Replace plain text passwords in xml files to asterisks.
+              Rearrange step numbers of the whole collections.
+Reproduction: Run this script and verify the output
+---
+ scripts/dbginfo.sh   | 55 +++++++++++++++++++++++++++++++++++++++++++---------
+ scripts/dbginfo.sh.1 | 22 ++++++++++++---------
+ 2 files changed, 59 insertions(+), 18 deletions(-)
+
+diff --git a/scripts/dbginfo.sh b/scripts/dbginfo.sh
+index b9e3dad..d838a63 100755
+--- a/scripts/dbginfo.sh
++++ b/scripts/dbginfo.sh
+@@ -35,7 +35,7 @@ readonly SCRIPTNAME="${0##*/}"
+ print_version() {
+     cat <<EOF
+ ${SCRIPTNAME}: Debug information script version %S390_TOOLS_VERSION%
+-Copyright IBM Corp. 2002, 2015
++Copyright IBM Corp. 2002, 2016
+ EOF
+ }
+ 
+@@ -191,11 +191,14 @@ readonly OUTPUT_FILE_JOURNALCTL="${WORKPATH}journalctl.out"
+ # File that includes the output of OpenVSwitch
+ readonly OUTPUT_FILE_OVS="${WORKPATH}openvswitch"
+ 
++# File that includes the KVM domain xml file
++readonly OUTPUT_FILE_XML="${WORKPATH}domain_xml"
++
+ # Mount point of the debug file system
+ readonly MOUNT_POINT_DEBUGFS="/sys/kernel/debug"
+ 
+ # The amount of steps running the whole collections
+-readonly COLLECTION_COUNT=8
++readonly COLLECTION_COUNT=10
+ 
+ # The kernel version (e.g. '2' from 2.6.32 or '3' from 3.2.1)
+ readonly KERNEL_VERSION=$(uname -r 2>/dev/null | cut -d'.' -f1)
+@@ -558,9 +561,9 @@ collect_vmcmdsout() {
+ 	    pr_log_stdout " "
+ 	    return 1
+ 	fi
+-	VMUSERID=$(${cp_command} q userid 2>/dev/null | sed -ne 's/^\([^[:space:]]*\).*$/\1/p')
++	vm_userid=$(${cp_command} q userid 2>/dev/null | sed -ne 's/^\([^[:space:]]*\).*$/\1/p')
+ 
+-	vm_cmds=$(echo "${VM_CMDS}" | sed "s/VMUSERID/${VMUSERID}/g")
++	vm_cmds=$(echo "${VM_CMDS}" | sed "s/VMUSERID/${vm_userid}/g")
+ 
+ 	IFS=:
+ 	for vm_command in ${vm_cmds}; do
+@@ -610,7 +613,6 @@ collect_sysfs() {
+     local debugfs_mounted=0
+     local dir_name
+     local file_name
+-    local rc_mount
+ 
+     # Requires kernel version newer then 2.4
+     if test "${LINUX_SUPPORT_SYSFS}" -eq 0; then
+@@ -714,7 +716,7 @@ collect_ovs() {
+                   :ovs-vsctl -t 5 show\
+                   :ovsdb-client dump\
+                   "
+-    local OVSBRCMDS
++    local ovsbrcmds
+ 
+     if test -n "${br_list}"; then
+         pr_syslog_stdout "8 of ${COLLECTION_COUNT}: Collecting OpenVSwitch output"
+@@ -725,12 +727,12 @@ collect_ovs() {
+         IFS="${ifs_orig}"
+ 
+         while read -r bridge; do
+-        OVSBRCMDS="ovs-ofctl show ${bridge}\
++        ovsbrcmds="ovs-ofctl show ${bridge}\
+                     :ovs-ofctl dump-flows ${bridge}\
+                     :ovs-appctl fdb/show ${bridge}\
+                     "
+          IFS=:
+-          for ovsbrcmd in ${OVSBRCMDS}; do
++          for ovsbrcmd in ${ovsbrcmds}; do
+             IFS=${ifs_orig} call_run_command "${ovsbrcmd}" "${OUTPUT_FILE_OVS}.out"
+           done
+          IFS="${ifs_orig}"
+@@ -743,13 +745,30 @@ collect_ovs() {
+ }
+ 
+ ########################################
++collect_domain_xml() {
++    local domain_list=$(virsh list --all --name)
++    local domain
++
++    if test -n "${domain_list}"; then
++        pr_syslog_stdout "9 of ${COLLECTION_COUNT}: Collecting domain xml files"
++	  for domain in ${domain_list}; do
++	    call_run_command "virsh dumpxml ${domain}" "${OUTPUT_FILE_XML}_${domain}.xml"
++          done
++    else
++        pr_syslog_stdout "9 of ${COLLECTION_COUNT}: Collecting domain xml files skipped"
++    fi
++
++    pr_log_stdout " "
++}
++
++########################################
+ post_processing() {
+     local file_mtime
+     local file_mtime_epoche
+     local tmp_file
+     local file_name
+ 
+-    pr_syslog_stdout "8 of ${COLLECTION_COUNT}: Postprocessing"
++    pr_syslog_stdout "10 of ${COLLECTION_COUNT}: Postprocessing"
+ 
+     find "${WORKPATH}etc/libvirt/qemu/" -maxdepth 1 -name "*.xml" 2>/dev/null | while IFS= read -r file_name; do
+ 	file_mtime_epoche=$(stat --format=%Y "${file_name}")
+@@ -781,6 +800,22 @@ post_processing() {
+         touch --time=mtime -t "${file_mtime}" "${file_name}"
+     done
+ 
++    find "${WORKPATH}" -maxdepth 1 -name "*.xml" 2>/dev/null | while IFS= read -r file_name; do
++        file_mtime_epoche=$(stat --format=%Y "${file_name}")
++        file_mtime=$(date +%Y%m%d%H%M.%S --date="@${file_mtime_epoche}")
++        tmp_file=${file_name}.$$
++
++        echo " ${file_name}"
++        if ! sed "s/\( \+passwd='\).*\('\)/\1********\2/g" "${file_name}" > "${tmp_file}"; then
++            echo "${SCRIPTNAME}: Warning: Postprocessing failed on ${file_name}"
++            echo
++        fi
++
++        mv "${tmp_file}" "${file_name}"
++        touch --time=mtime -t "${file_mtime}" "${file_name}"
++    done
++
++
+     pr_log_stdout " "
+ }
+ 
+@@ -1009,6 +1044,8 @@ collect_osaoat
+ 
+ collect_ovs
+ 
++collect_domain_xml
++
+ post_processing
+ 
+ create_package
+diff --git a/scripts/dbginfo.sh.1 b/scripts/dbginfo.sh.1
+index 7c312b3..3db5a43 100644
+--- a/scripts/dbginfo.sh.1
++++ b/scripts/dbginfo.sh.1
+@@ -52,7 +52,7 @@ Sample invocation:
+ .br
+ dbginfo.sh: Debug information script version %S390_TOOLS_VERSION%
+ .br
+-Copyright IBM Corp. 2002, 2015
++Copyright IBM Corp. 2002, 2016
+ .PP
+ Hardware platform     = s390x
+ .br
+@@ -60,21 +60,25 @@ Kernel version        = <kernel\-version>
+ .br
+ Runtime environment   = z/VM
+ .PP
+-1 of 8: Collecting command output
++1 of 10: Collecting command output
+ .PP
+-2 of 8: Collecting z/VM command output
++2 of 10: Collecting z/VM command output
+ .PP
+-3 of 8: Collecting procfs
++3 of 10: Collecting procfs
+ .PP
+-4 of 8: Collecting sysfs
++4 of 10: Collecting sysfs
+ .PP
+-5 of 8: Collecting log files
++5 of 10: Collecting log files
+ .PP
+-6 of 8: Collecting config files
++6 of 10: Collecting config files
+ .PP
+-7 of 8: Collecting osa oat output skipped \- not available
++7 of 10: Collecting osa oat output skipped \- not available
+ .PP
+-8 of 8: Postprocessing
++8 of 10: Collecting OpenVSwitch output
++.PP
++9 of 10: Collecting domain xml files
++.PP
++10 of 10: Postprocessing
+ .PP
+ Finalizing: Creating archive with collected data
+ .PP
+-- 
+2.7.4
+
+
+From 4395a521191081258de97c37422d4747d279adc1 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Thu, 5 May 2016 15:15:43 +0200
+Subject: [PATCH 55/60] chmem: fix memory block number calculation with memory
+ holes
+
+Description:  chmem: fix memory block number calculation with memory holes
+Symptom:      When memory holes are present, memory blocks at the end of
+              the total memory range can not be set online or offline with
+              chmem when the range parameter is used.
+Problem:      In chmem_range(), the total number of memory blocks is being
+              used instead of the maximum block number. With memory holes,
+              block numbering will not be contiguous and the total number
+              of blocks is smaller than the maximum block number + 1.
+Solution:     Calculate and use the maximum memory block number instead of
+              the total number of memory blocks.
+Reproduction: Define a memory hole under z/VM with DEF STOR CONFIG and try
+              to set the last memory blocks online or offline by using chmem
+              with the range parameter.
+---
+ zconf/chmem | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/zconf/chmem b/zconf/chmem
+index 1075c9d..26e029d 100755
+--- a/zconf/chmem
++++ b/zconf/chmem
+@@ -16,7 +16,7 @@ my $online = 0;
+ my $offline = 0;
+ my $memdir = "/sys/devices/system/memory";
+ my $block_size = 0;
+-my $total_blocks = 0;
++my $max_block_nr = 0;
+ my $devices = {};
+ my $dev_size;
+ my $blocks_per_dev = 0;
+@@ -221,7 +221,7 @@ sub chmem_range($$)
+ 	my $block = 0;
+ 	my $state;
+ 
+-	while ($start < $end && $block < $total_blocks - 1) {
++	while ($start < $end && $block < $max_block_nr) {
+ 		$block = int($start / ($block_size << 20));
+ 		$state = `cat $memdir/memory$block/state`;
+ 		chomp($state);
+@@ -263,9 +263,6 @@ sub chmem_check()
+ 		die "chmem: You cannot specify both options -e and -d.\n";
+ 	}
+ 
+-	foreach (@entries) {
+-		$total_blocks++;
+-	}
+ 	chmem_get_dev_size();
+ 	if ($dev_size >= $block_size) {
+ 		$blocks_per_dev = int($dev_size / $block_size);
+@@ -323,6 +320,8 @@ unless (GetOptions('v|version' => sub {chmem_version(); exit 0;},
+ if (@entries == 0) {
+ 	die "chmem: No memory hotplug interface in sysfs ($memdir).\n";
+ }
++$entries[-1] =~ /memory(\d+)/;
++$max_block_nr = $1;
+ 
+ chmem_read_devices();
+ chmem_check();
+-- 
+2.7.4
+
+
+From b40990837bee0b974a90067846d49f272720d722 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Thu, 5 May 2016 15:16:16 +0200
+Subject: [PATCH 56/60] libu2s: Fix busid parsing
+
+Description:  libu2s: Fix busid parsing
+Symptom:      dasdview displays a wrong busid and shows the error message
+              "Error: dasdview: Could not retrieve raw_track_access mode
+              information.", which is wrong as well.
+Problem:      dasdview retrieves the busid information from libu2s. Whenever
+              an FBA DASD is listed prior to the target DASD in
+              /proc/dasd/devices, the parsing will fail due to an additional
+              whitespace character. For example, an entry for ECKD devices
+              starts with "0.0.5e30(ECKD)...", while an entry for FBA starts
+              with "0.0.8000(FBA )...".
+Solution:     Change the busid parsing in libu2s by explicitly looking for the
+              closing bracket.
+Reproduction: Add an FBA device and then an ECKD device to the system and use
+              dasdview to display information about the ECKD device.
+              # dasdview -i /dev/dasdX
+---
+ libu2s/u2s.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/libu2s/u2s.c b/libu2s/u2s.c
+index 40e7716..4618927 100644
+--- a/libu2s/u2s.c
++++ b/libu2s/u2s.c
+@@ -236,7 +236,7 @@ static int find_busid_in_proc(int maja, int mina, char *busid)
+ 	filp = fopen("/proc/dasd/devices", "r");
+ 	if (!filp)
+ 		return rc;
+-	while (fscanf(filp, "%[^(] %*s at ( %d : %d %*[^\n]\n",
++	while (fscanf(filp, "%[^(] %*[^)] ) at ( %d : %d %*[^\n]\n",
+ 		      bus, &majb, &minb) != EOF) {
+ 		if ((maja == majb) && (mina == minb)) {
+ 			strncpy(busid, bus, BUSIDSIZE + 1);
+-- 
+2.7.4
+
+
+From 5de64cf85340ea2b4c4ad9502e3ea4ea2d3d8dd5 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Thu, 5 May 2016 15:16:45 +0200
+Subject: [PATCH 57/60] dbginfo.sh: Extend data collection for network
+
+Description:  dbginfo.sh: Extend data collection for network
+Symptom:      This update covers various symptoms on dbginfo.sh
+              data collection:
+              - There is no data collected for network
+              configuration files for certain distribution.
+              - Local variables declarations and assignments
+              are not separated.
+Problem:      Following problems exist:
+              - No data collected for configuation in /etc/network
+              - Some local variables are assigned when declared.
+Solution:     - Extend the data collection to add /etc/network
+              - Separate local variables declarations and assignments
+              - Correct typos.
+Reproduction: Run this script and verify the output
+ Please enter the commit message for your changes. Lines starting
+---
+ scripts/dbginfo.sh | 60 +++++++++++++++++++++++++++++++++++-------------------
+ 1 file changed, 39 insertions(+), 21 deletions(-)
+
+diff --git a/scripts/dbginfo.sh b/scripts/dbginfo.sh
+index d838a63..fdbc601 100755
+--- a/scripts/dbginfo.sh
++++ b/scripts/dbginfo.sh
+@@ -123,7 +123,7 @@ if test -z "${paramWORKDIR_BASE}"; then
+     exit 1
+ fi
+ if test ! -d "${paramWORKDIR_BASE}"; then
+-    echo "${SCRIPTNAME}: Error: The specified directory \"${paramWORKDIR_BASE}\" does ont exist!"
++    echo "${SCRIPTNAME}: Error: The specified directory \"${paramWORKDIR_BASE}\" does not exist!"
+     echo
+     exit 1
+ fi
+@@ -349,6 +349,7 @@ CONFIGFILES="\
+   /etc/modprobe.d\
+   /etc/mtab\
+   /etc/multipath\
++  /etc/network\
+   /etc/networks\
+   /etc/pam.d\
+   /etc/profile\
+@@ -518,8 +519,9 @@ VM_CMDS="q userid\
+ ########################################
+ collect_cmdsout() {
+     local cmd
+-    local ifs_orig="${IFS}"
++    local ifs_orig
+ 
++    ifs_orig="${IFS}"
+     pr_syslog_stdout "1 of ${COLLECTION_COUNT}: Collecting command output"
+ 
+     IFS=:
+@@ -538,8 +540,13 @@ collect_vmcmdsout() {
+     local cp_command
+     local vm_cmds
+     local vm_userid
+-    local module_loaded=1
+-    local ifs_orig="${IFS}"
++    local module_loaded
++    local ifs_orig
++    local cp_buffer_size
++    local rc_buffer_size
++
++    module_loaded=1
++    ifs_orig="${IFS}"
+ 
+     if echo "${RUNTIME_ENVIRONMENT}" | grep -qi "z/VM" >/dev/null 2>&1; then
+ 	pr_syslog_stdout "2 of ${COLLECTION_COUNT}: Collecting z/VM command output"
+@@ -568,8 +575,8 @@ collect_vmcmdsout() {
+ 	IFS=:
+ 	for vm_command in ${vm_cmds}; do
+ 	    IFS="${ifs_orig}"
+-	    local cp_buffer_size=2
+-	    local rc_buffer_size=2
++	    cp_buffer_size=2
++	    rc_buffer_size=2
+ 	    while test ${rc_buffer_size} -eq 2 && test ${cp_buffer_size} -lt 1024; do
+ 		cp_buffer_size=$(( cp_buffer_size * 2 ))
+ 
+@@ -610,10 +617,11 @@ collect_procfs() {
+ 
+ ########################################
+ collect_sysfs() {
+-    local debugfs_mounted=0
++    local debugfs_mounted
+     local dir_name
+     local file_name
+ 
++    debugfs_mounted=0
+     # Requires kernel version newer then 2.4
+     if test "${LINUX_SUPPORT_SYSFS}" -eq 0; then
+ 	pr_syslog_stdout "4 of ${COLLECTION_COUNT}: Collecting sysfs"
+@@ -685,9 +693,11 @@ collect_configfiles() {
+ 
+ ########################################
+ collect_osaoat() {
+-    local network_devices=$(lsqeth 2>/dev/null | grep "Device name" | sed 's/.*:[[:space:]]\+\([^[:space:]]*\)[[:space:]]\+/\1/g')
++    local network_devices
+     local network_device
+ 
++    network_devices=$(lsqeth 2>/dev/null | grep "Device name" \
++                     | sed 's/.*:[[:space:]]\+\([^[:space:]]*\)[[:space:]]\+/\1/g')
+     if which qethqoat >/dev/null 2>&1; then
+ 	if test -n "${network_devices}"; then
+ 	    pr_syslog_stdout "7 of ${COLLECTION_COUNT}: Collecting osa oat output"
+@@ -708,25 +718,27 @@ collect_osaoat() {
+ ########################################
+ # OpenVSwitch
+ collect_ovs() {
+-    local br_list=$(ovs-vsctl list-br)
++    local br_list
+     local ovscmd
+     local bridge
+     local ovsbrcmd
+-    local OVSCMDS="ovs-dpctl -s show\
+-                  :ovs-vsctl -t 5 show\
+-                  :ovsdb-client dump\
+-                  "
++    local ovscmds
+     local ovsbrcmds
+ 
++    br_list=$(ovs-vsctl list-br)
++    ovscmds="ovs-dpctl -s show\
++            :ovs-vsctl -t 5 show\
++            :ovsdb-client dump\
++            "
+     if test -n "${br_list}"; then
+         pr_syslog_stdout "8 of ${COLLECTION_COUNT}: Collecting OpenVSwitch output"
+         IFS=:
+-          for ovscmd in ${OVSCMDS}; do
++          for ovscmd in ${ovscmds}; do
+             IFS=${ifs_orig} call_run_command "${ovscmd}" "${OUTPUT_FILE_OVS}.out"
+           done
+         IFS="${ifs_orig}"
+ 
+-        while read -r bridge; do
++        for bridge in ${br_list}; do
+         ovsbrcmds="ovs-ofctl show ${bridge}\
+                     :ovs-ofctl dump-flows ${bridge}\
+                     :ovs-appctl fdb/show ${bridge}\
+@@ -736,7 +748,7 @@ collect_ovs() {
+             IFS=${ifs_orig} call_run_command "${ovsbrcmd}" "${OUTPUT_FILE_OVS}.out"
+           done
+          IFS="${ifs_orig}"
+-        done <<< "$br_list"
++        done
+     else
+         pr_syslog_stdout "8 of ${COLLECTION_COUNT}: Collecting OpenVSwitch output skipped"
+     fi
+@@ -746,9 +758,10 @@ collect_ovs() {
+ 
+ ########################################
+ collect_domain_xml() {
+-    local domain_list=$(virsh list --all --name)
++    local domain_list
+     local domain
+ 
++    domain_list=$(virsh list --all --name)
+     if test -n "${domain_list}"; then
+         pr_syslog_stdout "9 of ${COLLECTION_COUNT}: Collecting domain xml files"
+ 	  for domain in ${domain_list}; do
+@@ -824,9 +837,13 @@ post_processing() {
+ # Be aware that this output must be
+ # redirected into a separate logfile
+ call_run_command() {
+-    local cmd="${1}"
+-    local logfile="${2}"
+-    local raw_cmd=$(echo "${cmd}" | sed -ne 's/^\([^[:space:]]*\).*$/\1/p')
++    local cmd
++    local logfile
++    local raw_cmd
++
++    cmd="${1}"
++    logfile="${2}"
++    raw_cmd=$(echo "${cmd}" | sed -ne 's/^\([^[:space:]]*\).*$/\1/p')
+ 
+     echo "#######################################################" >> "${logfile}"
+     echo "${USER}@${SYSTEMHOSTNAME:-localhost}> ${cmd}" >> "${logfile}"
+@@ -855,8 +872,9 @@ call_run_command() {
+ ########################################
+ call_collect_file() {
+     local directory_name
+-    local file_name="${1}"
++    local file_name
+ 
++    file_name="${1}"
+     echo " ${file_name}"
+ 
+     directory_name=$(dirname "${file_name}" 2>/dev/null)
+-- 
+2.7.4
+
+
+From 489a971551e42cfdbf594a5b35ff6188bbf3a1ce Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Thu, 30 Jun 2016 12:27:41 +0200
+Subject: [PATCH 58/60] zipl/boot: fix failed start subchannel in FBA loader
+
+Description:  zipl/boot: fix failed start subchannel in FBA loader
+Symptom:      IPL of a FBA device fails with:
+              Start subchannel failed
+              disabled wait PSW 00020000 80000000 00000000 00004502
+Problem:      The FBA loader has only a limited amount of memory to build CCW
+              requests. Therefore larger I/O requests need to be split.
+              This splitting was off by one leading to the fact that one CCW
+              request uses memory of another data structure which in turn leads
+              to corrupted data.
+Solution:     Fix by correcting the split rule.
+Reproduction: IPL a FBA device.
+              The error might occur randomly depending on the size of the
+              kernel image and offsets within it.
+---
+ zipl/boot/fba2.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/zipl/boot/fba2.c b/zipl/boot/fba2.c
+index a280455..973d1a5 100644
+--- a/zipl/boot/fba2.c
++++ b/zipl/boot/fba2.c
+@@ -59,7 +59,7 @@ restart:
+ 	memset(irb, 0, sizeof(struct irb));
+ 	memset(&orb, 0, sizeof(struct orb));
+ 
+-	if (blockptr->blockct > MAX_BLOCKCT) {
++	if (blockptr->blockct >= MAX_BLOCKCT) {
+ 		record_number = MAX_BLOCKCT - 1;
+ 		blockptr->blockct -= MAX_BLOCKCT;
+ 	} else {
+-- 
+2.7.4
+
+
+From 2a8427a6caf2ce49c1179d106cebe8160abdb8b5 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Thu, 21 Jul 2016 11:17:41 +0200
+Subject: [PATCH 59/60] chreipl/virtio: fix chreipl node for virtio-blk disks
+
+Description:  chreipl/virtio: fix chreipl node for virtio-blk disks
+Symptom:      chreipl node <mount point> for a virtio-blk disk fails:
+              Could not find DASD CCW device "virtio1"
+Problem:      The sysfs walking code to resolve the device is not
+              handling virtio devices correctly.
+Solution:     Use the realpath of the device to get the busid for all
+              supported devices.
+Reproduction: Run chreipl node <mountpoint> with virtio-blk devices as
+              backing for mount point.
+---
+ ipl_tools/ccw.c | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/ipl_tools/ccw.c b/ipl_tools/ccw.c
+index edfe3a8..b4d13c5 100644
+--- a/ipl_tools/ccw.c
++++ b/ipl_tools/ccw.c
+@@ -76,21 +76,19 @@ out_fclose:
+ static int ccw_busid_get_sysfs_new(const char *device, char *busid)
+ {
+ 	char path[PATH_MAX], buf[4096];
+-	char *ptr;
+ 
+ 	memset(buf, 0, sizeof(buf));
+ 	snprintf(path, sizeof(path), "/sys/block/%s/device", device);
+-	if (readlink(path, buf, sizeof(buf) - 1) == -1)
++	if (realpath(path, buf) == NULL)
+ 		return -1;
+ 
+ 	/*
+ 	 * The output has the following format:
+-	 *  ../../../0.0.4e13
++	 * /sys/devices/css0/0.0.0119/0.0.3f19/block/dasda
++	 * /sys/devices/css0/0.0.0000/0.0.0000/virtio0/block/vda
+ 	 */
+-	ptr = strrchr(buf, '/');
+-	if (!ptr)
+-		ERR_EXIT("Could not read \"%s\"", path);
+-	strncpy(busid, ptr + 1, 9);
++	if (sscanf(buf, "/sys/devices/css0/%*[0-9a-f.]/%[0-9a-f.]", busid) != 1)
++		return -1;
+ 	return 0;
+ }
+ 
+-- 
+2.7.4
+
+
+From 847bf727c3aa8386441c08c8d4890cf76d19af9b Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Wed, 7 Sep 2016 21:36:58 +0200
+Subject: [PATCH 60/60] zipl: Fix installation on multipath target with failed
+ paths
+
+Description:  zipl: Fix installation on multipath target with failed paths
+Symptom:      When zipl is used to install an IPL record on a multipath target
+              where the first path is in failed state, zipl will abort with the
+              following error message:
+                Run /lib/s390-tools/zipl_helper.device-mapper /boot
+                Use of uninitialized value $blocksize in scalar chomp at
+                      /lib/s390-tools/zipl_helper.device-mapper line 518.
+                Error: Could not get block size for sdX
+                Error: Script could not determine target parameters
+Problem:      The first path of a multipath target is used to determine the
+              base device of a logical device.
+Solution:     Fix this by skipping failed paths of a multipath target when
+              determining the actual base device of a logical device.
+              Parse output of "dmsetup status" as generated by
+              linux/drivers/md/dm-mpath.c:multipath_status routine.
+Reproduction: Run zipl on a multipath target with first path in failed state.
+---
+ zipl/src/zipl_helper.device-mapper | 80 +++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 79 insertions(+), 1 deletion(-)
+
+diff --git a/zipl/src/zipl_helper.device-mapper b/zipl/src/zipl_helper.device-mapper
+index c1f0924..5e352ab 100644
+--- a/zipl/src/zipl_helper.device-mapper
++++ b/zipl/src/zipl_helper.device-mapper
+@@ -79,6 +79,7 @@ sub get_major_minor($);
+ sub get_table($$);
+ sub get_linear_data($$);
+ sub get_mirror_data($$);
++sub get_multipath_status($);
+ sub get_multipath_data($$);
+ sub filter_table($$$);
+ sub get_target_start($);
+@@ -364,11 +365,88 @@ out_error:
+ 	    "'$dev_name'\n");
+ }
+ 
++# get_multipath_status(device)
++# Return map of nodes to F/A flags (i.e. $map{$node} is either "A" or "F").
++# See linux/drivers/md/dm-mpath.c:multipath_status for details.
++sub get_multipath_status($)
++{
++	my $dev = shift();
++	my %map;
++	my $str;
++	my $failed = 0;
++
++	open(my $fh, "$dmsetup status /dev/$dev 2>/dev/null|") or return undef;
++	while ($str = <$fh>) {
++		# sample output (single line):
++		# 0 67108864 multipath \
++		# 	2 0 0 \
++		#	0 \
++		#	2 2 \
++		#		E 0 \
++		#		2 2 \
++		#			8:16 F 1 \
++		#				0 1 \
++		#			8:0 F 1 \
++		#				0 1 \
++		#		A 0 \
++		#		2 2 \
++		#			8:32 A 0 \
++		#				0 1 \
++		#			8:48 A 0 \
++		#				0 1
++		my @line = split(/\s+/, $str);
++		next if !@line;
++
++		my ($start, $length, $type) = splice(@line, 0, 3);
++		next if $type ne "multipath";
++
++		my $cnt = shift(@line); # Remove #multipath_feature_args +
++		splice(@line, 0, $cnt) if $cnt > 0; # multipath_feature_args
++
++		$cnt = shift(@line); # Remove #handler_status_args +
++		splice(@line, 0, $cnt) if $cnt > 0; # handler_status_args
++
++		# num_groups init_group_number ...
++		my ($ngr, $ign) = splice(@line, 0, 2);
++		for (my $g = 0; $g < $ngr; $g++) {
++			# Remove group_state + #ps_status_args
++			# group_state: D(isabled), A(ctive), or E(nabled)
++			my ($state, $cnt) = splice(@line, 0, 2);
++			# Remove ps_status_args*
++			splice(@line, 0, $cnt) if $cnt > 0;
++			# Remove #paths + #selector_args
++			my ($paths, $nsa) = splice(@line, 0, 2);
++			for (my $p = 0; $p < $paths; $p++) {
++				# Fetch single path description
++				my ($node, $active, $fail_cnt)
++					= splice(@line, 0, 3);
++				# active: A(ctive) or F(ailed)
++				$map{$node} = $active;
++				$failed++ if $active ne "A";
++				# Remove selector_args*
++				splice(@line, 0, $nsa) if $nsa > 0;
++			}
++		}
++	}
++	close($fh);
++
++	die ("Error: No paths found for '$dev'\n") if scalar(keys %map) == 0;
++	if ($failed) {
++		die ("Error: All paths for '$dev' failed\n")
++			if $failed == scalar(keys %map);
++
++		print(STDERR "Warning: There are one or more failed paths for"
++			." device '$dev'\n");
++	}
++	return \%map;
++}
++
+ # get_multipath_data(dev_name, args)
+ # Returns [[major1, minor1], [major2, minor2], ..]
+ sub get_multipath_data($$)
+ {
+ 	my ($dev_name, $args) = @_;
++	my $status = get_multipath_status($dev_name);
+ 	my @argv = split(/\s+/, $args);
+ 	my @data;
+ 
+@@ -401,7 +479,7 @@ sub get_multipath_data($$)
+ 			if (!($argv[0] =~ /(\d+):(\d+)/)) {
+ 				goto out_error;
+ 			}
+-			push(@data, [$1, $2]);
++			push(@data, [$1, $2]) if $status->{$argv[0]} eq "A";
+ 			# Remove device + deviceargs
+ 			splice(@argv, 0, 1 + $num_path_args);
+ 		}
+-- 
+2.7.4
 
