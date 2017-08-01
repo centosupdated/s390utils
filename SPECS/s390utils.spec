@@ -5,7 +5,7 @@ Name:           s390utils
 Summary:        Utilities and daemons for IBM System/z
 Group:          System Environment/Base
 Version:        1.23.0
-Release:        28%{?dist}
+Release:        30%{?dist}
 Epoch:          2
 License:        GPLv2 and GPLv2+ and CPL
 ExclusiveArch:  s390 s390x
@@ -388,6 +388,7 @@ fi
 /sbin/zgetdump
 /sbin/znetconf
 /sbin/dbginfo.sh
+%{_bindir}/dump2tar
 %{_bindir}/lscpumf
 %{_sbindir}/lsluns
 %{_sbindir}/lsmem
@@ -408,6 +409,7 @@ fi
 %config(noreplace) %{_sysconfdir}/sysconfig/dumpconf
 /lib/s390-tools
 %{_mandir}/man1/dbginfo.sh.1*
+%{_mandir}/man1/dump2tar.1*
 %{_mandir}/man1/zfcpdbf.1*
 %{_mandir}/man1/lscpumf.1*
 %{_mandir}/man4/prandom.4*
@@ -781,6 +783,28 @@ User-space development files for the s390/s390x architecture.
 
 
 %changelog
+* Wed May 10 2017 Dan Horák <dhorak@redhat.com> - 2:1.23.0-30
+- ziomon: no blktrace kill which can corrupt kernel blktrace state (#1448889)
+- Resolves: #1448889
+
+* Tue Mar 07 2017 Dan Horák <dhorak@redhat.com> - 2:1.23.0-29
+- qeth: enable default drain (#1200491)
+- dasd: add query host access to volume support (#1274371)
+- vmur: manage print spool options (#1274372)
+- lsdasd: Add path information (#1274449)
+- cpuplugd: service failed to start on LPAR (#1380334)
+- qeth: Bridge HiperSockets to Ethernet (#1380769)
+- dasdfmt: Add new formatting modes 'quick' and 'expand' (#1380772)
+- qeth: Add IPv6 Priority Queuing (#1380786)
+- zipl: Enable DASD multi-volume dump for ssid != 0 (#1381847)
+- zipl: fix segmentation fault for -d on multipath targets (#1404668)
+- lsdasd/tunedasd: Add channel path aware erp (#1413661)
+- dbginfo: util improvements speedup (#1414008)
+- lscss: allow to specify devices from ssid > 2 (#1416417)
+- mon_fsstatd: fix double free in error path and skip virtual fs (#1421808)
+- Resolves: #1200491, #1274371, #1274372, #1274449, #1380334, #1380769, #1380772
+- Resolves: #1380786, #1381847, #1404668, #1413661, #1414008, #1416417, #1421808
+
 * Wed Sep 07 2016 Dan Horák <dhorak@redhat.com> - 2:1.23.0-28
 - zipl: Fix installation on multipath target with failed paths (#1373570)
 - Resolves: #1373570

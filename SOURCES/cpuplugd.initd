@@ -32,8 +32,8 @@ start() {
     [ -f $config ] || exit 6
     [ `id -u` -eq 0 ] || exit 4
 
-    # explicitly load cmm module, needed for memory hotplug
-    modprobe $module > /dev/null 2>&1 || exit 150
+    # explicitly load cmm module on z/VM, needed for memory hotplug
+    [ `systemd-detect-virt` = 'zvm' ] && { modprobe $module > /dev/null 2>&1 || exit 150; }
 
     echo -n $"Starting $prog: "
     daemon $exec -c $config
