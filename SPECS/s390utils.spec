@@ -2,10 +2,10 @@
 %define vipaver 2.1.0
 
 Name:           s390utils
-Summary:        Utilities and daemons for IBM System/z
+Summary:        Utilities and daemons for IBM z Systems
 Group:          System Environment/Base
 Version:        1.23.0
-Release:        30%{?dist}
+Release:        36%{?dist}
 Epoch:          2
 License:        GPLv2 and GPLv2+ and CPL
 ExclusiveArch:  s390 s390x
@@ -314,8 +314,6 @@ s390 base tools. This collection provides the following utilities:
                    adapters.
      - cio_ignore: Query and modify the contents of the CIO device driver
                    blacklist.
-     - lsmem:      Display the online status of the available memory.
-     - chmem:      Set hotplug memory online or offline.
 
    * dumpconf:
      Allows to configure the dump device used for system dump in case a kernel
@@ -391,11 +389,11 @@ fi
 %{_bindir}/dump2tar
 %{_bindir}/lscpumf
 %{_sbindir}/lsluns
-%{_sbindir}/lsmem
+%exclude %{_sbindir}/lsmem
 %{_sbindir}/lsreipl
 %{_sbindir}/lsshut
 %{_sbindir}/chcpumf
-%{_sbindir}/chmem
+%exclude %{_sbindir}/chmem
 %{_sbindir}/chreipl
 %{_sbindir}/chshut
 %{_sbindir}/ip_watcher.pl
@@ -404,6 +402,7 @@ fi
 %{_sbindir}/xcec-bridge
 %{_sbindir}/hyptop
 %{_bindir}/vmconvert
+%{_bindir}/zkey
 %{_initddir}/dumpconf
 %ghost %config(noreplace) %{_sysconfdir}/zipl.conf
 %config(noreplace) %{_sysconfdir}/sysconfig/dumpconf
@@ -412,12 +411,13 @@ fi
 %{_mandir}/man1/dump2tar.1*
 %{_mandir}/man1/zfcpdbf.1*
 %{_mandir}/man1/lscpumf.1*
+%{_mandir}/man1/zkey.1*
 %{_mandir}/man4/prandom.4*
 %{_mandir}/man5/zipl.conf.5*
 %{_mandir}/man8/chccwdev.8*
 %{_mandir}/man8/chchp.8*
 %{_mandir}/man8/chcpumf.8*
-%{_mandir}/man8/chmem.8*
+%exclude %{_mandir}/man8/chmem.8*
 %{_mandir}/man8/chreipl.8*
 %{_mandir}/man8/chshut.8*
 %{_mandir}/man8/chzcrypt.8*
@@ -432,7 +432,7 @@ fi
 %{_mandir}/man8/lschp.8*
 %{_mandir}/man8/lscss.8*
 %{_mandir}/man8/lsdasd.8*
-%{_mandir}/man8/lsmem.8*
+%exclude %{_mandir}/man8/lsmem.8*
 %{_mandir}/man8/lsluns.8*
 %{_mandir}/man8/lsqeth.8*
 %{_mandir}/man8/lsreipl.8*
@@ -783,6 +783,31 @@ User-space development files for the s390/s390x architecture.
 
 
 %changelog
+* Tue Feb 27 2018 Dan Horák <dhorak@redhat.com> - 2:1.23.0-36
+- hmcdrvfs: fix parsing of link count >= 1000 (#1546816)
+- Resolves: #1546816
+
+* Thu Dec 21 2017 Dan Horák <dhorak@redhat.com> - 2:1.23.0-35
+- zcrypt: Add multidomain support (#1525492)
+- Resolves: #1525492
+
+* Thu Dec 07 2017 Dan Horák <dhorak@redhat.com> - 2:1.23.0-34
+- lsluns: Fix filter handling and documentation enhancements (#1519452)
+- Resolves: #1519452
+
+* Mon Oct 23 2017 Dan Horák <dhorak@redhat.com> - 2:1.23.0-33
+- exclude lsmem/chmem as util-linux provides them now
+- Related: #1496421
+
+* Mon Oct 02 2017 Dan Horák <dhorak@redhat.com> - 2:1.23.0-32
+- zkey: add new tool (#1489741)
+- Resolves: #1489741
+
+* Fri Aug 25 2017 Dan Horák <dhorak@redhat.com> - 2:1.23.0-31
+- qethqoat: fix OSA E6 detection (#1479462)
+- lsdasd: Incomplete display of extended information (#1479469)
+- Resolves: #1479462, #1479469
+
 * Wed May 10 2017 Dan Horák <dhorak@redhat.com> - 2:1.23.0-30
 - ziomon: no blktrace kill which can corrupt kernel blktrace state (#1448889)
 - Resolves: #1448889
