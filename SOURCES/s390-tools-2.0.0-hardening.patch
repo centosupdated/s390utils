@@ -1,0 +1,103 @@
+From f36840f6711a2fa2fd4be42e167b5f67d1b4267f Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Tue, 5 Nov 2013 15:34:11 +0100
+Subject: [PATCH 1/2] build daemons hardened
+
+---
+ common.mak         | 3 +++
+ cpuplugd/Makefile  | 4 +++-
+ mon_tools/Makefile | 3 +++
+ osasnmpd/Makefile  | 3 +++
+ 4 files changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/common.mak b/common.mak
+index 3d82545..4c6d0f6 100644
+--- a/common.mak
++++ b/common.mak
+@@ -203,6 +203,9 @@ ALL_CXXFLAGS	= -DS390_TOOLS_RELEASE=$(S390_TOOLS_RELEASE) \
+ ALL_CPPFLAGS	= -I $(rootdir)include $(CPPFLAGS)
+ ALL_LDFLAGS	= $(LDFLAGS)
+ 
++DAEMON_CFLAGS	= -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1
++DAEMON_LDFLAGS	= -specs=/usr/lib/rpm/redhat/redhat-hardened-ld
++
+ # make G=1
+ # Compile tools so that gcov can be used to collect code coverage data.
+ # See the gcov man page for details.
+diff --git a/cpuplugd/Makefile b/cpuplugd/Makefile
+index a9a49ab..2c3c9e3 100644
+--- a/cpuplugd/Makefile
++++ b/cpuplugd/Makefile
+@@ -1,5 +1,7 @@
+ include ../common.mak
+ 
++CFLAGS += $(DAEMON_CFLAGS)
++
+ all: cpuplugd
+ 
+ LDLIBS += -lm
+@@ -7,7 +9,7 @@ LDLIBS += -lm
+ OBJECTS = daemon.o cpu.o info.o terms.o config.o main.o getopt.o mem.o
+ 
+ cpuplugd: $(OBJECTS)
+-	$(LINK) $(ALL_LDFLAGS) $^ $(LOADLIBES) $(LDLIBS) -o $@
++	$(LINK) $(DAEMON_LDFLAGS) $(LDFLAGS) $^ $(LOADLIBES) $(LDLIBS) -o $@
+ 
+ clean:
+ 	rm -f cpuplugd $(OBJECTS)
+diff --git a/mon_tools/Makefile b/mon_tools/Makefile
+index aa95fe8..b84b1ce 100644
+--- a/mon_tools/Makefile
++++ b/mon_tools/Makefile
+@@ -1,5 +1,8 @@
+ include ../common.mak
+ 
++CFLAGS += $(DAEMON_CFLAGS)
++LDFLAGS += $(DAEMON_LDFLAGS)
++
+ all: mon_fsstatd mon_procd
+ 
+ mon_fsstatd: mon_fsstatd.o
+diff --git a/osasnmpd/Makefile b/osasnmpd/Makefile
+index ec67b26..5052108 100644
+--- a/osasnmpd/Makefile
++++ b/osasnmpd/Makefile
+@@ -2,6 +2,9 @@ include ../common.mak
+ LDLIBS = `net-snmp-config --agent-libs`
+ CFLAGS += `net-snmp-config --cflags`
+ 
++CFLAGS += $(DAEMON_CFLAGS)
++LDFLAGS += $(DAEMON_LDFLAGS)
++
+ OBJS = ibmOSAMib.o ibmOSAMibUtil.o osasnmpd.o
+ 
+ ifeq (${HAVE_SNMP},0)
+-- 
+2.13.5
+
+
+From 6f695cb66129573caf7766390e426dd531b4f093 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Mon, 25 Sep 2017 14:39:08 +0200
+Subject: [PATCH 2/2] harden cpacfstats
+
+---
+ cpacfstats/Makefile | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/cpacfstats/Makefile b/cpacfstats/Makefile
+index b7e7954..f232ede 100644
+--- a/cpacfstats/Makefile
++++ b/cpacfstats/Makefile
+@@ -2,6 +2,8 @@ include ../common.mak
+ 
+ ALL_CPPFLAGS += -DVERSION=$(VERSION)
+ 
++CFLAGS += $(DAEMON_CFLAGS)
++LDFLAGS += $(DAEMON_LDFLAGS)
+ 
+ ifeq (${HAVE_PFM},0)
+ 
+-- 
+2.13.5
+
