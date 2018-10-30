@@ -5,7 +5,7 @@ Name:           s390utils
 Summary:        Utilities and daemons for IBM z Systems
 Group:          System Environment/Base
 Version:        1.23.0
-Release:        36%{?dist}
+Release:        41%{?dist}
 Epoch:          2
 License:        GPLv2 and GPLv2+ and CPL
 ExclusiveArch:  s390 s390x
@@ -32,6 +32,8 @@ Source17:       ccw.udev
 Source18:       cpuplugd.initd
 Source19:       mon_statd.initd
 Source21:       normalize_dasd_arg
+Source22:       s390-crypto.conf
+Source23:       s390-pkey.conf
 
 Patch1:         s390-tools-1.23.0-fedora.patch
 Patch2:         s390-tools-1.23.0-hardening.patch
@@ -188,6 +190,11 @@ install -p -m 644 %{SOURCE17} ${RPM_BUILD_ROOT}/lib/udev/rules.d/81-ccw.rules
 # zipl.conf to be ghosted
 touch ${RPM_BUILD_ROOT}%{_sysconfdir}/zipl.conf
 
+# kernel crypto modules
+mkdir -p ${RPM_BUILD_ROOT}/usr/lib/modules-load.d/
+install -p -m 644 %{SOURCE22} ${RPM_BUILD_ROOT}/usr/lib/modules-load.d/
+install -p -m 644 %{SOURCE23} ${RPM_BUILD_ROOT}/usr/lib/modules-load.d/
+
 
 %files
 %doc README
@@ -338,6 +345,10 @@ For more information refer to the following publications:
    * "Device Drivers, Features, and Commands" chapter "Useful Linux commands"
    * "Using the dump tools"
 
+%pre base
+# check for zkeyadm group and create it
+getent group zkeyadm > /dev/null || groupadd -r zkeyadm
+
 %post base
 /sbin/chkconfig --add dumpconf
 /sbin/chkconfig --add cpi
@@ -456,6 +467,8 @@ fi
 %{_mandir}/man8/zipl.8*
 %dir %{_datadir}/s390-tools/
 %{_datadir}/s390-tools/cpumf/
+%dir %attr(0770,root,zkeyadm) %{_sysconfdir}/zkey
+%dir %attr(0770,root,zkeyadm) %{_sysconfdir}/zkey/repository
 
 # Additional Redhat specific stuff
 /boot/tape0
@@ -481,6 +494,8 @@ fi
 /lib/udev/rules.d/59-dasd.rules
 /lib/udev/rules.d/60-readahead.rules
 /lib/udev/rules.d/81-ccw.rules
+/usr/lib/modules-load.d/s390-crypto.conf
+/usr/lib/modules-load.d/s390-pkey.conf
 
 # src_vipa
 %{_bindir}/src_vipa.sh
@@ -783,6 +798,29 @@ User-space development files for the s390/s390x architecture.
 
 
 %changelog
+* Tue Jul 31 2018 Dan Horák <dhorak@redhat.com> - 2:1.23.0-41
+- add missing zkey infrastructure (#1610242)
+- Resolves: #1610242
+
+* Wed Jul 25 2018 Dan Horák <dhorak@redhat.com> - 2:1.23.0-40
+- explicitly load s390 kernel crypto modules (#1569202)
+- Resolves: #1569202
+
+* Thu Jul 12 2018 Dan Horák <dhorak@redhat.com> - 2:1.23.0-39
+- mon_procd: fix parsing of /proc/<pid>/stat (#1598786)
+- Resolves: #1598786
+
+* Thu Jun 28 2018 Dan Horák <dhorak@redhat.com> - 2:1.23.0-38
+- dbginfo.sh: Extend data collection (#1594225)
+- Resolves: #1594225
+
+* Thu Jun 14 2018 Dan Horák <dhorak@redhat.com> - 2:1.23.0-37
+- dbginfo: Collect NVMe-related debug data (#1519404)
+- zkey: Add support of protected key crypto for dm-crypt (#1546153)
+- cpumf: Add CPU-MF hardware counters for z13/z13 and z14 (#1548506)
+- lszcrypt: CEX6S exploitation (#1571767)
+- Resolves: #1519404 #1546153 #1548506 #1571767
+
 * Tue Feb 27 2018 Dan Horák <dhorak@redhat.com> - 2:1.23.0-36
 - hmcdrvfs: fix parsing of link count >= 1000 (#1546816)
 - Resolves: #1546816
