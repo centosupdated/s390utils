@@ -4,7 +4,7 @@
 Name:           s390utils
 Summary:        Utilities and daemons for IBM z Systems
 Group:          System Environment/Base
-Version:        2.1.0
+Version:        2.2.0
 Release:        2%{?dist}
 Epoch:          2
 License:        MIT
@@ -28,7 +28,7 @@ Source16:       ccw_init
 Source17:       ccw.udev
 Source21:       normalize_dasd_arg
 
-Patch1:         s390-tools-2.0.0-hardening.patch
+Patch1:         s390-tools-2.2.0-hardening.patch
 
 Patch1000:      cmsfs-1.1.8-warnings.patch
 Patch1001:      cmsfs-1.1.8-kernel26.patch
@@ -383,8 +383,6 @@ For more information refer to the following publications:
 %{_sbindir}/zipl
 %{_sbindir}/znetconf
 %{_bindir}/lscpumf
-%exclude %{_sbindir}/lsmem
-%exclude %{_sbindir}/chmem
 %{_bindir}/dump2tar
 %{_bindir}/vmconvert
 %{_bindir}/zkey
@@ -441,8 +439,6 @@ For more information refer to the following publications:
 %{_mandir}/man8/zgetdump.8*
 %{_mandir}/man8/znetconf.8*
 %{_mandir}/man8/zipl.8*
-%exclude %{_mandir}/man8/chmem.8*
-%exclude %{_mandir}/man8/lsmem.8*
 %dir %{_datadir}/s390-tools/
 %{_datadir}/s390-tools/cpumf/
 %{_datadir}/s390-tools/netboot/
@@ -791,6 +787,14 @@ User-space development files for the s390/s390x architecture.
 
 
 %changelog
+* Thu Jul 12 2018 Dan Horák <dhorak@redhat.com> - 2:2.2.0-2
+- fix build with kernel 4.x (#1600224)
+- Resolves: #1600224
+
+* Wed May 09 2018 Dan Horák <dhorak@redhat.com> - 2:2.2.0-1
+- rebased to 2.2.0 (#1521047)
+- Resolves: #1521047
+
 * Mon Oct 23 2017 Dan Horák <dhorak@redhat.com> - 2:2.1.0-2
 - exclude lsmem/chmem as util-linux provides them now
 - Resolves: #1457948
