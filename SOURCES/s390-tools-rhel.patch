@@ -1,0 +1,3535 @@
+From ab2402c95f031ad97544a86e4418cb765313eee8 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Fri, 31 Aug 2018 10:07:35 +0200
+Subject: [PATCH 01/17] drop LOADLIBES variable
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Remove depreciated LOADLIBES variable from the Makefile rules, LDLIBS serves
+the same purpose these days.
+
+Signed-off-by: Dan Horák <dan@danny.cz>
+---
+ common.mak         |  2 +-
+ cpuplugd/Makefile  |  2 +-
+ ipl_tools/Makefile |  2 +-
+ vmconvert/Makefile |  2 +-
+ vmur/Makefile      |  2 +-
+ ziomon/Makefile    | 10 +++++-----
+ 6 files changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/common.mak b/common.mak
+index 571fb30..6f0990e 100644
+--- a/common.mak
++++ b/common.mak
+@@ -239,7 +239,7 @@ endif
+ 	$(CXX) $(ALL_CPPFLAGS) $(ALL_CXXFLAGS) -c $< -o $@
+ 
+ %: %.o
+-	$(LINK) $(ALL_LDFLAGS) $^ $(LOADLIBES) $(LDLIBS) -o $@
++	$(LINK) $(ALL_LDFLAGS) $^ $(LDLIBS) -o $@
+ 
+ %.a:
+ 	$(AR) rcs $@ $^
+diff --git a/cpuplugd/Makefile b/cpuplugd/Makefile
+index a9a49ab..916638d 100644
+--- a/cpuplugd/Makefile
++++ b/cpuplugd/Makefile
+@@ -7,7 +7,7 @@ LDLIBS += -lm
+ OBJECTS = daemon.o cpu.o info.o terms.o config.o main.o getopt.o mem.o
+ 
+ cpuplugd: $(OBJECTS)
+-	$(LINK) $(ALL_LDFLAGS) $^ $(LOADLIBES) $(LDLIBS) -o $@
++	$(LINK) $(ALL_LDFLAGS) $^ $(LDLIBS) -o $@
+ 
+ clean:
+ 	rm -f cpuplugd $(OBJECTS)
+diff --git a/ipl_tools/Makefile b/ipl_tools/Makefile
+index 128ec3e..506d5cd 100644
+--- a/ipl_tools/Makefile
++++ b/ipl_tools/Makefile
+@@ -6,7 +6,7 @@ objects = main.o ccw.o fcp.o system.o shutdown.o \
+ 	  cmd_lsshut.o cmd_chshut.o cmd_lsreipl.o cmd_chreipl.o proc.o
+ 
+ chreipl: $(objects)
+-	$(LINK) $(ALL_LDFLAGS) $^ $(LOADLIBES) $(LDLIBS) -o $@
++	$(LINK) $(ALL_LDFLAGS) $^ $(LDLIBS) -o $@
+ 
+ lsreipl:
+ 	ln -sf chreipl lsreipl
+diff --git a/vmconvert/Makefile b/vmconvert/Makefile
+index 4d0216c..380eb19 100644
+--- a/vmconvert/Makefile
++++ b/vmconvert/Makefile
+@@ -9,7 +9,7 @@ libs =  $(rootdir)/libvmdump/libvmdump.a
+ objects = vmconvert.o
+ 
+ vmconvert: $(objects) $(libs)
+-	$(LINKXX) $(ALL_LDFLAGS) $^ $(LOADLIBES) $(LDLIBS) -o $@
++	$(LINKXX) $(ALL_LDFLAGS) $^ $(LDLIBS) -o $@
+ 
+ install: all
+ 	$(INSTALL) -d -m 755 $(DESTDIR)$(USRBINDIR) $(DESTDIR)$(MANDIR)/man1
+diff --git a/vmur/Makefile b/vmur/Makefile
+index 1a6bddc..2c1c2d5 100644
+--- a/vmur/Makefile
++++ b/vmur/Makefile
+@@ -11,7 +11,7 @@ libs =  $(rootdir)/libvmdump/libvmdump.a \
+ objects = vmur.o
+ 
+ vmur: $(objects) $(libs)
+-	$(LINKXX) $(ALL_LDFLAGS) $^ $(LOADLIBES) $(LDLIBS) -o $@
++	$(LINKXX) $(ALL_LDFLAGS) $^ $(LDLIBS) -o $@
+ 
+ install: all
+ 	$(INSTALL) -d -m 755 $(DESTDIR)$(USRSBINDIR) $(DESTDIR)$(MANDIR)/man8
+diff --git a/ziomon/Makefile b/ziomon/Makefile
+index 778401b..61c2399 100644
+--- a/ziomon/Makefile
++++ b/ziomon/Makefile
+@@ -12,33 +12,33 @@ ziomon_mgr_main.o: ziomon_mgr.c
+ ziomon_mgr: LDLIBS += -lm
+ ziomon_mgr: ziomon_dacc.o ziomon_util.o ziomon_mgr_main.o ziomon_tools.o \
+ 	    ziomon_zfcpdd.o ziomon_msg_tools.o
+-	$(LINK) $(ALL_LDFLAGS) $^ $(LOADLIBES) $(LDLIBS) -o $@
++	$(LINK) $(ALL_LDFLAGS) $^ $(LDLIBS) -o $@
+ 
+ ziomon_util_main.o: ziomon_util.c ziomon_util.h
+ 	$(CC) -DWITH_MAIN $(ALL_CFLAGS) $(ALL_CPPFLAGS) -c $< -o $@
+ ziomon_util: LDLIBS += -lm
+ ziomon_util: ziomon_util_main.o ziomon_tools.o
+-	$(LINK) $(ALL_LDFLAGS) $^ $(LOADLIBES) $(LDLIBS) -o $@
++	$(LINK) $(ALL_LDFLAGS) $^ $(LDLIBS) -o $@
+ 
+ ziomon_zfcpdd_main.o: ziomon_zfcpdd.c ziomon_zfcpdd.h
+ 	$(CC) -DWITH_MAIN $(ALL_CFLAGS) $(ALL_CPPFLAGS) -c $< -o $@
+ ziomon_zfcpdd: LDLIBS += -lm -lrt -lpthread
+ ziomon_zfcpdd: ziomon_zfcpdd_main.o ziomon_tools.o
+-	$(LINK) $(ALL_LDFLAGS) $^ $(LOADLIBES) $(LDLIBS) -o $@
++	$(LINK) $(ALL_LDFLAGS) $^ $(LDLIBS) -o $@
+ 
+ ziorep_traffic: ziorep_traffic.o ziorep_framer.o ziorep_frameset.o \
+ 		ziorep_printers.o ziomon_dacc.o ziomon_util.o \
+ 		ziomon_msg_tools.o ziomon_tools.o ziomon_zfcpdd.o \
+ 		ziorep_cfgreader.o ziorep_collapser.o ziorep_utils.o \
+ 		ziorep_filters.o
+-	$(LINKXX) $(ALL_LDFLAGS) $^ $(LOADLIBES) $(LDLIBS) -o $@
++	$(LINKXX) $(ALL_LDFLAGS) $^ $(LDLIBS) -o $@
+ 
+ ziorep_utilization: ziorep_utilization.o ziorep_framer.o ziorep_frameset.o \
+ 		    ziorep_printers.o ziomon_dacc.o ziomon_util.o \
+ 		    ziomon_msg_tools.o ziomon_tools.o ziomon_zfcpdd.o \
+ 		    ziorep_cfgreader.o ziorep_collapser.o ziorep_utils.o \
+ 		    ziorep_filters.o
+-	$(LINKXX) $(ALL_LDFLAGS) $^ $(LOADLIBES) $(LDLIBS) -o $@
++	$(LINKXX) $(ALL_LDFLAGS) $^ $(LDLIBS) -o $@
+ 
+ install: all
+ 	$(SED) -e 's/%S390_TOOLS_VERSION%/$(S390_TOOLS_RELEASE)/' \
+-- 
+2.17.2
+
+
+From ed7cf76fd149a9fed3ce9f728e072bccc44997cb Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Fri, 31 Aug 2018 10:13:38 +0200
+Subject: [PATCH 02/17] zkey: Drop redundant include
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Dan Horák <dan@danny.cz>
+---
+ zkey/Makefile | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/zkey/Makefile b/zkey/Makefile
+index 68f35cf..725cb3b 100644
+--- a/zkey/Makefile
++++ b/zkey/Makefile
+@@ -22,7 +22,6 @@ else
+ 	INSTALL_TARGETS += zkey-cryptsetup-skip-cryptsetup2
+ endif
+ 
+-CPPFLAGS += -I../include
+ LIBS = $(rootdir)/libutil/libutil.a
+ 
+ detect-libcryptsetup.h:
+-- 
+2.17.2
+
+
+From 3a354d9d8e83a36edb9ce68fb85b3cc4afd19991 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Fri, 31 Aug 2018 10:17:07 +0200
+Subject: [PATCH 03/17] zkey: Be consistent when refering to libutil.a
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Dan Horák <dan@danny.cz>
+---
+ zkey/Makefile | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/zkey/Makefile b/zkey/Makefile
+index 725cb3b..7e2047a 100644
+--- a/zkey/Makefile
++++ b/zkey/Makefile
+@@ -22,7 +22,7 @@ else
+ 	INSTALL_TARGETS += zkey-cryptsetup-skip-cryptsetup2
+ endif
+ 
+-LIBS = $(rootdir)/libutil/libutil.a
++libs = $(rootdir)/libutil/libutil.a
+ 
+ detect-libcryptsetup.h:
+ 	echo "#include <libcryptsetup.h>" > detect-libcryptsetup.h
+@@ -69,10 +69,10 @@ keystore.o: keystore.c keystore.h properties.h
+ zkey-cryptsetup.o: check-dep-zkey-cryptsetup zkey-cryptsetup.c pkey.h misc.h
+ 
+ zkey: LDLIBS = -ldl -lcrypto
+-zkey: zkey.o pkey.o properties.o keystore.o $(LIBS)
++zkey: zkey.o pkey.o properties.o keystore.o $(libs)
+ 
+ zkey-cryptsetup: LDLIBS = -ldl -lcryptsetup -ljson-c
+-zkey-cryptsetup: zkey-cryptsetup.o pkey.o $(LIBS)
++zkey-cryptsetup: zkey-cryptsetup.o pkey.o $(libs)
+ 
+ install-common:
+ 	$(INSTALL) -d -m 755 $(DESTDIR)$(USRBINDIR)
+-- 
+2.17.2
+
+
+From 913721b06be3b4662593c3f1a344256c46ce841a Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Fri, 31 Aug 2018 04:29:39 -0400
+Subject: [PATCH 04/17] zkey: Be explicit about linking the tools
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+I've met cases when the make's default rule for linking was used instead omitting
+the ALL_LDFLAGS variable. The linking rule from common.mak is defined for linking
+*.o files only, here we have libutil.a too.
+
+Signed-off-by: Dan Horák <dan@danny.cz>
+---
+ zkey/Makefile | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/zkey/Makefile b/zkey/Makefile
+index 7e2047a..901ddd4 100644
+--- a/zkey/Makefile
++++ b/zkey/Makefile
+@@ -70,9 +70,11 @@ zkey-cryptsetup.o: check-dep-zkey-cryptsetup zkey-cryptsetup.c pkey.h misc.h
+ 
+ zkey: LDLIBS = -ldl -lcrypto
+ zkey: zkey.o pkey.o properties.o keystore.o $(libs)
++	$(LINK) $(ALL_LDFLAGS) $^ $(LDLIBS) -o $@
+ 
+ zkey-cryptsetup: LDLIBS = -ldl -lcryptsetup -ljson-c
+ zkey-cryptsetup: zkey-cryptsetup.o pkey.o $(libs)
++	$(LINK) $(ALL_LDFLAGS) $^ $(LDLIBS) -o $@
+ 
+ install-common:
+ 	$(INSTALL) -d -m 755 $(DESTDIR)$(USRBINDIR)
+-- 
+2.17.2
+
+
+From 6a3da6ec34a0947bd14cd0a36ab08b607236a414 Mon Sep 17 00:00:00 2001
+From: Ingo Franzki <ifranzki@linux.ibm.com>
+Date: Wed, 17 Oct 2018 13:52:48 +0200
+Subject: [PATCH 05/17] zkey: Makefile: Avoid relink of modules during 'make
+ install'
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Because targets check-dep-zkey and check-dep-zkey-cryptsetup
+do not produce any file, any targets that have a pre-req on those
+targets are rebuilt during 'make install'.
+
+Also correct .PHONY targets.
+
+Fixes: https://github.com/ibm-s390-tools/s390-tools/issues/46
+Signed-off-by: Ingo Franzki <ifranzki@linux.ibm.com>
+Signed-off-by: Jan Höppner <hoeppner@linux.ibm.com>
+---
+ zkey/Makefile | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/zkey/Makefile b/zkey/Makefile
+index 901ddd4..bc7bc33 100644
+--- a/zkey/Makefile
++++ b/zkey/Makefile
+@@ -37,6 +37,7 @@ check-dep-zkey:
+ 		"openssl/evp.h", \
+ 		"openssl-devel", \
+ 		"HAVE_OPENSSL=0")
++	touch check-dep-zkey
+ 
+ check-dep-zkey-cryptsetup: detect-libcryptsetup.h
+ 	$(call check_dep, \
+@@ -50,6 +51,7 @@ check-dep-zkey-cryptsetup: detect-libcryptsetup.h
+ 		"json-c/json.h", \
+ 		"json-c-devel", \
+ 		"HAVE_JSONC=0")
++	touch check-dep-zkey-cryptsetup
+ 
+ zkey-skip:
+ 	echo "  SKIP    zkey due to HAVE_OPENSSL=0"
+@@ -93,6 +95,9 @@ install-zkey-cryptsetup:
+ install: all install-common $(INSTALL_TARGETS)
+ 
+ clean:
+-	rm -f *.o zkey zkey-cryptsetup detect-libcryptsetup.h
++	rm -f *.o zkey zkey-cryptsetup detect-libcryptsetup.h \
++		check-dep-zkey check-dep-zkey-cryptsetup
+ 
+-.PHONY: all install clean
++.PHONY: all install clean zkey-skip zkey-cryptsetup-skip-cryptsetup2 \
++	zkey-cryptsetup-skip-jsonc install-common install-zkey \
++	install-zkey-cryptsetup
+-- 
+2.17.2
+
+
+From e7b59a9f7cc5d049ef68331855a881beb85a1347 Mon Sep 17 00:00:00 2001
+From: Ingo Franzki <ifranzki@linux.ibm.com>
+Date: Thu, 25 Oct 2018 12:57:29 +0200
+Subject: [PATCH 06/17] zkey: Makefile: Don't rebuild .o.d files on 'make
+ install'
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The .o.d make targets in common.mak do not expect that
+header files are generated by a make target. When a new header
+file is generated, the .o.d targets will be rebuilt on the
+next make invocation, because that new header file is then
+detected, and is then treated as a new dependency of all .o.d
+targets.
+
+Signed-off-by: Ingo Franzki <ifranzki@linux.ibm.com>
+Signed-off-by: Jan Höppner <hoeppner@linux.ibm.com>
+---
+ zkey/Makefile | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/zkey/Makefile b/zkey/Makefile
+index bc7bc33..a44b14b 100644
+--- a/zkey/Makefile
++++ b/zkey/Makefile
+@@ -24,12 +24,12 @@ endif
+ 
+ libs = $(rootdir)/libutil/libutil.a
+ 
+-detect-libcryptsetup.h:
+-	echo "#include <libcryptsetup.h>" > detect-libcryptsetup.h
+-	echo "#ifndef CRYPT_LUKS2" >> detect-libcryptsetup.h
+-	echo "  #error libcryptsetup version 2.0.3 is required" >> detect-libcryptsetup.h
+-	echo "#endif" >> detect-libcryptsetup.h
+-	echo "int i = CRYPT_SLOT_UNBOUND;" >> detect-libcryptsetup.h
++detect-libcryptsetup.dep:
++	echo "#include <libcryptsetup.h>" > detect-libcryptsetup.dep
++	echo "#ifndef CRYPT_LUKS2" >> detect-libcryptsetup.dep
++	echo "  #error libcryptsetup version 2.0.3 is required" >> detect-libcryptsetup.dep
++	echo "#endif" >> detect-libcryptsetup.dep
++	echo "int i = CRYPT_SLOT_UNBOUND;" >> detect-libcryptsetup.dep
+ 
+ check-dep-zkey:
+ 	$(call check_dep, \
+@@ -39,10 +39,10 @@ check-dep-zkey:
+ 		"HAVE_OPENSSL=0")
+ 	touch check-dep-zkey
+ 
+-check-dep-zkey-cryptsetup: detect-libcryptsetup.h
++check-dep-zkey-cryptsetup: detect-libcryptsetup.dep
+ 	$(call check_dep, \
+ 		"zkey-cryptsetup", \
+-		"detect-libcryptsetup.h", \
++		"detect-libcryptsetup.dep", \
+ 		"cryptsetup-devel version 2.0.3", \
+ 		"HAVE_CRYPTSETUP2=0", \
+ 		"-I.")
+@@ -95,7 +95,7 @@ install-zkey-cryptsetup:
+ install: all install-common $(INSTALL_TARGETS)
+ 
+ clean:
+-	rm -f *.o zkey zkey-cryptsetup detect-libcryptsetup.h \
++	rm -f *.o zkey zkey-cryptsetup detect-libcryptsetup.dep \
+ 		check-dep-zkey check-dep-zkey-cryptsetup
+ 
+ .PHONY: all install clean zkey-skip zkey-cryptsetup-skip-cryptsetup2 \
+-- 
+2.17.2
+
+
+From dc92c4ce7963dcf5018c3ef3672b6d217f29842f Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Mon, 19 Nov 2018 11:26:40 +0100
+Subject: [PATCH 07/17] zpcictl: Add tool to manage PCI devices (#1525409)
+
+Summary:     zpcictl: Add tool to manage PCI devices
+Description: Use the zpcictl tool to manage PCI devices on the IBM Z
+             platform.  Initial functions include generating firmware
+             error logs, resetting PCI devices, and preparing a device
+             for further repair actions.
+---
+ .gitignore        |   1 +
+ Makefile          |   2 +-
+ zpcictl/Makefile  |  18 +++
+ zpcictl/zpcictl.8 |  80 ++++++++++
+ zpcictl/zpcictl.c | 379 ++++++++++++++++++++++++++++++++++++++++++++++
+ zpcictl/zpcictl.h |  60 ++++++++
+ 6 files changed, 539 insertions(+), 1 deletion(-)
+ create mode 100644 zpcictl/Makefile
+ create mode 100644 zpcictl/zpcictl.8
+ create mode 100644 zpcictl/zpcictl.c
+ create mode 100644 zpcictl/zpcictl.h
+
+diff --git a/.gitignore b/.gitignore
+index 41feaf6..042233f 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -89,3 +89,4 @@ zipl/src/chreipl_helper.device-mapper
+ zipl/src/zipl
+ zipl/src/zipl_helper.device-mapper
+ zkey/zkey
++zpcictl/zpcictl
+diff --git a/Makefile b/Makefile
+index adc92b6..bb2b900 100644
+--- a/Makefile
++++ b/Makefile
+@@ -8,7 +8,7 @@ TOOL_DIRS = zipl zdump fdasd dasdfmt dasdview tunedasd \
+ 	   tape390 osasnmpd qetharp ip_watcher qethconf scripts zconf \
+ 	   vmconvert vmcp man mon_tools dasdinfo vmur cpuplugd ipl_tools \
+ 	   ziomon iucvterm hyptop cmsfs-fuse qethqoat zfcpdump zdsfs cpumf \
+-	   systemd hmcdrvfs cpacfstats zdev dump2tar zkey netboot etc
++	   systemd hmcdrvfs cpacfstats zdev dump2tar zkey netboot etc zpcictl
+ SUB_DIRS = $(LIB_DIRS) $(TOOL_DIRS)
+ 
+ all: $(TOOL_DIRS)
+diff --git a/zpcictl/Makefile b/zpcictl/Makefile
+new file mode 100644
+index 0000000..2b315c5
+--- /dev/null
++++ b/zpcictl/Makefile
+@@ -0,0 +1,18 @@
++include ../common.mak
++
++all: zpcictl
++
++libs =	$(rootdir)/libutil/libutil.a
++
++zpcictl: zpcictl.o $(libs)
++
++install: all
++	$(INSTALL) -d -m 755 $(DESTDIR)$(BINDIR) $(DESTDIR)$(MANDIR)/man8
++	$(INSTALL) -g $(GROUP) -o $(OWNER) -m 755 zpcictl $(DESTDIR)$(BINDIR)
++	$(INSTALL) -g $(GROUP) -o $(OWNER) -m 644 zpcictl.8 \
++		$(DESTDIR)$(MANDIR)/man8
++
++clean:
++	rm -f *.o *~ zpcictl core
++
++.PHONY: all install clean
+diff --git a/zpcictl/zpcictl.8 b/zpcictl/zpcictl.8
+new file mode 100644
+index 0000000..4f8fcd8
+--- /dev/null
++++ b/zpcictl/zpcictl.8
+@@ -0,0 +1,80 @@
++.\" Copyright 2017 IBM Corp.
++.\" s390-tools is free software; you can redistribute it and/or modify
++.\" it under the terms of the MIT license. See LICENSE for details.
++.\"
++.\" Macro for inserting an option description prologue.
++.\" .OD <long> [<short>] [args]
++.de OD
++.  ds args "
++.  if !'\\$3'' .as args \fI\\$3\fP
++.  if !'\\$4'' .as args \\$4
++.  if !'\\$5'' .as args \fI\\$5\fP
++.  if !'\\$6'' .as args \\$6
++.  if !'\\$7'' .as args \fI\\$7\fP
++.  PD 0
++.  if !'\\$2'' .IP "\fB\-\\$2\fP \\*[args]" 4
++.  if !'\\$1'' .IP "\fB\-\-\\$1\fP \\*[args]" 4
++.  PD
++..
++.
++.TH zpcictl 8 "Oct 2018" s390-tools zpcictl
++.
++.SH NAME
++zpcictl - Manage PCI devices on z Systems
++.
++.
++.SH SYNOPSIS
++.B "zpcictl"
++.I "OPTIONS"
++.I "DEVICE"
++.
++.
++.SH DESCRIPTION
++.B zpcictl
++is a tool for managing PCI devices on the IBM z Systems platform. It is
++especially used for reporting errorneous PCI devices to the service element.
++
++.B Note:
++For NVMe devices additional data (such as S.M.A.R.T. data) is collected and sent
++with any error handling action. The smartmontools are required to be installed
++for this to work.
++.PP
++.
++.
++.SH DEVICE
++.B DEVICE
++can be either the PCI slot address (e.g. 0000:00:00.0) or the main device node
++of an NVMe device (e.g. /dev/nvme0).
++.
++.
++.SH OPTIONS
++.SS Error Handling
++.OD reset "" "DEVICE"
++Reset
++.I DEVICE
++and initiate a re-initialisation of the adapter.
++.PP
++.
++.OD deconfigure "" "DEVICE"
++De-configure
++.I DEVICE
++and prepare for any repair action. This action will move the
++PCI device from a configured to a reserved state.
++.PP
++.
++.OD report-error "" "DEVICE"
++Report any device error for
++.IR DEVICE .
++The
++.I DEVICE
++is marked as erroneous and no further action is initiated on it.
++.PP
++.
++.SS Misc
++.OD help "h" ""
++Print usage information, then exit.
++.PP
++.
++.OD version "v" ""
++Print version information, then exit.
++.PP
+diff --git a/zpcictl/zpcictl.c b/zpcictl/zpcictl.c
+new file mode 100644
+index 0000000..5f63b17
+--- /dev/null
++++ b/zpcictl/zpcictl.c
+@@ -0,0 +1,379 @@
++/*
++ * zpcictl - Manage PCI devices on z Systems
++ *
++ * Copyright IBM Corp. 2018
++ *
++ * s390-tools is free software; you can redistribute it and/or modify
++ * it under the terms of the MIT license. See LICENSE for details.
++ */
++
++#include <errno.h>
++#include <fcntl.h>
++#include <sys/stat.h>
++#include <sys/sysmacros.h>
++#include <time.h>
++
++#include "lib/util_base.h"
++#include "lib/util_libc.h"
++#include "lib/util_opt.h"
++#include "lib/util_path.h"
++#include "lib/util_prg.h"
++#include "lib/util_proc.h"
++#include "lib/util_rec.h"
++#include "lib/util_scandir.h"
++
++#include "zpcictl.h"
++
++#define SMARTCTL_CMDLINE "smartctl -x %s 2>/dev/null"
++
++static const struct util_prg prg = {
++	.desc = "Use zpcictl to manage PCI devices on s390\n"
++		"DEVICE is the slot id or node of the device (e.g. /dev/nvme0)",
++	.args = "DEVICE",
++	.copyright_vec = {
++		{
++			.owner = "IBM Corp.",
++			.pub_first = 2018,
++			.pub_last = 2018,
++		},
++		UTIL_PRG_COPYRIGHT_END
++	}
++};
++
++/* Defines for options with no short command */
++#define OPT_RESET	128
++#define OPT_DECONF	129
++#define OPT_REPORT_ERR	130
++
++static struct util_opt opt_vec[] = {
++	UTIL_OPT_SECTION("ERROR HANDLING"),
++	{
++		.option = { "reset", no_argument, NULL, OPT_RESET },
++		.desc = "Reset device",
++		.flags = UTIL_OPT_FLAG_NOSHORT,
++	},
++	{
++		.option = { "deconfigure", no_argument, NULL, OPT_DECONF },
++		.desc = "De-configure device and prepare for any repair action",
++		.flags = UTIL_OPT_FLAG_NOSHORT,
++	},
++	{
++		.option = { "report-error", no_argument, NULL, OPT_REPORT_ERR },
++		.desc = "Report device error to service element (SE)",
++		.flags = UTIL_OPT_FLAG_NOSHORT,
++	},
++	UTIL_OPT_SECTION("MISC"),
++	UTIL_OPT_HELP,
++	UTIL_OPT_VERSION,
++	UTIL_OPT_END
++};
++
++static int is_char_dev(const char *dev)
++{
++	struct stat s;
++
++	if (stat(dev, &s))
++		return 0;
++
++	return S_ISCHR(s.st_mode);
++}
++
++static int is_blk_dev(const char *dev)
++{
++	struct stat s;
++
++	if (stat(dev, &s))
++		return 0;
++
++	return S_ISBLK(s.st_mode);
++}
++
++static void fopen_err(char *path)
++{
++	warnx("Could not open file %s: %s", path, strerror(errno));
++	free(path);
++	exit(EXIT_FAILURE);
++}
++
++#define READ_CHUNK_SIZE		512
++
++static char *collect_smart_data(struct zpci_device *pdev)
++{
++	char *buffer = NULL;
++	size_t count = 0;
++	char *cmd;
++	FILE *fd;
++
++	util_asprintf(&cmd, SMARTCTL_CMDLINE, pdev->device);
++	fd = popen(cmd, "r");
++	if (!fd)
++		goto out;
++
++	while (!feof(fd)) {
++		buffer = realloc(buffer, count + READ_CHUNK_SIZE);
++		if (!buffer) {
++			warnx("Could not collect S.M.A.R.T. data");
++			goto out;
++		}
++		count += fread(&buffer[count], 1, READ_CHUNK_SIZE, fd);
++		if (ferror(fd)) {
++			free(buffer);
++			buffer = NULL;
++			goto out;
++		}
++	}
++
++	buffer = realloc(buffer, count);
++	if (!buffer && count > 0)
++		warnx("Could not collect S.M.A.R.T. data");
++	if (buffer)
++		buffer[count] = '\0';
++
++out:
++	pclose(fd);
++	free(cmd);
++
++	return buffer;
++}
++
++static unsigned int sysfs_read_value(struct zpci_device *pdev, const char *attr)
++{
++	unsigned int val;
++	char *path;
++	FILE *fp;
++
++	path = util_path_sysfs("bus/pci/devices/%s/%s", pdev->slot, attr);
++	fp = fopen(path, "r");
++	if (!fp)
++		fopen_err(path);
++	fscanf(fp, "%x", &val);
++	fclose(fp);
++	free(path);
++
++	return val;
++}
++
++static void sysfs_write_data(struct zpci_report_error *report, char *slot)
++{
++	char *path;
++	int fd, rc;
++
++	path = util_path_sysfs("bus/pci/devices/%s/report_error", slot);
++	fd = open(path, O_WRONLY);
++	if (!fd)
++		fopen_err(path);
++	rc = write(fd, report, sizeof(*report));
++	if (rc == -1)
++		warnx("Could not write to file: %s: %s", path, strerror(errno));
++	if (close(fd))
++		warnx("Could not close file: %s: %s", path, strerror(errno));
++	free(path);
++}
++
++static void sysfs_get_slot_addr(const char *dev, char *slot)
++{
++	unsigned int major, minor;
++	struct stat dev_stat;
++	char addr[13];
++	char *path;
++	FILE *fp;
++
++	if (stat(dev, &dev_stat) != 0) {
++		errx(EXIT_FAILURE, "Could not get stat information for %s: %s",
++		     dev, strerror(errno));
++	}
++	major = major(dev_stat.st_rdev);
++	minor = minor(dev_stat.st_rdev);
++
++	path = util_path_sysfs("dev/char/%u:%u/address", major, minor);
++	fp = fopen(path, "r");
++	if (!fp)
++		fopen_err(path);
++	fscanf(fp, "%s", addr);
++	fclose(fp);
++	free(path);
++
++	strcpy(slot, addr);
++}
++
++static void get_device_node(struct zpci_device *pdev)
++{
++	struct dirent **de_vec;
++	char *path, *dev;
++	char slot[13];
++	int count, i;
++
++	path = util_path_sysfs("bus/pci/devices/%s/nvme", pdev->slot);
++	count = util_scandir(&de_vec, alphasort, path, "nvme*");
++	if (count == -1) {
++		warnx("Could not read directory %s: %s", path, strerror(errno));
++		free(path);
++		exit(EXIT_FAILURE);
++	}
++
++	for (i = 0; i < count; i++) {
++		util_asprintf(&dev, "/dev/%s", de_vec[i]->d_name);
++		sysfs_get_slot_addr(dev, slot);
++		if (strcmp(slot, pdev->slot) == 0) {
++			pdev->device = dev;
++			break;
++		}
++	}
++
++	util_scandir_free(de_vec, count);
++	free(path);
++}
++
++static int device_exists(char *dev)
++{
++	char *path;
++	int rc = 0;
++
++	path = util_path_sysfs("bus/pci/devices/%s", dev);
++	if (util_path_exists(path) || util_path_exists(dev))
++		rc = 1;
++	free(path);
++
++	return rc;
++}
++
++static void get_device_info(struct zpci_device *pdev, char *dev)
++{
++	if (!device_exists(dev))
++		errx(EXIT_FAILURE, "Device %s not found", dev);
++	if (is_blk_dev(dev))
++		errx(EXIT_FAILURE, "Unsupported device type %s", dev);
++	if (is_char_dev(dev)) {
++		sysfs_get_slot_addr(dev, pdev->slot);
++		pdev->device = dev;
++	} else {
++		strcpy(pdev->slot, dev);
++	}
++
++	pdev->class = sysfs_read_value(pdev, "class");
++	pdev->fid = sysfs_read_value(pdev, "function_id");
++	pdev->pchid = sysfs_read_value(pdev, "pchid");
++
++	/* In case a slot address was specified, we still need to figure out
++	 * the device node for NVMe devices. Otherwise we won't be able to
++	 * collect S.M.A.R.T. data at a later point.
++	 */
++	if (!pdev->device && pdev->class == PCI_CLASS_NVME)
++		get_device_node(pdev);
++}
++
++/*
++ * Issue an SCLP Adapter Error Notification event with a specific action
++ * qualifier.
++ *
++ * Collect additional information when possible (e.g. S.M.A.R.T. data for NVMe
++ * devices).
++ */
++static void sclp_issue_action(struct zpci_device *pdev, int action)
++{
++	struct zpci_report_error report = {
++		.header = { 0 },
++		.data = { 0 }
++	};
++	char *sdata = NULL;
++
++	report.header.version = 1;
++	report.header.action = action;
++	report.header.length = sizeof(report.data);
++	report.data.timestamp = (__u64)time(NULL);
++	report.data.err_log_id = 0x4713;
++
++	if (pdev->class == PCI_CLASS_NVME)
++		sdata = collect_smart_data(pdev);
++	if (sdata) {
++		strncpy(report.data.log_data, sdata, sizeof(report.data.log_data));
++		free(sdata);
++	}
++	sysfs_write_data(&report, pdev->slot);
++}
++
++/*
++ * Reset the PCI device and initiate a re-initialization.
++ */
++static void sclp_reset_device(struct zpci_device *pdev)
++{
++	sclp_issue_action(pdev, SCLP_ERRNOTIFY_AQ_RESET);
++}
++
++/*
++ * De-Configure/repair PCI device. Moves the device from configured
++ * to reserved state.
++ */
++static void sclp_deconfigure(struct zpci_device *pdev)
++{
++	sclp_issue_action(pdev, SCLP_ERRNOTIFY_AQ_DECONF);
++}
++
++/*
++ * Report an error to the SE.
++ */
++static void sclp_report_error(struct zpci_device *pdev)
++{
++	sclp_issue_action(pdev, SCLP_ERRNOTIFY_AQ_REPORT_ERR);
++}
++
++static void parse_cmdline(int argc, char *argv[], struct options *opts)
++{
++	int cmd;
++
++	util_prg_init(&prg);
++	util_opt_init(opt_vec, NULL);
++
++	do {
++		cmd = util_opt_getopt_long(argc, argv);
++
++		switch (cmd) {
++		case OPT_RESET:
++			opts->reset = 1;
++			break;
++		case OPT_DECONF:
++			opts->deconfigure = 1;
++			break;
++		case OPT_REPORT_ERR:
++			opts->report = 1;
++			break;
++		case 'h':
++			util_prg_print_help();
++			util_opt_print_help();
++			exit(EXIT_SUCCESS);
++		case 'v':
++			util_prg_print_version();
++			exit(EXIT_SUCCESS);
++		case -1:
++			/* End of options string */
++			if (argc == 1) {
++				errx(EXIT_FAILURE,
++				     "Use '%s --help' for more information",
++				     argv[0]);
++			}
++			break;
++		}
++	} while (cmd != -1);
++}
++
++int main(int argc, char *argv[])
++{
++	struct zpci_device pdev = { 0 };
++	struct options opts = { 0 };
++
++	parse_cmdline(argc, argv, &opts);
++
++	if (optind >= argc)
++		errx(EXIT_FAILURE, "No device specified");
++
++	get_device_info(&pdev, argv[optind]);
++
++	if (opts.reset)
++		sclp_reset_device(&pdev);
++	else if (opts.deconfigure)
++		sclp_deconfigure(&pdev);
++	else if (opts.report)
++		sclp_report_error(&pdev);
++
++	return 0;
++}
+diff --git a/zpcictl/zpcictl.h b/zpcictl/zpcictl.h
+new file mode 100644
+index 0000000..5187e7c
+--- /dev/null
++++ b/zpcictl/zpcictl.h
+@@ -0,0 +1,60 @@
++/*
++ * zpcictl - Manage PCI devices on z Systems
++ *
++ * Copyright IBM Corp. 2018
++ *
++ * s390-tools is free software; you can redistribute it and/or modify
++ * it under the terms of the MIT license. See LICENSE for details.
++ */
++
++#ifndef ZPCICTL_H
++#define ZPCICTL_H
++
++#include <linux/types.h>
++#include "lib/zt_common.h"
++
++#define SCLP_ERRNOTIFY_AQ_RESET			0
++#define SCLP_ERRNOTIFY_AQ_DECONF		1
++#define SCLP_ERRNOTIFY_AQ_REPORT_ERR		2
++
++#define PCI_CLASS_UNCLASSIFIED	0x000000U
++#define PCI_CLASS_NVME		0x010802U
++#define PCI_CLASS_NETWORK	0x020000U
++
++struct options {
++	unsigned int reset;
++	unsigned int deconfigure;
++	unsigned int report;
++};
++
++struct zpci_device {
++	u16 fid;
++	u16 pchid;
++	u32 class;
++	char slot[13];
++	char *device;
++};
++
++struct zpci_report_error_header {
++	__u8 version;	/* Interface version byte */
++	__u8 action;	/* Action qualifier byte
++			 * 0: Adapter Reset Request
++			 * 1: Deconfigure and repair action requested
++			 * 2: Informational Report
++			 */
++	__u16 length;	/* Length of Subsequent Data (up to 4K – SCLP header) */
++	__u8 data[0];	/* Subsequent Data passed verbatim to SCLP ET 24 */
++};
++
++struct zpci_report_error_data {
++	__u64 timestamp;
++	__u64 err_log_id;
++	char log_data[4054]; /* We cannot exceed a total of 4074 bytes (header + data) */
++};
++
++struct zpci_report_error {
++	struct zpci_report_error_header header;
++	struct zpci_report_error_data data;
++} __packed;
++
++#endif /* ZPCICTL_H */
+-- 
+2.17.2
+
+
+From c17b203ee85a63c812654e937f0c5cb3da6229e3 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Mon, 19 Nov 2018 11:35:09 +0100
+Subject: [PATCH 08/17] zpcictl: Read device link to obtain device address
+ (#1639220)
+
+Description:  zpcictl: Read device link to obtain device address
+Symptom:      Issuing zpcictl --report-error /dev/nvme0 leads to:
+              zpcictl: Could not open file /sys/dev/char/249:0/address:
+                 No such file or directory
+Problem:      The sysfs attribute 'address' in /sys/dev/char/x:x/ is not
+              present on all kernel versions.
+Solution:     Read the device link using readlink() to obtain the device
+              address instead.
+Reproduction: For example, run zpcictl --report-error /dev/nvme0 before
+              kernel 4.8.
+---
+ zpcictl/zpcictl.8 | 13 +++++----
+ zpcictl/zpcictl.c | 72 +++++++++++++++++++++++++++++++----------------
+ 2 files changed, 55 insertions(+), 30 deletions(-)
+
+diff --git a/zpcictl/zpcictl.8 b/zpcictl/zpcictl.8
+index 4f8fcd8..41fab9a 100644
+--- a/zpcictl/zpcictl.8
++++ b/zpcictl/zpcictl.8
+@@ -1,4 +1,4 @@
+-.\" Copyright 2017 IBM Corp.
++.\" Copyright IBM Corp. 2018
+ .\" s390-tools is free software; you can redistribute it and/or modify
+ .\" it under the terms of the MIT license. See LICENSE for details.
+ .\"
+@@ -30,9 +30,10 @@ zpcictl - Manage PCI devices on z Systems
+ .
+ .
+ .SH DESCRIPTION
++With
+ .B zpcictl
+-is a tool for managing PCI devices on the IBM z Systems platform. It is
+-especially used for reporting errorneous PCI devices to the service element.
++, you can manage PCI devices on the IBM z Systems platform. It is especially
++used for reporting erroneous PCI devices to the service element.
+ 
+ .B Note:
+ For NVMe devices additional data (such as S.M.A.R.T. data) is collected and sent
+@@ -44,7 +45,9 @@ for this to work.
+ .SH DEVICE
+ .B DEVICE
+ can be either the PCI slot address (e.g. 0000:00:00.0) or the main device node
+-of an NVMe device (e.g. /dev/nvme0).
++of an NVMe device (e.g.
++.I /dev/nvme0
++).
+ .
+ .
+ .SH OPTIONS
+@@ -52,7 +55,7 @@ of an NVMe device (e.g. /dev/nvme0).
+ .OD reset "" "DEVICE"
+ Reset
+ .I DEVICE
+-and initiate a re-initialisation of the adapter.
++and initiate a re-initialization of the PCI device.
+ .PP
+ .
+ .OD deconfigure "" "DEVICE"
+diff --git a/zpcictl/zpcictl.c b/zpcictl/zpcictl.c
+index 5f63b17..a9e38fb 100644
+--- a/zpcictl/zpcictl.c
++++ b/zpcictl/zpcictl.c
+@@ -104,6 +104,9 @@ static char *collect_smart_data(struct zpci_device *pdev)
+ 	char *cmd;
+ 	FILE *fd;
+ 
++	if (!pdev->device)
++		return NULL;
++
+ 	util_asprintf(&cmd, SMARTCTL_CMDLINE, pdev->device);
+ 	fd = popen(cmd, "r");
+ 	if (!fd)
+@@ -155,45 +158,60 @@ static unsigned int sysfs_read_value(struct zpci_device *pdev, const char *attr)
+ 
+ static void sysfs_write_data(struct zpci_report_error *report, char *slot)
+ {
++	size_t r_size;
+ 	char *path;
+-	int fd, rc;
++	FILE *fp;
++
++	r_size = sizeof(*report);
+ 
+ 	path = util_path_sysfs("bus/pci/devices/%s/report_error", slot);
+-	fd = open(path, O_WRONLY);
+-	if (!fd)
++	fp = fopen(path, "w");
++	if (!fp)
+ 		fopen_err(path);
+-	rc = write(fd, report, sizeof(*report));
+-	if (rc == -1)
++	if (fwrite(report, 1, r_size, fp) != r_size)
+ 		warnx("Could not write to file: %s: %s", path, strerror(errno));
+-	if (close(fd))
++	if (fclose(fp))
+ 		warnx("Could not close file: %s: %s", path, strerror(errno));
+ 	free(path);
+ }
+ 
+-static void sysfs_get_slot_addr(const char *dev, char *slot)
++/* lstat() doesn't work for sysfs files, so we have to work with a fixed size */
++#define READLINK_SIZE	256
++
++static int sysfs_get_slot_addr(const char *dev, char *slot)
+ {
++	char device[READLINK_SIZE], *result;
+ 	unsigned int major, minor;
+ 	struct stat dev_stat;
+-	char addr[13];
++	ssize_t len;
+ 	char *path;
+-	FILE *fp;
+ 
+ 	if (stat(dev, &dev_stat) != 0) {
+-		errx(EXIT_FAILURE, "Could not get stat information for %s: %s",
+-		     dev, strerror(errno));
++		warnx("Could not get stat information for %s: %s",
++		      dev, strerror(errno));
++		return 0;
+ 	}
+ 	major = major(dev_stat.st_rdev);
+ 	minor = minor(dev_stat.st_rdev);
+ 
+-	path = util_path_sysfs("dev/char/%u:%u/address", major, minor);
+-	fp = fopen(path, "r");
+-	if (!fp)
+-		fopen_err(path);
+-	fscanf(fp, "%s", addr);
+-	fclose(fp);
++	path = util_path_sysfs("dev/char/%u:%u/device", major, minor);
++	len = readlink(path, device, READLINK_SIZE - 1);
+ 	free(path);
++	if (len != -1) {
++		device[len] = '\0';
++	} else {
++		warnx("Could not read device link for %s", dev);
++		return 0;
++	}
++
++	result = strrchr(device, '/');
++	if (result)
++		result++;
++	else
++		result = device;
++	strcpy(slot, result);
+ 
+-	strcpy(slot, addr);
++	return 1;
+ }
+ 
+ static void get_device_node(struct zpci_device *pdev)
+@@ -208,12 +226,13 @@ static void get_device_node(struct zpci_device *pdev)
+ 	if (count == -1) {
+ 		warnx("Could not read directory %s: %s", path, strerror(errno));
+ 		free(path);
+-		exit(EXIT_FAILURE);
++		return;
+ 	}
+ 
+ 	for (i = 0; i < count; i++) {
+ 		util_asprintf(&dev, "/dev/%s", de_vec[i]->d_name);
+-		sysfs_get_slot_addr(dev, slot);
++		if (!sysfs_get_slot_addr(dev, slot))
++			continue;
+ 		if (strcmp(slot, pdev->slot) == 0) {
+ 			pdev->device = dev;
+ 			break;
+@@ -240,11 +259,13 @@ static int device_exists(char *dev)
+ static void get_device_info(struct zpci_device *pdev, char *dev)
+ {
+ 	if (!device_exists(dev))
+-		errx(EXIT_FAILURE, "Device %s not found", dev);
++		errx(EXIT_FAILURE, "Could not find device %s", dev);
+ 	if (is_blk_dev(dev))
+ 		errx(EXIT_FAILURE, "Unsupported device type %s", dev);
+ 	if (is_char_dev(dev)) {
+-		sysfs_get_slot_addr(dev, pdev->slot);
++		if (!sysfs_get_slot_addr(dev, pdev->slot))
++			errx(EXIT_FAILURE,
++			     "Could not determine slot address for %s", dev);
+ 		pdev->device = dev;
+ 	} else {
+ 		strcpy(pdev->slot, dev);
+@@ -254,9 +275,10 @@ static void get_device_info(struct zpci_device *pdev, char *dev)
+ 	pdev->fid = sysfs_read_value(pdev, "function_id");
+ 	pdev->pchid = sysfs_read_value(pdev, "pchid");
+ 
+-	/* In case a slot address was specified, we still need to figure out
+-	 * the device node for NVMe devices. Otherwise we won't be able to
+-	 * collect S.M.A.R.T. data at a later point.
++	/*
++	 * In case a slot address was specified, the device node for NVMe
++	 * devices is still needed. Otherwise it won't be possible to collect
++	 * S.M.A.R.T. data at a later point.
+ 	 */
+ 	if (!pdev->device && pdev->class == PCI_CLASS_NVME)
+ 		get_device_node(pdev);
+-- 
+2.17.2
+
+
+From 8d8e0a970dbde0ca4486192aed806d837f080370 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Mon, 19 Nov 2018 11:36:36 +0100
+Subject: [PATCH 09/17] zpcictl: Change wording of man-page and help output
+ (#1643451)
+
+Description:  zpcictl: Change wording of man-page and help output
+Symptom:      -
+Problem:      Wording not clear enough and platform description is wrong.
+Solution:     Change wording and use the correct platform description.
+Reproduction: -
+Upstream-ID:  aaaebb2030c80151ecac528f22cb9a52752b868c
+---
+ zpcictl/zpcictl.8 | 38 +++++++++++++++-----------------------
+ zpcictl/zpcictl.c | 15 ++++++++-------
+ 2 files changed, 23 insertions(+), 30 deletions(-)
+
+diff --git a/zpcictl/zpcictl.8 b/zpcictl/zpcictl.8
+index 41fab9a..38aa344 100644
+--- a/zpcictl/zpcictl.8
++++ b/zpcictl/zpcictl.8
+@@ -20,7 +20,7 @@
+ .TH zpcictl 8 "Oct 2018" s390-tools zpcictl
+ .
+ .SH NAME
+-zpcictl - Manage PCI devices on z Systems
++zpcictl - Manage PCI devices on IBM Z
+ .
+ .
+ .SH SYNOPSIS
+@@ -30,50 +30,42 @@ zpcictl - Manage PCI devices on z Systems
+ .
+ .
+ .SH DESCRIPTION
+-With
++Use
+ .B zpcictl
+-, you can manage PCI devices on the IBM z Systems platform. It is especially
+-used for reporting erroneous PCI devices to the service element.
++to manage PCI devices on the IBM Z platform. In particular,
++use this command to report defective PCI devices to the service element.
+ 
+ .B Note:
+ For NVMe devices additional data (such as S.M.A.R.T. data) is collected and sent
+-with any error handling action. The smartmontools are required to be installed
+-for this to work.
++with any error handling action. For this extendend data collection, the
++smartmontools must be installed.
+ .PP
+ .
+ .
+ .SH DEVICE
+-.B DEVICE
+-can be either the PCI slot address (e.g. 0000:00:00.0) or the main device node
+-of an NVMe device (e.g.
++A PCI slot address (e.g. 0000:00:00.0) or the main device node of an NVMe
++device (e.g.
+ .I /dev/nvme0
+ ).
+ .
+ .
+ .SH OPTIONS
+-.SS Error Handling
++.SS Error Handling Options
+ .OD reset "" "DEVICE"
+-Reset
+-.I DEVICE
+-and initiate a re-initialization of the PCI device.
++Reset and re-initialize the PCI device.
+ .PP
+ .
+ .OD deconfigure "" "DEVICE"
+-De-configure
+-.I DEVICE
+-and prepare for any repair action. This action will move the
+-PCI device from a configured to a reserved state.
++Deconfigure the PCI device and prepare for any repair action. This action
++changes the status of the PCI device from configured to reserved.
+ .PP
+ .
+ .OD report-error "" "DEVICE"
+-Report any device error for
+-.IR DEVICE .
+-The
+-.I DEVICE
+-is marked as erroneous and no further action is initiated on it.
++Report any device error for the PCI device.
++The device is marked as defective but no further action is taken.
+ .PP
+ .
+-.SS Misc
++.SS General Options
+ .OD help "h" ""
+ Print usage information, then exit.
+ .PP
+diff --git a/zpcictl/zpcictl.c b/zpcictl/zpcictl.c
+index a9e38fb..7cfa0d3 100644
+--- a/zpcictl/zpcictl.c
++++ b/zpcictl/zpcictl.c
+@@ -27,8 +27,9 @@
+ #define SMARTCTL_CMDLINE "smartctl -x %s 2>/dev/null"
+ 
+ static const struct util_prg prg = {
+-	.desc = "Use zpcictl to manage PCI devices on s390\n"
+-		"DEVICE is the slot id or node of the device (e.g. /dev/nvme0)",
++	.desc = "Use zpcictl to manage PCI devices on IBM Z\n"
++		"DEVICE is the slot ID or node of the device "
++		"(e.g. 0000:00:00.0 or /dev/nvme0)",
+ 	.args = "DEVICE",
+ 	.copyright_vec = {
+ 		{
+@@ -46,23 +47,23 @@ static const struct util_prg prg = {
+ #define OPT_REPORT_ERR	130
+ 
+ static struct util_opt opt_vec[] = {
+-	UTIL_OPT_SECTION("ERROR HANDLING"),
++	UTIL_OPT_SECTION("ERROR HANDLING OPTIONS"),
+ 	{
+ 		.option = { "reset", no_argument, NULL, OPT_RESET },
+-		.desc = "Reset device",
++		.desc = "Reset the device",
+ 		.flags = UTIL_OPT_FLAG_NOSHORT,
+ 	},
+ 	{
+ 		.option = { "deconfigure", no_argument, NULL, OPT_DECONF },
+-		.desc = "De-configure device and prepare for any repair action",
++		.desc = "Deconfigure the device to prepare for any repair action",
+ 		.flags = UTIL_OPT_FLAG_NOSHORT,
+ 	},
+ 	{
+ 		.option = { "report-error", no_argument, NULL, OPT_REPORT_ERR },
+-		.desc = "Report device error to service element (SE)",
++		.desc = "Report a device error to the service element (SE)",
+ 		.flags = UTIL_OPT_FLAG_NOSHORT,
+ 	},
+-	UTIL_OPT_SECTION("MISC"),
++	UTIL_OPT_SECTION("GENERAL OPTIONS"),
+ 	UTIL_OPT_HELP,
+ 	UTIL_OPT_VERSION,
+ 	UTIL_OPT_END
+-- 
+2.17.2
+
+
+From 916022e17d4cb189c0d83028ed09d3f4600046dd Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Mon, 19 Nov 2018 11:37:34 +0100
+Subject: [PATCH 10/17] zdev: qeth BridgePort and VNICC attribute conflict
+ (#1643452)
+
+Description:  zdev: qeth BridgePort and VNICC attribute conflict
+Symptom:      chzdev cannot set VNICC attributes due to a conflict with
+              BridgePort attributes.
+Problem:      Existing conflict checking always assumes a BridgePort and a
+              VNICC attribute are active.
+Solution:     Introduce a function that determines if BridgePort or VNICC
+              attributes are active and use only active attributes for conflict
+              checking.
+Reproduction: Set VNICC attribute with chzdev w/o active BridgePort attributes.
+Upstream-ID:  ffe91d1b3082730905caee75b6ec8b05e3cf46a3
+---
+ zdev/src/qeth.c | 33 +++++++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+
+diff --git a/zdev/src/qeth.c b/zdev/src/qeth.c
+index 46bc23d..6191ad1 100644
+--- a/zdev/src/qeth.c
++++ b/zdev/src/qeth.c
+@@ -1171,6 +1171,37 @@ static exit_code_t check_ineffective_settings(struct setting_list *list,
+ 	return rc;
+ }
+ 
++/* Check if a possibly conflicting setting is active in the configuration */
++static bool conflict_setting_active(struct setting *s)
++{
++	enum qeth_attr_group_type t;
++
++	t = get_attr_group_type(s);
++	if (t != group_bridge && t != group_vnicc) {
++		/* Check BridgePort and VNICC attributes only */
++		return false;
++	}
++	if (s->specified) {
++		/* Specified on the command line: We are strict here and do not
++		 * allow to specify VNICC and BridgePort attributes in the same
++		 * command to avoid issues when attributes are enabled/disabled
++		 * in the wrong order. Example: disable VNICC and enable
++		 * BridgePort in the same command would	result in an error
++		 * because BridgePort attributes are set first.
++		 */
++		return true;
++	}
++	if (attrib_match_default(s->attrib, s->value)) {
++		/* Not active if set to default value */
++		return false;
++	}
++	if (s->actual_value && strncmp(s->actual_value, "n/a", 3) == 0) {
++		/* Not active if in n/a state (conflicting attribute set) */
++		return false;
++	}
++	return true;
++}
++
+ /* Check if there are conflicting attribute settings */
+ static exit_code_t check_conflicting_settings(struct setting_list *list)
+ {
+@@ -1182,6 +1213,8 @@ static exit_code_t check_conflicting_settings(struct setting_list *list)
+ 	util_list_iterate(&list->list, s) {
+ 		if (s->removed)
+ 			continue;
++		if (!conflict_setting_active(s))
++			continue;
+ 		t = get_attr_group_type(s);
+ 		if (t == group_bridge && (!bridge || !bridge->specified))
+ 			bridge = s;
+-- 
+2.17.2
+
+
+From e2916bdb493e9565d74b0334fa45f17c6f0f730c Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Mon, 19 Nov 2018 11:38:30 +0100
+Subject: [PATCH 11/17] qethqoat: add OSA-Express7S support (#1644384)
+
+Description:  qethqoat: add OSA-Express7S support
+Symptom:      qethqoat fails to report HW generation and link speed for
+              OSA-Express7S network card.
+Problem:      Missing identifiers for new values in the QUERY OAT data.
+Solution:     Add identifiers for card generation and link speed.
+Reproduction: Run qethqoat on an OSA-Express7S, check the output for
+              'OSA Generation' and 'Port speed/mode'.
+Upstream-ID:  20145b6d06debd47944bff0a471d17e5eba07010
+---
+ qethqoat/qethqoat.c | 6 ++++++
+ qethqoat/qethqoat.h | 2 ++
+ 2 files changed, 8 insertions(+)
+
+diff --git a/qethqoat/qethqoat.c b/qethqoat/qethqoat.c
+index 6a30d1d..7110c28 100644
+--- a/qethqoat/qethqoat.c
++++ b/qethqoat/qethqoat.c
+@@ -208,6 +208,9 @@ static void print_physical(struct qeth_qoat_physical *phdr)
+ 	case OAT_OSA_GEN_OSAE6S:
+ 		osagen = "OSA-Express6S";
+ 		break;
++	case OAT_OSA_GEN_OSAE7S:
++		osagen = "OSA-Express7S";
++		break;
+ 	default:
+ 		sprintf(tmp, "unknown (0x%x)", phdr->osa_gen);
+ 		osagen = tmp;
+@@ -239,6 +242,9 @@ static void print_physical(struct qeth_qoat_physical *phdr)
+ 	case OAT_PORT_SPEED_10gbs_full:
+ 		speed = "10 Gb/s / full duplex";
+ 		break;
++	case OAT_PORT_SPEED_25gbs_full:
++		speed = "25 Gb/s / full duplex";
++		break;
+ 	case OAT_PORT_SPEED_UNKNOWN:
+ 		speed = "unknown / unknown";
+ 		break;
+diff --git a/qethqoat/qethqoat.h b/qethqoat/qethqoat.h
+index dd7e992..e692937 100644
+--- a/qethqoat/qethqoat.h
++++ b/qethqoat/qethqoat.h
+@@ -58,6 +58,7 @@ struct qeth_qoat_physical {
+ #define OAT_OSA_GEN_OSAE4S 0x02
+ #define OAT_OSA_GEN_OSAE5S 0x03
+ #define OAT_OSA_GEN_OSAE6S 0x04
++#define OAT_OSA_GEN_OSAE7S 0x05
+ 	__u8 osa_gen;
+ #define OAT_PORT_SPEED_UNKNOWN      0x00
+ #define OAT_PORT_SPEED_10mbs_half   0x01
+@@ -68,6 +69,7 @@ struct qeth_qoat_physical {
+ #define OAT_PORT_SPEED_1000mbs_full 0x06
+ #define OAT_PORT_SPEED_NA           0x07
+ #define OAT_PORT_SPEED_10gbs_full   0x08
++#define OAT_PORT_SPEED_25gbs_full   0x0A
+ 	__u8 port_speed;
+ #define OAT_PORT_MEDIA_COPPER      0x01
+ #define OAT_PORT_MEDIA_MULTI_MODE  0x02
+-- 
+2.17.2
+
+
+From ba7eb5cd9d858f2ff8bd29e0b610337896587b94 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Mon, 19 Nov 2018 11:39:35 +0100
+Subject: [PATCH 12/17] zcryptctl: add zcryptctl to manage multiple zcrypt
+ nodes (#1646354)
+
+Summary:     zcryptctl: add zcryptctl to manage multiple zcrypt nodes
+Description: There is a new zcrypt kernel feature which provides
+             multiple customizable device nodes for the zcrypt
+             device driver. Here is the userspace part of this
+             which adds a new application zcryptctl for user
+             friendly management of this feature.
+Upstream-ID: f05f7d656b13c3904f0c55e86ebe9e9b19fcd222
+---
+ zconf/zcrypt/Makefile    |    7 +-
+ zconf/zcrypt/zcryptctl.8 |  147 ++++++
+ zconf/zcrypt/zcryptctl.c | 1030 ++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 1182 insertions(+), 2 deletions(-)
+ create mode 100644 zconf/zcrypt/zcryptctl.8
+ create mode 100644 zconf/zcrypt/zcryptctl.c
+
+diff --git a/zconf/zcrypt/Makefile b/zconf/zcrypt/Makefile
+index 698e148..d075f34 100644
+--- a/zconf/zcrypt/Makefile
++++ b/zconf/zcrypt/Makefile
+@@ -1,21 +1,24 @@
+ include ../../common.mak
+ 
+-all: chzcrypt lszcrypt
++all: chzcrypt lszcrypt zcryptctl
+ 
+ libs = $(rootdir)/libutil/libutil.a
+ 
+ chzcrypt: chzcrypt.o misc.o $(libs)
+ lszcrypt: lszcrypt.o misc.o $(libs)
++zcryptctl:  zcryptctl.o misc.o $(libs)
+ 
+ install: all
+ 	$(INSTALL) -d -m 755 $(DESTDIR)$(BINDIR)
+ 	$(INSTALL) -g $(GROUP) -o $(OWNER) -m 755 chzcrypt $(DESTDIR)$(BINDIR)
+ 	$(INSTALL) -g $(GROUP) -o $(OWNER) -m 755 lszcrypt $(DESTDIR)$(BINDIR)
++	$(INSTALL) -g $(GROUP) -o $(OWNER) -m 755 zcryptctl $(DESTDIR)$(BINDIR)
+ 	$(INSTALL) -d -m 755 $(DESTDIR)$(MANDIR)/man8
+ 	$(INSTALL) -m 644 -c chzcrypt.8 $(DESTDIR)$(MANDIR)/man8
+ 	$(INSTALL) -m 644 -c lszcrypt.8 $(DESTDIR)$(MANDIR)/man8
++	$(INSTALL) -m 644 -c zcryptctl.8 $(DESTDIR)$(MANDIR)/man8
+ 
+ clean:
+-	rm -f *.o chzcrypt lszcrypt
++	rm -f *.o chzcrypt lszcrypt zcryptctl
+ 
+ .PHONY: all install clean
+diff --git a/zconf/zcrypt/zcryptctl.8 b/zconf/zcrypt/zcryptctl.8
+new file mode 100644
+index 0000000..5d098da
+--- /dev/null
++++ b/zconf/zcrypt/zcryptctl.8
+@@ -0,0 +1,147 @@
++.\" zcryptctl.8
++.\"
++.\" Copyright 2018 IBM Corp.
++.\" s390-tools is free software; you can redistribute it and/or modify
++.\" it under the terms of the MIT license. See LICENSE for details.
++.\"
++.\" use
++.\"   groff -man -Tutf8 zcryptctl.8
++.\" or
++.\"   nroff -man zcryptctl.8
++.\" to process this source
++.\"
++.TH ZCRYPTCTL 8 "AUG 2018" "s390-tools"
++.SH NAME
++zcryptctl \- display information and administrate zcrypt multiple device nodes
++.SH SYNOPSIS
++.TP 8
++.B zcryptctl list
++.TP
++.B zcryptctl create
++.R [
++.I node-name
++.R ]
++.TP
++.B zcryptctl destroy
++.I node-name
++.TP
++.B zcryptctl addap
++.R |
++.B delap
++.I node-name adapter-nr
++.TP
++.B zcryptctl adddom
++.R |
++.B deldom
++.I node-name domain-nr
++.TP
++.B zcryptctl addioctl
++.R |
++.B delioctl
++.I node-name ioctl-term
++.TP
++.B zcryptctl config
++.I config-file
++.TP
++.B zcryptctl listconfig
++.SH DESCRIPTION
++The
++.B zcryptctl
++command displays information and maintains the multi device node
++extension for the zcrypt device driver.
++.P
++With the multi device node extension you can create and configure
++additional zcrypt device nodes which can be used as alternate device
++nodes to access the crypto hardware provided by the zcrypt device
++driver. Each zcrypt device node can be restricted in terms of crypto
++cards, domains, and available ioctls. Such a device node can be used
++as a base for container solutions like Docker to control and restrict
++the access to crypto resources.
++.SH COMMANDS
++.TP 8
++.B zcryptctl list
++Show all the additional device nodes that are currently active.
++.TP
++.B zcryptctl create
++.R [
++.I node-name
++.R ]
++Create a new zcrypt device node. The \fInode-name\fP might be given
++and needs to be unique and not in use. If there is no node name
++provided, the zcrypt device driver will create a new one with pattern
++zcrypt_\fIx\fP, with \fIx\fP being the next free number. Up to 256
++additional device nodes can be created. The newly created additional
++device node appears in /dev and has read and write permissions enabled
++only for root. By default all adapters, domains and ioctls are
++initially disabled on this new device node.
++.TP
++.B zcryptctl destroy
++.I node-name
++Destroy an additional zcrypt device node. The device node is only
++marked for disposal and destroyed when it is no longer used.
++.TP
++.B zcryptctl addap
++.R |
++.B delap
++.I node-name adapter-nr
++Update the filter for the specified zcrypt device node and add or
++delete a crypto adapter to be accessible via this node. The symbol
++\fBALL\fP can be used to enable or disable all adapters.
++.TP
++.B zcryptctl adddom
++.R |
++.B deldom
++.I node-name domain-nr
++Update the filter for the specified zcrypt device node and add or
++delete a domain to be accessible through this node. The symbol
++\fBALL\fP can be used to enable or disable all domains.
++.TP
++.B zcryptctl addioctl
++.R |
++.B delioctl
++.I node-name ioctl-term
++Update the filter for the specified zcrypt device node and add or
++delete an ioctl. The ioctl might be specified as symbolic string (one
++of \fBICARSAMODEXPO\fP, \fBICARSACRT\fP, \fBZSECSENDCPRB\fP,
++\fBZSENDEP11CPRB\fP, \fBZCRYPT_DEVICE_STATUS\fP,
++\fBZCRYPT_STATUS_MASK\fP, \fBZCRYPT_QDEPTH_MASK\fP,
++\fBZCRYPT_PERDEV_REQCNT\fP) or numeric value in the range 0-255 and
++the symbol \fBALL\fP can be used to include all ioctls.
++.TP
++.B zcryptctl config
++.I config-file
++Process a config file. The given configuration file is read line by
++line and the settings are applied. Syntax is simple:
++.RS
++.IP "node=<node-name>"
++.IP "aps=<list of ap numbers separated by space, tab or ','>"
++.IP "doms=<list of domain numbers separated by space, tab or ','>"
++.IP "ioctls=<list of ioctl as numeric or symbolic number separated by space, tab or ','>"
++.LP
++Empty lines are ignored and the '#' marks the rest of the
++line as comment.
++.LP
++The \fBnode=\fP line creates a new zcrypt device node, the \fBaps=\fP,
++\fBdoms=\fP and \fBioctls=\fP lines customize the previously created
++node. The symbol \fBALL\fP is also recognized for aps, doms, and
++ioctls.
++.LP
++Each action must fit into one line, spreading over multiple lines is
++not supported. But you can use more than one \fBaps=\fP, \fBdoms=\fP
++and \fBioctls=\fP lines to customize the very same node.
++.LP
++Processing stops when a line cannot be parsed or the current action
++fails. In this case the exit status is non zero but the successful
++actions until the failure occurs are not rolled back.
++.RE
++.TP
++.B zcryptctl listconfig
++List the current configuration in a form suitable for input to the
++\fBzcryptctl config\fP command.
++.LP
++.SH EXIT STATUS
++On successful completion of the command the exit status is 0. A non
++zero return code (and some kind of failure message) is emitted if the
++processing could not complete successful.
++.SH SEE ALSO
++\fBlszcrypt\fR(8)
+diff --git a/zconf/zcrypt/zcryptctl.c b/zconf/zcrypt/zcryptctl.c
+new file mode 100644
+index 0000000..8326a08
+--- /dev/null
++++ b/zconf/zcrypt/zcryptctl.c
+@@ -0,0 +1,1030 @@
++/*
++ * zcryptctl - Maintain zcrypt multi device nodes.
++ *
++ * by Harald Freudenberger <freude@linux.ibm.com>
++ * Copyright IBM Corp. 2018
++ *
++ * s390-tools is free software; you can redistribute it and/or modify
++ * it under the terms of the MIT license. See LICENSE for details.
++ */
++
++#include <ctype.h>
++#include <dirent.h>
++#include <err.h>
++#include <errno.h>
++#include <fcntl.h>
++#include <limits.h>
++#include <pthread.h>
++#include <stdarg.h>
++#include <stdint.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/ioctl.h>
++#include <sys/stat.h>
++#include <sys/sysmacros.h>
++#include <unistd.h>
++
++#include "lib/util_base.h"
++#include "lib/util_file.h"
++#include "lib/util_opt.h"
++#include "lib/util_panic.h"
++#include "lib/util_path.h"
++#include "lib/util_prg.h"
++#include "lib/util_proc.h"
++#include "lib/util_rec.h"
++#include "lib/util_scandir.h"
++#include "lib/zt_common.h"
++
++#define MAX_ZDEV_IOCTLS 256
++#define ZCRYPT_NAME  "zcrypt"
++#define MAX_ZDEV_CARDIDS_EXT 256
++#define MAX_ZDEV_DOMAINS_EXT 256
++#define ZCRYPTDEVICE "/dev/z90crypt"
++#define _UNUSED_ __attribute__((unused))
++
++/*
++ * Currently known commands
++ */
++#define CMD_LIST       0x0001
++#define CMD_CREATE     0x0002
++#define CMD_DESTROY    0x0003
++#define CMD_ADD_AP     0x0004
++#define CMD_DEL_AP     0x0005
++#define CMD_ADD_DOM    0x0006
++#define CMD_DEL_DOM    0x0007
++#define CMD_ADD_IOCTL  0x0008
++#define CMD_DEL_IOCTL  0x0009
++#define CMD_CONFIG     0x000A
++#define CMD_LISTCONFIG 0x000B
++
++/*
++ * Program configuration
++ */
++static const struct util_prg prg = {
++	.args = "",
++	.command_args = "COMMAND [COMMAND-PARAMS]",
++	.desc = "Display and administrate zcrypt multiple device nodes.",
++	.copyright_vec = {
++		{
++			.owner = "IBM Corp.",
++			.pub_first = 2018,
++			.pub_last = 2018,
++		},
++		UTIL_PRG_COPYRIGHT_END
++	}
++};
++
++static struct util_opt opt_vec[] = {
++	UTIL_OPT_HELP,
++	UTIL_OPT_VERSION,
++	UTIL_OPT_END
++};
++
++/*
++ * List of currently known and supported ioctls
++ */
++static struct zcryptctl_ioctls_s {
++	int nr;
++	const char *name;
++} zcryptctl_ioctls[] = {
++	{
++		.name = "ICARSAMODEXPO",
++		.nr = 0x05,
++	},
++	{
++		.name = "ICARSACRT",
++		.nr = 0x06,
++	},
++	{
++		.name = "ZSECSENDCPRB",
++		.nr = 0x81,
++	},
++	{
++		.name = "ZSENDEP11CPRB",
++		.nr = 0x04,
++	},
++	{
++		.name = "ZCRYPT_DEVICE_STATUS",
++		.nr = 0x5f,
++	},
++	{
++		.name = "ZCRYPT_STATUS_MASK",
++		.nr = 0x58,
++	},
++	{
++		.name = "ZCRYPT_QDEPTH_MASK",
++		.nr = 0x59,
++	},
++	{
++		.name = "ZCRYPT_PERDEV_REQCNT",
++		.nr = 0x5a,
++	},
++	{
++		.name = NULL,
++		.nr = 0,
++	},
++};
++
++static int ioctlstr2value(const char *str)
++{
++	int i;
++
++	for (i = 0; zcryptctl_ioctls[i].name; i++)
++		if (strcasecmp(str, zcryptctl_ioctls[i].name) == 0)
++			return zcryptctl_ioctls[i].nr;
++
++	return -1;
++}
++
++static const char *value2ioctlstr(int value)
++{
++	int i;
++
++	for (i = 0; zcryptctl_ioctls[i].name; i++)
++		if (value == zcryptctl_ioctls[i].nr)
++			return zcryptctl_ioctls[i].name;
++
++	return NULL;
++}
++
++static int check_nodename(const char *nodename)
++{
++	struct stat sb;
++	const char *node;
++	char pathname[PATH_MAX];
++
++	node = strrchr(nodename, '/');
++	node = node ? node + 1 : nodename;
++	snprintf(pathname, sizeof(pathname), "/dev/%s", node);
++	pathname[sizeof(pathname) - 1] = '\0';
++	if (stat(pathname, &sb) != 0)
++		return -1;
++	if (!S_ISCHR(sb.st_mode))
++		return -2;
++
++	return 0;
++}
++
++static int check_zcrypt_class_dir(void)
++{
++	int rc = 0;
++	char *afile;
++
++	afile = util_path_sysfs("class/%s", ZCRYPT_NAME);
++	if (!util_path_is_dir(afile))
++		rc = -1;
++
++	free(afile);
++	return rc;
++}
++
++static int fetch_major_minor(const char *nodename, int *major, int *minor)
++{
++	FILE *f;
++	int rc = 0;
++	char *afile;
++	const char *node;
++
++	node = strrchr(nodename, '/');
++	node = node ? node + 1 : nodename;
++	afile = util_path_sysfs("class/%s/%s/dev", ZCRYPT_NAME, node);
++	f = fopen(afile, "r");
++	if (!f) {
++		rc = -1;
++		goto out;
++	}
++	if (fscanf(f, "%i:%i", major, minor) != 2) {
++		fclose(f);
++		rc = -2;
++		goto out;
++	}
++	fclose(f);
++
++out:
++	free(afile);
++	return rc;
++}
++
++static int write_dn_attr(const char *nodename, const char *attr,
++			 const char *value)
++{
++	FILE *f;
++	int rc = 0;
++	char *afile;
++	const char *node;
++
++	if (nodename) {
++		node = strrchr(nodename, '/');
++		node = node ? node + 1 : nodename;
++		afile = util_path_sysfs("class/%s/%s/%s",
++					ZCRYPT_NAME, node, attr);
++	} else
++		afile = util_path_sysfs("class/%s/%s", ZCRYPT_NAME, attr);
++	f = fopen(afile, "w");
++	if (!f) {
++		rc = -1;
++		goto out;
++	}
++	if (fprintf(f, "%s\n", value) < 0) {
++		fclose(f);
++		rc = -2;
++		goto out;
++	}
++	fflush(f);
++	if (ferror(f)) {
++		fclose(f);
++		rc = -2;
++		goto out;
++	}
++
++	fclose(f);
++
++out:
++	free(afile);
++	return rc;
++}
++
++static int read_dn_attr(const char *nodename, const char *attr,
++			char *value, int valuelen)
++{
++	int rc;
++	FILE *f;
++	char *afile;
++	const char *node;
++
++	node = strrchr(nodename, '/');
++	node = node ? node + 1 : nodename;
++	afile = util_path_sysfs("class/%s/%s/%s", ZCRYPT_NAME, node, attr);
++	f = fopen(afile, "r");
++	if (!f) {
++		rc = -1;
++		goto out;
++	}
++	value = fgets(value, valuelen, f);
++	fclose(f);
++	rc = value ? 0 : -2;
++
++out:
++	free(afile);
++	return rc;
++}
++
++static int test_bit(int n, const char *hexbytestr)
++{
++	char c;
++	int v, i = 0;
++
++	if (strncmp(hexbytestr, "0x", 2) == 0)
++		i += 2;
++	c = hexbytestr[i + n / 4];
++	if (c >= '0' && c <= '9')
++		v = c - '0';
++	else if (c >= 'a' && c <= 'f')
++		v = 10 + c - 'a';
++	else if (c >= 'A' && c <= 'F')
++		v = 10 + c - 'A';
++	else
++		errx(EXIT_FAILURE,
++		     "Could not parse hex digit '%c'", c);
++
++	return v & (1 << (3 - (n % 4)));
++}
++
++static int cmd_list(int cmd,
++		    const char *node _UNUSED_,
++		    const char *arg _UNUSED_)
++{
++	DIR *dir;
++	char *dirname;
++	const char *p;
++	struct dirent *de;
++	int i, n, major, minor, count = 0;
++	char buf[80], tab = (cmd == CMD_LISTCONFIG ? ' ' : '\t');
++
++	dirname = util_path_sysfs("class/%s", ZCRYPT_NAME);
++	dir = opendir(dirname);
++	if (!dir)
++		errx(EXIT_FAILURE,
++		     "Could not read directory '%s' errno=%d (%s)",
++		     dirname, errno, strerror(errno));
++	while ((de = readdir(dir)) != NULL) {
++		if (de->d_name[0] == '.' || de->d_type == DT_REG)
++			continue;
++		if (fetch_major_minor(de->d_name, &major, &minor) != 0)
++			errx(EXIT_FAILURE,
++			     "Could not fetch major/minor from sysfs for zcrypt node '%s'",
++			     de->d_name);
++		if (cmd == CMD_LISTCONFIG) {
++			printf("node = %s\n", de->d_name);
++			printf(" aps =");
++		} else {
++			printf("zcrypt node name:\t%s\n", de->d_name);
++			printf("  device node:\t/dev/%s\n", de->d_name);
++			printf("  major:minor:\t%d:%d\n", major, minor);
++			printf("  adapter:");
++		}
++		if (read_dn_attr(de->d_name, "apmask", buf, sizeof(buf)) != 0)
++			errx(EXIT_FAILURE,
++			     "Could not fetch apmask attribute from sysfs for zcrypt node '%s'",
++			     de->d_name);
++		for (i = n = 0; i < MAX_ZDEV_CARDIDS_EXT; i++)
++			if (test_bit(i, buf))
++				printf("%c%d", n++ == 0 ? tab : ',', i);
++		putchar('\n');
++		if (cmd == CMD_LISTCONFIG)
++			printf(" doms =");
++		else
++			printf("  domains:");
++		if (read_dn_attr(de->d_name, "aqmask", buf, sizeof(buf)) != 0)
++			errx(EXIT_FAILURE,
++			     "Could not fetch aqmask attribute from sysfs for zcrypt node '%s'",
++			     de->d_name);
++		for (i = n = 0; i < MAX_ZDEV_DOMAINS_EXT; i++)
++			if (test_bit(i, buf))
++				printf("%c%d", n++ == 0 ? tab : ',', i);
++		putchar('\n');
++		if (cmd == CMD_LISTCONFIG)
++			printf(" ioctls =");
++		else
++			printf("  ioctls:");
++		if (read_dn_attr(de->d_name, "ioctlmask",
++				 buf, sizeof(buf)) != 0)
++			errx(EXIT_FAILURE,
++			     "Could not fetch ioctlmask attribute from sysfs for zcrypt node '%s'",
++			     de->d_name);
++		for (i = n = 0; i < MAX_ZDEV_IOCTLS; i++) {
++			if (test_bit(i, buf)) {
++				p = value2ioctlstr(i);
++				if (p)
++					printf("%c%s",
++					       n++ == 0 ? tab : ',', p);
++				else
++					printf("%c%d",
++					       n++ == 0 ? tab : ',', i);
++			}
++		}
++		putchar('\n');
++		count++;
++	}
++	closedir(dir);
++
++	if (count == 0)
++		printf("No additional zcrypt device nodes defined\n");
++
++	return 0;
++}
++
++static int cmd_create(int cmd _UNUSED_,
++		      const char *nodename,
++		      const char *arg _UNUSED_)
++{
++	int rc;
++	const char *node;
++	char buf[PATH_MAX];
++
++	if (nodename) {
++		node = strrchr(nodename, '/');
++		node = node ? node + 1 : nodename;
++		strncpy(buf, node, sizeof(buf) - 1);
++	} else
++		strncpy(buf, "\n", sizeof(buf) - 1);
++	buf[sizeof(buf) - 1] = 0;
++
++	rc = write_dn_attr(NULL, "create", buf);
++	if (rc != 0)
++		errx(EXIT_FAILURE,
++		     "Could not write into sysfs entry to create zdev node");
++
++	printf("Device node created\n");
++
++	return 0;
++}
++
++static int cmd_destroy(int cmd _UNUSED_,
++		       const char *nodename,
++		       const char *arg _UNUSED_)
++{
++	int rc;
++	struct stat sb;
++	const char *node;
++	char pathname[PATH_MAX];
++
++	node = strrchr(nodename, '/');
++	node = node ? node + 1 : nodename;
++	snprintf(pathname, sizeof(pathname), "/dev/%s", node);
++	pathname[sizeof(pathname) - 1] = '\0';
++	rc = stat(pathname, &sb);
++	if (rc != 0)
++		errx(EXIT_FAILURE,
++		     "Could not check status for '%s'", pathname);
++	if (!S_ISCHR(sb.st_mode))
++		errx(EXIT_FAILURE,
++		     "File '%s' is not a character device node", pathname);
++
++	rc = write_dn_attr(NULL, "destroy", node);
++	if (rc != 0)
++		errx(EXIT_FAILURE,
++		     "Could not write into sysfs entry to destroy zdev node '%s'",
++		     node);
++
++	printf("Device node '%s' marked for destruction\n", node);
++
++	return 0;
++}
++
++static void add_del_ap(int cmd, const char *node, int ap)
++{
++	int rc;
++	char buf[PATH_MAX];
++
++	if (cmd == CMD_ADD_AP)
++		sprintf(buf, "+%d", ap);
++	else
++		sprintf(buf, "-%d", ap);
++	rc = write_dn_attr(node, "apmask", buf);
++	if (rc != 0)
++		errx(EXIT_FAILURE,
++		     "Could not write into sysfs entry to %s adapter %d for zdev node '%s'",
++		     cmd == CMD_ADD_AP ? "add" : "remove", ap, node);
++}
++
++static int cmd_add_del_ap(int cmd, const char *node, const char *arg)
++{
++	int ap, all = 0;
++
++	if (strcasecmp(arg, "ALL") == 0) {
++		all = 1;
++	} else {
++		if (sscanf(arg, "%i", &ap) != 1)
++			errx(EXIT_FAILURE,
++			     "Invalid adapter argument '%s'", arg);
++		if (ap < 0 || ap >= MAX_ZDEV_CARDIDS_EXT)
++			errx(EXIT_FAILURE,
++			     "Adapter argument '%s' out of range [0..%d]",
++			     arg, MAX_ZDEV_CARDIDS_EXT - 1);
++	}
++
++	if (!all) {
++		add_del_ap(cmd, node, ap);
++		printf("Adapter %d %s\n", ap,
++		       (cmd == CMD_ADD_AP ? "added" : "removed"));
++	} else {
++		for (ap = 0; ap < MAX_ZDEV_CARDIDS_EXT; ap++)
++			add_del_ap(cmd, node, ap);
++		printf("All adapters %s\n",
++		       (cmd == CMD_ADD_AP ? "added" : "removed"));
++	}
++
++	return 0;
++}
++
++static void add_del_dom(int cmd, const char *node, int dom)
++{
++	int rc;
++	char buf[PATH_MAX];
++
++	if (cmd == CMD_ADD_DOM)
++		sprintf(buf, "+%d", dom);
++	else
++		sprintf(buf, "-%d", dom);
++	rc = write_dn_attr(node, "aqmask", buf);
++	if (rc != 0)
++		errx(EXIT_FAILURE,
++		     "Could not write into sysfs entry to %s domain %d for zdev node '%s'",
++		     cmd == CMD_ADD_DOM ? "add" : "remove", dom, node);
++}
++
++static int cmd_add_del_dom(int cmd, const char *node, const char *arg)
++{
++	int dom, all = 0;
++
++	if (strcasecmp(arg, "ALL") == 0) {
++		all = 1;
++	} else {
++		if (sscanf(arg, "%i", &dom) != 1)
++			errx(EXIT_FAILURE,
++			     "Invalid domain argument '%s'", arg);
++		if (dom < 0 || dom >= MAX_ZDEV_DOMAINS_EXT)
++			errx(EXIT_FAILURE,
++			     "Domain argument '%s' out of range [0..%d]",
++			     arg, MAX_ZDEV_DOMAINS_EXT - 1);
++	}
++
++	if (!all) {
++		add_del_dom(cmd, node, dom);
++		printf("Domain %d %s\n", dom,
++		       (cmd == CMD_ADD_DOM ? "added" : "removed"));
++	} else {
++		for (dom = 0; dom < MAX_ZDEV_DOMAINS_EXT; dom++)
++			add_del_dom(cmd, node, dom);
++		printf("All domains %s\n",
++		       (cmd == CMD_ADD_DOM ? "added" : "removed"));
++	}
++
++	return 0;
++}
++
++static void add_del_ioctl(int cmd, const char *node, int ioctlnr)
++{
++	int rc;
++	char buf[PATH_MAX];
++
++	if (cmd == CMD_ADD_IOCTL)
++		sprintf(buf, "+%d", ioctlnr);
++	else
++		sprintf(buf, "-%d", ioctlnr);
++	rc = write_dn_attr(node, "ioctlmask", buf);
++	if (rc != 0)
++		errx(EXIT_FAILURE,
++		     "Could not write into sysfs entry to %s ioctl %d for zdev node '%s'",
++		     cmd == CMD_ADD_IOCTL ? "add" : "remove", ioctlnr, node);
++}
++
++static int cmd_add_del_ioctl(int cmd, const char *node, const char *arg)
++{
++	int ioctlnr, all = 0;
++
++	if (strcasecmp(arg, "ALL") == 0) {
++		all = 1;
++	} else {
++		ioctlnr = ioctlstr2value(arg);
++		if (ioctlnr < 0)
++			if (sscanf(arg, "%i", &ioctlnr) != 1)
++				errx(EXIT_FAILURE,
++				     "Invalid ioctl argument '%s'", arg);
++		if (ioctlnr < 0 || ioctlnr >= MAX_ZDEV_IOCTLS)
++			errx(EXIT_FAILURE,
++			     "Ioctl argument '%s' out of range [0..%d]",
++			     arg, MAX_ZDEV_IOCTLS - 1);
++	}
++
++	if (!all) {
++		add_del_ioctl(cmd, node, ioctlnr);
++		printf("Ioctl %s %s\n", arg,
++		       (cmd == CMD_ADD_IOCTL ? "added" : "removed"));
++	} else {
++		for (ioctlnr = 0; ioctlnr < MAX_ZDEV_IOCTLS; ioctlnr++)
++			add_del_ioctl(cmd, node, ioctlnr);
++		printf("All Ioctls %s\n",
++		       (cmd == CMD_ADD_IOCTL ? "added" : "removed"));
++	}
++
++	return 0;
++}
++
++static int _match_keyword(char **p, const char *keyword)
++{
++	int n = strlen(keyword);
++
++	if (strncmp(*p, keyword, n) == 0) {
++		*p += n;
++		return n;
++	}
++
++	return 0;
++}
++
++static int _match_character(char **p, char c)
++{
++	char *q = *p;
++
++	while (isblank(*q))
++		q++;
++	if (*q != c)
++		return 0;
++	q++;
++	while (isblank(*q))
++		q++;
++	*p = q;
++
++	return 1;
++}
++
++static int _match_string(char **p, char *buf)
++{
++	int n = 0;
++	char *q = *p;
++
++	while (isblank(*q))
++		q++;
++	while (*q && *q != ',' && !isspace(*q)) {
++		buf[n++] = *q;
++		q++;
++	}
++	while (isblank(*q))
++		q++;
++
++	if (n > 0) {
++		buf[n] = '\0';
++		*p = q;
++	}
++
++	return n;
++}
++
++static int cmd_config(int cmd _UNUSED_,
++		      const char *nodename _UNUSED_,
++		      const char *arg)
++{
++	ssize_t n;
++	size_t linesize = 0;
++	int nr = 0, havenode = 0;
++	FILE *f = fopen(arg, "r");
++	char *p, *line = NULL, node[128], buf[128];
++
++	if (!f)
++		errx(EXIT_FAILURE,
++		     "Could not open file '%s'", arg);
++
++	while ((n = getline(&line, &linesize, f)) != -1) {
++		nr++;
++		p = line;
++		while (isspace(*p))
++			p++;
++		if (*p == '\0' || *p == '#')
++			continue;
++		if (_match_keyword(&p, "node")) {
++			if (!_match_character(&p, '='))
++				errx(EXIT_FAILURE,
++				     "Missing '=' at '%-8.8s...' in line %d '%s'",
++				     p, nr, line);
++			if (!_match_string(&p, node))
++				errx(EXIT_FAILURE,
++				     "Missing node name at '%-8.8s...' in line %d '%s'",
++				     p, nr, line);
++			cmd_create(CMD_CREATE, node, NULL);
++			havenode = 1;
++		} else if (_match_keyword(&p, "aps")) {
++			if (!havenode)
++				errx(EXIT_FAILURE,
++				     "Missing node=... before processing any aps=... statements in line %d '%s'",
++				     nr, line);
++			if (!_match_character(&p, '='))
++				errx(EXIT_FAILURE,
++				     "Missing '=' at '%-8.8s...' in line %d '%s'",
++				     p, nr, line);
++			while (1) {
++				while (isspace(*p))
++					p++;
++				if (*p == '\0' || *p == '#')
++					break;
++				if (!_match_string(&p, buf))
++					errx(EXIT_FAILURE,
++					     "Missing argument(s) for aps=... at '%-8.8s...' in line %d '%s'",
++					     p, nr, line);
++				cmd_add_del_ap(CMD_ADD_AP, node, buf);
++				while (isblank(*p) || *p == ',')
++					p++;
++			}
++		} else if (_match_keyword(&p, "doms")) {
++			if (!havenode)
++				errx(EXIT_FAILURE,
++				     "Missing node=... before processing any doms=... statements in line %d '%s'",
++				     nr, line);
++			if (!_match_character(&p, '='))
++				errx(EXIT_FAILURE,
++				     "Missing '=' at '%-8.8s...' in line %d '%s'",
++				     p, nr, line);
++			while (1) {
++				while (isspace(*p))
++					p++;
++				if (*p == '\0' || *p == '#')
++					break;
++				if (!_match_string(&p, buf))
++					errx(EXIT_FAILURE,
++					     "Missing argument(s) for aps=... at '%-8.8s...' in line %d '%s'",
++					     p, nr, line);
++				cmd_add_del_dom(CMD_ADD_DOM, node, buf);
++				while (isblank(*p) || *p == ',')
++					p++;
++			}
++		} else if (_match_keyword(&p, "ioctls")) {
++			if (!havenode)
++				errx(EXIT_FAILURE,
++				     "Missing node=... before processing any ioctls=... statements in line %d '%s'",
++				     nr, line);
++			if (!_match_character(&p, '='))
++				errx(EXIT_FAILURE,
++				     "Missing '=' at '%-8.8s...' in line %d '%s'",
++				     p, nr, line);
++			while (1) {
++				while (isspace(*p))
++					p++;
++				if (*p == '\0' || *p == '#')
++					break;
++				if (!_match_string(&p, buf))
++					errx(EXIT_FAILURE,
++					     "Missing argument(s) for aps=... at '%-8.8s...' in line %d '%s'",
++					     p, nr, line);
++				cmd_add_del_ioctl(CMD_ADD_IOCTL, node, buf);
++				while (isblank(*p) || *p == ',')
++					p++;
++			}
++		} else
++			errx(EXIT_FAILURE,
++			     "Unknown keyword '%-8.8s...' in line %d '%s'",
++			     p, nr, line);
++	}
++
++	free(line);
++	fclose(f);
++
++	return 0;
++}
++
++static struct zcryptctl_cmds_s {
++	int cmd;
++	const char *usage;
++	const char *command;
++	const char *description;
++	int (*function)(int cmd, const char *node, const char *arg);
++} zcryptctl_cmds[] = {
++	{
++		.cmd = CMD_LIST,
++		.command = "list",
++		.function = cmd_list,
++		.usage = "zcryptctl list",
++		.description =
++		"List all currently known additional zcrypt device nodes.",
++	},
++	{
++		.cmd = CMD_CREATE,
++		.command = "create",
++		.function = cmd_create,
++		.usage = "zcryptctl create [nodename]",
++		.description =
++		"Create a new zcrypt device node.\n"
++		"The node-name might be given and needs to be unique and not\n"
++		"in use. If there is no node name provided, the zcrypt device\n"
++		"driver will create a new one with pattern zcrypt_<x>\n"
++		"with <x> being the next free number. By default all\n"
++		"adapters, domains and ioctls are initially disabled on this\n"
++		"new device node."
++	},
++	{
++		.cmd = CMD_DESTROY,
++		.command = "destroy",
++		.function = cmd_destroy,
++		.usage = "zcryptctl destroy <nodename>",
++		.description =
++		"Destroy an additional zcrypt device node.\n"
++		"Mark the given zcrypt device node as disposable. The removal\n"
++		"will take place when it is no longer used.",
++	},
++	{
++		.cmd = CMD_ADD_AP,
++		.command = "addap",
++		.function = cmd_add_del_ap,
++		.usage = "zcryptctl addap <adapter>",
++		.description =
++		"Update the filter for the specified zcrypt device node and\n"
++		"add an crypto adapter to be accessible via this node. The\n"
++		"adapter argument may be a number in the range 0-255 or the\n"
++		"symbol ALL.",
++	},
++	{
++		.cmd = CMD_DEL_AP,
++		.command = "delap",
++		.function = cmd_add_del_ap,
++		.usage = "zcryptctl delap <adapter>",
++		.description =
++		"Update the filter for the specified zcrypt device node and\n"
++		"remove a crypto adapter from the allowed adapters list. The\n"
++		"adapter argument may be a number in the range 0-255 or the\n"
++		"symbol ALL.",
++	},
++	{
++		.cmd = CMD_ADD_DOM,
++		.command = "adddom",
++		.function = cmd_add_del_dom,
++		.usage = "zcryptctl adddom <domain>",
++		.description =
++		"Update the filter for the specified zcrypt device node and\n"
++		"add a crypto domain to be accessible via this node. The\n"
++		"domain argument may be a number in the range 0-255 or the\n"
++		"symbol ALL.",
++	},
++	{
++		.cmd = CMD_DEL_DOM,
++		.command = "deldom",
++		.function = cmd_add_del_dom,
++		.usage = "zcryptctl deldom <adapter>",
++		.description =
++		"Update the filter for the specified zcrypt device node and\n"
++		"remove a crypto domain from the allowed domains list. The\n"
++		"domain argument may be a number in the range 0-255 or the\n"
++		"symbol ALL.",
++	},
++	{
++		.cmd = CMD_ADD_IOCTL,
++		.command = "addioctl",
++		.function = cmd_add_del_ioctl,
++		.usage = "zcryptctl addioctl <ioctlexp>",
++		.description =
++		"Update the filter for the specified zcrypt device node and\n"
++		"add an ioctl number to be accessible via this node. The\n"
++		"ioctlexp argument may be one of symbols ICARSAMODEXPO,\n"
++		"ICARSACRT, ZSECSENDCPRB, ZSENDEP11CPRB, ZCRYPT_DEVICE_STATUS\n"
++		"ZCRYPT_STATUS_MASK, ZCRYPT_QDEPTH_MASK, ZCRYPT_PERDEV_REQCNT\n"
++		"or a number in the range 0-255 or the symbol ALL.",
++	},
++	{
++		.cmd = CMD_DEL_IOCTL,
++		.command = "delioctl",
++		.function = cmd_add_del_ioctl,
++		.usage = "zcryptctl delioctl <ioctlexp>",
++		.description =
++		"Update the filter for the specified zcrypt device node and\n"
++		"remove an ioctl number from the allowed ioctls list. The\n"
++		"ioctlexp argument may be one of symbols ICARSAMODEXPO,\n"
++		"ICARSACRT, ZSECSENDCPRB, ZSENDEP11CPRB, ZCRYPT_DEVICE_STATUS\n"
++		"ZCRYPT_STATUS_MASK, ZCRYPT_QDEPTH_MASK, ZCRYPT_PERDEV_REQCNT\n"
++		"or a number in the range 0-255 or the symbol ALL.",
++	},
++	{
++		.cmd = CMD_CONFIG,
++		.command = "config",
++		.function = cmd_config,
++		.usage = "zcryptctl config <configfile>",
++		.description =
++		"Process a config file. The given config file is read line by\n"
++		"line and the settings are applied. Syntax is simple:\n"
++		"  node=<node_name>\n"
++		"  aps=<list of ap numbers separated by space, tab or ','>\n"
++		"  doms=<list of domains separated by space, tab or ','>\n"
++		"  ioctls=<list of ioctl as number or symbolic number\n"
++		"          separated by space, tab or ','>\n"
++		"Empty lines are ignored and the '#' marks the rest of the\n"
++		"line as comment.\n"
++		"The node= line creates a new zcrypt device node, the\n"
++		"aps=, doms= and ioctls= lines customize the previously\n"
++		"created node. The symbol ALL is also recognized for aps,\n"
++		"doms, and ioctls.\n"
++		"Each action must fit into one line, spreading over multiple\n"
++		"lines is not supported. But you can use more than one\n"
++		"aps=, doms= and ioctls= lines to customize the very same\n"
++		"node.\n"
++		"Processing stops when a line cannot be parsed or the\n"
++		"current action fails. When the config file has been\n"
++		"processed successful, the zcryptctl return code is 0. A non\n"
++		"zero return code (and some kind of failure message) is\n"
++		"emitted on partial completion.",
++	},
++	{
++		.cmd = CMD_LISTCONFIG,
++		.command = "listconfig",
++		.function = cmd_list,
++		.usage = "zcryptctl listconfig",
++		.description =
++		"List all currently known additional zcrypt device nodes\n"
++		"in a format suitable for the 'config' command.",
++	},
++	{
++		.command = NULL,
++		.cmd = 0,
++	}
++};
++
++static int get_command_index(const char *cmdstr)
++{
++	int i;
++
++	for (i = 0; zcryptctl_cmds[i].command; i++)
++		if (!strcmp(zcryptctl_cmds[i].command, cmdstr))
++			return i;
++
++	return -1;
++}
++
++static void commands_print_help(void)
++{
++	int i;
++
++	for (i = 0; zcryptctl_cmds[i].command; i++)
++		if (zcryptctl_cmds[i].usage)
++			printf(" %s\n", zcryptctl_cmds[i].usage);
++}
++
++int main(int argc, char *argv[])
++{
++	int c, cmdindex = -1;
++	int rc = EXIT_SUCCESS;
++
++	util_prg_init(&prg);
++	util_opt_init(opt_vec, NULL);
++
++	for (c = 1; c < argc; c++) {
++		cmdindex = get_command_index(argv[c]);
++		if (cmdindex >= 0)
++			break;
++	}
++
++	while (1) {
++		c = util_opt_getopt_long(argc, argv);
++		if (c == -1)
++			break;
++		switch (c) {
++		case 'h':
++			if (cmdindex < 0) {
++				util_prg_print_help();
++				commands_print_help();
++				util_opt_print_help();
++			} else {
++				printf("Usage: %s\n",
++				       zcryptctl_cmds[cmdindex].usage);
++				printf("%s\n",
++				       zcryptctl_cmds[cmdindex].description);
++			}
++			return EXIT_SUCCESS;
++		case 'v':
++			util_prg_print_version();
++			return EXIT_SUCCESS;
++		default:
++			util_opt_print_parse_error(c, argv);
++			return EXIT_FAILURE;
++		}
++	}
++
++	if (cmdindex < 0)
++		errx(EXIT_FAILURE, "Missing or invalid command argument");
++
++	if (check_zcrypt_class_dir() != 0)
++		errx(EXIT_FAILURE,
++		     "Directory class/%s is missing in sysfs.\n"
++		     "Multiple zcrypt node support is not available",
++		     ZCRYPT_NAME);
++
++	c = zcryptctl_cmds[cmdindex].cmd;
++	switch (c) {
++	case CMD_LIST:
++	case CMD_LISTCONFIG:
++		rc = zcryptctl_cmds[cmdindex].function(c, NULL, NULL);
++		break;
++	case CMD_CREATE:
++		rc = zcryptctl_cmds[cmdindex].function(c,
++						       optind + 1 < argc ?
++						       argv[optind + 1] : NULL,
++						       NULL);
++		break;
++	case CMD_DESTROY:
++		if (optind + 1 >= argc)
++			errx(EXIT_FAILURE, "Missing node name argument");
++		if (check_nodename(argv[optind + 1]) != 0)
++			errx(EXIT_FAILURE, "Invalid or unknown nodename '%s'",
++			     argv[optind + 1]);
++		rc = zcryptctl_cmds[cmdindex].function(c,
++						       argv[optind + 1], NULL);
++		break;
++	case CMD_ADD_AP:
++	case CMD_DEL_AP:
++		if (optind + 1 >= argc)
++			errx(EXIT_FAILURE, "Missing node name argument");
++		if (optind + 2 >= argc)
++			errx(EXIT_FAILURE, "Missing adapter argument");
++		if (check_nodename(argv[optind + 1]) != 0)
++			errx(EXIT_FAILURE, "Invalid or unknown nodename '%s'",
++			     argv[optind + 1]);
++		rc = zcryptctl_cmds[cmdindex].function(c,
++						       argv[optind + 1],
++						       argv[optind + 2]);
++		break;
++	case CMD_ADD_DOM:
++	case CMD_DEL_DOM:
++		if (optind + 1 >= argc)
++			errx(EXIT_FAILURE, "Missing node name argument");
++		if (optind + 2 >= argc)
++			errx(EXIT_FAILURE, "Missing domain argument");
++		if (check_nodename(argv[optind + 1]) != 0)
++			errx(EXIT_FAILURE, "Invalid or unknown nodename '%s'",
++			     argv[optind + 1]);
++		rc = zcryptctl_cmds[cmdindex].function(c,
++						       argv[optind + 1],
++						       argv[optind + 2]);
++		break;
++	case CMD_ADD_IOCTL:
++	case CMD_DEL_IOCTL:
++		if (optind + 1 >= argc)
++			errx(EXIT_FAILURE, "Missing node name argument");
++		if (optind + 2 >= argc)
++			errx(EXIT_FAILURE, "Missing ioctl argument");
++		if (check_nodename(argv[optind + 1]) != 0)
++			errx(EXIT_FAILURE, "Invalid or unknown nodename '%s'",
++			     argv[optind + 1]);
++		rc = zcryptctl_cmds[cmdindex].function(c,
++						       argv[optind + 1],
++						       argv[optind + 2]);
++		break;
++	case CMD_CONFIG:
++		if (optind + 1 >= argc)
++			errx(EXIT_FAILURE, "Missing filename argument");
++		rc = zcryptctl_cmds[cmdindex].function(c, NULL,
++						       argv[optind + 1]);
++		break;
++	default:
++		errx(EXIT_FAILURE, "Unknown command %d", c);
++	}
++
++	return rc;
++}
+-- 
+2.17.2
+
+
+From d5aab30ab6dd79a47d821b39e9f803d4afe8ed7b Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Mon, 19 Nov 2018 11:40:35 +0100
+Subject: [PATCH 13/17] lszcrypt: support for alternate zcrypt device drivers
+ (#1646355)
+
+Summary:     lszcrypt: support for alternate zcrypt device drivers
+Description: With kernel 4.19 there comes an extension to the
+             existing AP bus which supports alternate zcrypt
+             drivers. For details about this see kernel patch
+             "s390/zcrypt: AP bus support for alternate
+             driver(s)". So now lszcrypt displays the driver name
+             in verbose mode. As some of the information
+             displayed by lszcrypt was based on sysfs attributes,
+             which are only available when the default zcrypt
+             driver is bound to the device, this also needed some
+             rework. If a sysfs attribute is not available
+             because of an alternate driver binding (or no
+             driver) a question mark is printed into the field.
+Upstream-ID: 0a0b4c382693cded5652404e8fa2c0e483aa33df
+---
+ zconf/zcrypt/lszcrypt.8 |   4 +-
+ zconf/zcrypt/lszcrypt.c | 163 +++++++++++++++++++++++++++-------------
+ 2 files changed, 112 insertions(+), 55 deletions(-)
+
+diff --git a/zconf/zcrypt/lszcrypt.8 b/zconf/zcrypt/lszcrypt.8
+index 7196806..826e109 100644
+--- a/zconf/zcrypt/lszcrypt.8
++++ b/zconf/zcrypt/lszcrypt.8
+@@ -54,8 +54,8 @@ status.
+ .B -V, --verbose
+ The verbose level for cryptographic device information.
+ With this verbose level additional information like hardware card type,
+-hardware queue depth, pending request queue count, outstanding
+-request queue count, and installed function facilities are displayed.
++hardware queue depth, pending requests count, installed function
++facilities and driver binding is displayed.
+ .TP 8
+ .B <device-id>
+ Specifies a cryptographic device to display. A cryptographic device can be
+diff --git a/zconf/zcrypt/lszcrypt.c b/zconf/zcrypt/lszcrypt.c
+index eb3cd6e..580407f 100644
+--- a/zconf/zcrypt/lszcrypt.c
++++ b/zconf/zcrypt/lszcrypt.c
+@@ -1,7 +1,7 @@
+ /**
+  * lszcrypt - Display zcrypt devices and configuration settings
+  *
+- * Copyright IBM Corp. 2008, 2017
++ * Copyright IBM Corp. 2008, 2018
+  *
+  * s390-tools is free software; you can redistribute it and/or modify
+  * it under the terms of the MIT license. See LICENSE for details.
+@@ -56,6 +56,25 @@ struct lszcrypt_l *lszcrypt_l = &l;
+ #define MASK_CLASS_STATELESS  0x00400000
+ #define CLASS_STATELESS       "restricted function set"
+ 
++/*
++ * facility bits
++ */
++#define MAX_FAC_BITS 9
++static struct fac_bits_s {
++	int mask;
++	char c;
++} fac_bits[MAX_FAC_BITS] = {
++	{ 0x80000000, 'S' },
++	{ 0x40000000, 'M' },
++	{ 0x20000000, 'C' },
++	{ 0x10000000, 'D' },
++	{ 0x08000000, 'A' },
++	{ 0x04000000, 'X' },
++	{ 0x02000000, 'N' },
++	{ 0x00800000, 'F' },
++	{ 0x00400000, 'R' },
++};
++
+ /*
+  * Program configuration
+  */
+@@ -66,7 +85,7 @@ const struct util_prg prg = {
+ 		{
+ 			.owner = "IBM Corp.",
+ 			.pub_first = 2008,
+-			.pub_last = 2017,
++			.pub_last = 2018,
+ 		},
+ 		UTIL_PRG_COPYRIGHT_END
+ 	}
+@@ -255,7 +274,8 @@ static void show_capability(const char *id_str)
+ 	/* Skip devices, which are not supported by zcrypt layer */
+ 	if (!util_path_is_readable("%s/type", dev) ||
+ 	    !util_path_is_readable("%s/online", dev)) {
+-		printf("Detailed capability information for %s (hardware type %ld) is not available.\n", card, hwtype);
++		printf("Detailed capability information for %s (hardware type %ld) is not available.\n",
++		       card, hwtype);
+ 		return;
+ 	}
+ 	cbuf[0] = '\0';
+@@ -299,11 +319,13 @@ static void show_capability(const char *id_str)
+ 		} else if (func_val & MASK_EP11) {
+ 			printf("%s", CAP_EP11);
+ 		} else {
+-			printf("Detailed capability information for %s (hardware type %ld) is not available.", card, hwtype);
++			printf("Detailed capability information for %s (hardware type %ld) is not available.",
++			       card, hwtype);
+ 		}
+ 		break;
+ 	default:
+-			printf("Detailed capability information for %s (hardware type %ld) is not available.", card, hwtype);
++			printf("Detailed capability information for %s (hardware type %ld) is not available.",
++			       card, hwtype);
+ 		break;
+ 	}
+ 	printf("\n");
+@@ -315,17 +337,22 @@ static void show_capability(const char *id_str)
+ static void read_subdev_rec_default(struct util_rec *rec, const char *grp_dev,
+ 				    const char *sub_dev)
+ {
+-	unsigned long facility;
+ 	char buf[256];
++	unsigned long facility;
+ 
+-	util_file_read_line(buf, sizeof(buf), "%s/type", grp_dev);
+-	util_rec_set(rec, "type", buf);
++	if (util_file_read_line(buf, sizeof(buf), "%s/type", grp_dev))
++		util_rec_set(rec, "type", "-");
++	else
++		util_rec_set(rec, "type", buf);
+ 
+-	util_file_read_line(buf, sizeof(buf), "%s/%s/online", grp_dev, sub_dev);
+-	if (strcmp(buf, "0") == 0)
+-		util_rec_set(rec, "online", "offline");
++	if (util_file_read_line(buf, sizeof(buf), "%s/%s/online",
++				grp_dev, sub_dev))
++		util_rec_set(rec, "online", "-");
+ 	else
+-		util_rec_set(rec, "online", "online");
++		if (strcmp(buf, "0") == 0)
++			util_rec_set(rec, "online", "offline");
++		else
++			util_rec_set(rec, "online", "online");
+ 
+ 	util_file_read_ul(&facility, 16, "%s/ap_functions", grp_dev);
+ 	if (facility & MASK_COPRO)
+@@ -339,7 +366,7 @@ static void read_subdev_rec_default(struct util_rec *rec, const char *grp_dev,
+ 
+ 	util_file_read_line(buf, sizeof(buf), "%s/%s/request_count",
+ 			    grp_dev, sub_dev);
+-	util_rec_set(rec, "request_count", buf);
++	util_rec_set(rec, "requests", buf);
+ }
+ 
+ /*
+@@ -348,20 +375,19 @@ static void read_subdev_rec_default(struct util_rec *rec, const char *grp_dev,
+ static void read_subdev_rec_verbose(struct util_rec *rec, const char *grp_dev,
+ 				    const char *sub_dev)
+ {
++	int i;
+ 	unsigned long facility;
+-	char buf[256];
+-	long depth;
++	char buf[256], afile[PATH_MAX];
++	long depth, pending1, pending2;
+ 
+ 	if (l.verbose == 0)
+ 		return;
+ 
+-	util_file_read_line(buf, sizeof(buf), "%s/%s/pendingq_count",
+-		       grp_dev, sub_dev);
+-	util_rec_set(rec, "pendingq_count", buf);
+-
+-	util_file_read_line(buf, sizeof(buf), "%s/%s/requestq_count",
+-		       grp_dev, sub_dev);
+-	util_rec_set(rec, "requestq_count", buf);
++	util_file_read_l(&pending1, 10, "%s/%s/pendingq_count",
++			 grp_dev, sub_dev);
++	util_file_read_l(&pending2, 10, "%s/%s/requestq_count",
++			 grp_dev, sub_dev);
++	util_rec_set(rec, "pending", "%ld", pending1 + pending2);
+ 
+ 	util_file_read_line(buf, sizeof(buf), "%s/hwtype", grp_dev);
+ 	util_rec_set(rec, "hwtype", buf);
+@@ -370,7 +396,18 @@ static void read_subdev_rec_verbose(struct util_rec *rec, const char *grp_dev,
+ 	util_rec_set(rec, "depth", "%02d", depth + 1);
+ 
+ 	util_file_read_ul(&facility, 16, "%s/ap_functions", grp_dev);
+-	util_rec_set(rec, "facility", "0x%08x", facility);
++	for (i = 0; i < MAX_FAC_BITS; i++)
++		buf[i] = facility & fac_bits[i].mask ? fac_bits[i].c : '-';
++	buf[i] = '\0';
++	util_rec_set(rec, "facility", buf);
++
++	snprintf(afile, sizeof(afile), "%s/%s/driver", grp_dev, sub_dev);
++	afile[sizeof(afile) - 1] = '\0';
++	memset(buf, 0, sizeof(buf));
++	if (readlink(afile, buf, sizeof(buf)) > 0)
++		util_rec_set(rec, "driver", strrchr(buf, '/') + 1);
++	else
++		util_rec_set(rec, "driver", "-no-driver-");
+ }
+ 
+ /*
+@@ -382,9 +419,13 @@ static void show_subdevice(struct util_rec *rec, const char *grp_dev,
+ 	if (!util_path_is_dir("%s/%s", grp_dev, sub_dev))
+ 		errx(EXIT_FAILURE, "Error - cryptographic device %s/%s does not exist.", grp_dev, sub_dev);
+ 
+-	/* Skip devices, which are not supported by zcrypt layer */
+-	if (!util_path_is_readable("%s/type", grp_dev) ||
+-	    !util_path_is_readable("%s/%s/online", grp_dev, sub_dev))
++	/*
++	 * If not verbose mode, skip devices which are not supported
++	 * by the zcrypt layer.
++	 */
++	if (l.verbose == 0 &&
++	    (!util_path_is_readable("%s/type", grp_dev) ||
++	     !util_path_is_readable("%s/%s/online", grp_dev, sub_dev)))
+ 		return;
+ 
+ 	util_rec_set(rec, "card", sub_dev);
+@@ -414,11 +455,13 @@ static void show_subdevices(struct util_rec *rec, const char *grp_dev)
+  */
+ static void read_rec_default(struct util_rec *rec, const char *grp_dev)
+ {
+-	unsigned long facility;
+ 	char buf[256];
++	unsigned long facility;
+ 
+-	util_file_read_line(buf, sizeof(buf), "%s/type", grp_dev);
+-	util_rec_set(rec, "type", buf);
++	if (util_file_read_line(buf, sizeof(buf), "%s/type", grp_dev))
++		util_rec_set(rec, "type", "-");
++	else
++		util_rec_set(rec, "type", buf);
+ 
+ 	util_file_read_ul(&facility, 16, "%s/ap_functions", grp_dev);
+ 	if (facility & MASK_COPRO)
+@@ -430,14 +473,16 @@ static void read_rec_default(struct util_rec *rec, const char *grp_dev)
+ 	else
+ 		util_rec_set(rec, "mode", "Unknown");
+ 
+-	util_file_read_line(buf, sizeof(buf), "%s/online", grp_dev);
+-	if (strcmp(buf, "0") == 0)
+-		util_rec_set(rec, "online", "offline");
++	if (util_file_read_line(buf, sizeof(buf), "%s/online", grp_dev))
++		util_rec_set(rec, "online", "-");
+ 	else
+-		util_rec_set(rec, "online", "online");
++		if (strcmp(buf, "0") == 0)
++			util_rec_set(rec, "online", "offline");
++		else
++			util_rec_set(rec, "online", "online");
+ 
+ 	util_file_read_line(buf, sizeof(buf), "%s/request_count", grp_dev);
+-	util_rec_set(rec, "request_count", buf);
++	util_rec_set(rec, "requests", buf);
+ }
+ 
+ /*
+@@ -445,18 +490,17 @@ static void read_rec_default(struct util_rec *rec, const char *grp_dev)
+  */
+ static void read_rec_verbose(struct util_rec *rec, const char *grp_dev)
+ {
++	int i;
+ 	unsigned long facility;
+-	char buf[256];
+-	long depth;
++	char buf[256], afile[PATH_MAX];
++	long depth, pending1, pending2;
+ 
+ 	if (l.verbose == 0)
+ 		return;
+ 
+-	util_file_read_line(buf, sizeof(buf), "%s/pendingq_count", grp_dev);
+-	util_rec_set(rec, "pendingq_count", buf);
+-
+-	util_file_read_line(buf, sizeof(buf), "%s/requestq_count", grp_dev);
+-	util_rec_set(rec, "requestq_count", buf);
++	util_file_read_l(&pending1, 10, "%s/pendingq_count", grp_dev);
++	util_file_read_l(&pending2, 10, "%s/requestq_count", grp_dev);
++	util_rec_set(rec, "pending", "%ld", pending1 + pending2);
+ 
+ 	util_file_read_line(buf, sizeof(buf), "%s/hwtype", grp_dev);
+ 	util_rec_set(rec, "hwtype", buf);
+@@ -465,7 +509,18 @@ static void read_rec_verbose(struct util_rec *rec, const char *grp_dev)
+ 	util_rec_set(rec, "depth", "%02d", depth + 1);
+ 
+ 	util_file_read_ul(&facility, 16, "%s/ap_functions", grp_dev);
+-	util_rec_set(rec, "facility", "0x%08x", facility);
++	for (i = 0; i < MAX_FAC_BITS; i++)
++		buf[i] = facility & fac_bits[i].mask ? fac_bits[i].c : '-';
++	buf[i] = '\0';
++	util_rec_set(rec, "facility", buf);
++
++	snprintf(afile, sizeof(afile), "%s/driver", grp_dev);
++	afile[sizeof(afile) - 1] = '\0';
++	memset(buf, 0, sizeof(buf));
++	if (readlink(afile, buf, sizeof(buf)) > 0)
++		util_rec_set(rec, "driver", strrchr(buf, '/') + 1);
++	else
++		util_rec_set(rec, "driver", "-no-driver-");
+ }
+ 
+ /*
+@@ -481,9 +536,14 @@ static void show_device(struct util_rec *rec, const char *device)
+ 	grp_dev = util_path_sysfs("devices/ap/%s", device);
+ 	if (!util_path_is_dir(grp_dev))
+ 		errx(EXIT_FAILURE, "Error - cryptographic device %s does not exist.", device);
+-	/* Skip devices, which are not supported by zcrypt layer */
+-	if (!util_path_is_readable("%s/type", grp_dev) ||
+-	    !util_path_is_readable("%s/online", grp_dev)) {
++
++	/*
++	 * If not verbose mode, skip devices which are not supported
++	 * by the zcrypt layer.
++	 */
++	if (l.verbose == 0 &&
++	    (!util_path_is_readable("%s/type", grp_dev) ||
++	     !util_path_is_readable("%s/online", grp_dev))) {
+ 		goto out_free;
+ 	}
+ 	util_rec_set(rec, "card", card);
+@@ -506,8 +566,7 @@ static void define_rec_default(struct util_rec *rec)
+ 	util_rec_def(rec, "type", UTIL_REC_ALIGN_LEFT, 5, "TYPE");
+ 	util_rec_def(rec, "mode", UTIL_REC_ALIGN_LEFT, 11, "MODE");
+ 	util_rec_def(rec, "online", UTIL_REC_ALIGN_LEFT, 7, "STATUS");
+-	util_rec_def(rec, "request_count", UTIL_REC_ALIGN_RIGHT, 11,
+-		     "REQUEST_CNT");
++	util_rec_def(rec, "requests", UTIL_REC_ALIGN_RIGHT, 8, "REQUESTS");
+ }
+ 
+ /*
+@@ -517,13 +576,11 @@ static void define_rec_verbose(struct util_rec *rec)
+ {
+ 	if (l.verbose == 0)
+ 		return;
+-	util_rec_def(rec, "pendingq_count", UTIL_REC_ALIGN_RIGHT, 12,
+-		     "PENDINGQ_CNT");
+-	util_rec_def(rec, "requestq_count", UTIL_REC_ALIGN_RIGHT, 12,
+-		     "REQUESTQ_CNT");
+-	util_rec_def(rec, "hwtype", UTIL_REC_ALIGN_RIGHT, 7, "HW_TYPE");
+-	util_rec_def(rec, "depth", UTIL_REC_ALIGN_RIGHT, 7, "Q_DEPTH");
++	util_rec_def(rec, "pending", UTIL_REC_ALIGN_RIGHT, 8, "PENDING");
++	util_rec_def(rec, "hwtype", UTIL_REC_ALIGN_RIGHT, 6, "HWTYPE");
++	util_rec_def(rec, "depth", UTIL_REC_ALIGN_RIGHT, 6, "QDEPTH");
+ 	util_rec_def(rec, "facility", UTIL_REC_ALIGN_LEFT, 10, "FUNCTIONS");
++	util_rec_def(rec, "driver", UTIL_REC_ALIGN_LEFT, 11, "DRIVER");
+ }
+ 
+ /*
+-- 
+2.17.2
+
+
+From 47e15616b0c81f85918794a0af2073aac6455826 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Tue, 11 Dec 2018 09:46:40 +0100
+Subject: [PATCH 14/17] zkey: Fails to run commands generated by 'zkey
+ cryptsetup' (#1650628)
+
+Description:  zkey: Fails to run commands generated by 'zkey cryptsetup'
+Symptom:      Fails to run commands generated by 'zkey cryptsetup'.
+Problem:      When using 'zkey cryptsetup' with --run option the
+              execution of the generated commands may fail, when
+              the executable to be run is located in '/sbin'.
+Solution:     Include /sbin into PATH when executing commands.
+Reproduction: Use 'zkey cryptsetup' with option --run on a distribution
+              where 'cryptsetup' is located in '/sbin'.
+Upstream-ID:  9100327092c470c2e5b5819087c8094822a1c751
+---
+ zkey/keystore.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/zkey/keystore.c b/zkey/keystore.c
+index 11f555c..a4ad634 100644
+--- a/zkey/keystore.c
++++ b/zkey/keystore.c
+@@ -3235,7 +3235,7 @@ static int _keystore_execute_cmd(const char *cmd,
+ {
+ 	int rc;
+ 
+-	rc = setenv("PATH", "/bin:/usr/bin:/usr/sbin", 1);
++	rc = setenv("PATH", "/bin:/sbin:/usr/bin:/usr/sbin", 1);
+ 	if (rc < 0)
+ 		return rc;
+ 
+-- 
+2.17.2
+
+
+From 3328fadb3147a24bae10495259fa7fd00b973eec Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Tue, 11 Dec 2018 10:14:05 +0100
+Subject: [PATCH 15/17] zkey: Enhance error message about missing CCA library
+ (#1655134)
+
+Description:  zkey: Enhance error message about missing CCA library.
+Symptom:      "zkey-cryptsetup reencipher" fails with missing
+              library and confusing error message.
+Problem:      The "zkey reencipher" command as well as the "zkey-cryptsetup
+              reencipher" command requires the IBM CCA Host Libraries and
+              Tools package to be installed. This is a closed source
+              library that is not distributed by the distributions, but
+              must be downloaded separately from an IBM web page.
+Solution:     Enhance the error message to point to the web page where
+              the package can be downloaded.
+Reproduction: Run the "zkey-cryptsetup reencipher" or "zkey reencipher"
+              command without having installed the IBM CCA Host Libraries
+              and Tools package.
+---
+ zkey/pkey.c            | 13 +++++++++----
+ zkey/zkey-cryptsetup.1 |  3 ++-
+ zkey/zkey.1            |  3 ++-
+ 3 files changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/zkey/pkey.c b/zkey/pkey.c
+index fe43d02..15e606a 100644
+--- a/zkey/pkey.c
++++ b/zkey/pkey.c
+@@ -48,6 +48,7 @@
+  * Definitions for the CCA library
+  */
+ #define CCA_LIBRARY_NAME	"libcsulcca.so"
++#define CCA_WEB_PAGE		"http://www.ibm.com/security/cryptocards"
+ 
+ #define DEFAULT_KEYBITS 256
+ 
+@@ -71,16 +72,20 @@ int load_cca_library(void **lib_csulcca, t_CSNBKTC *dll_CSNBKTC, bool verbose)
+ 	/* Load the CCA library */
+ 	*lib_csulcca = dlopen(CCA_LIBRARY_NAME, RTLD_GLOBAL | RTLD_NOW);
+ 	if (*lib_csulcca == NULL) {
+-		warnx("%s\nEnsure that the IBM CCA Host Libraries and "
+-		      "Tools are installed properly", dlerror());
++		pr_verbose(verbose, "%s", dlerror());
++		warnx("The command requires the IBM CCA Host Libraries and "
++		      "Tools.\nFor the supported environments and downloads, "
++		      "see:\n%s", CCA_WEB_PAGE);
+ 		return  -ELIBACC;
+ 	}
+ 
+ 	/* Get the Key Token Change function */
+ 	*dll_CSNBKTC = (t_CSNBKTC)dlsym(*lib_csulcca, "CSNBKTC");
+ 	if (*dll_CSNBKTC == NULL) {
+-		warnx("%s\nEnsure that the IBM CCA Host Libraries and "
+-		      "Tools are installed properly", dlerror());
++		pr_verbose(verbose, "%s", dlerror());
++		warnx("The command requires the IBM CCA Host Libraries and "
++		      "Tools.\nFor the supported environments and downloads, "
++		      "see:\n%s", CCA_WEB_PAGE);
+ 		dlclose(*lib_csulcca);
+ 		*lib_csulcca = NULL;
+ 		return -ELIBACC;
+diff --git a/zkey/zkey-cryptsetup.1 b/zkey/zkey-cryptsetup.1
+index bf92e21..988ef76 100644
+--- a/zkey/zkey-cryptsetup.1
++++ b/zkey/zkey-cryptsetup.1
+@@ -182,7 +182,8 @@ behave in the same way as with \fBcryptsetup\fP.
+ .PP
+ .B Note:
+ The \fBreencipher\fP command requires the CCA host library (libcsulcca.so)
+-to be installed.
++to be installed. For the supported environments and downloads, see:
++\fIhttp://www.ibm.com/security/cryptocards\fP
+ .
+ .
+ .
+diff --git a/zkey/zkey.1 b/zkey/zkey.1
+index c9f7906..0837b27 100644
+--- a/zkey/zkey.1
++++ b/zkey/zkey.1
+@@ -282,7 +282,8 @@ a staged re-enciphering for the \fBOLD\fP to \fBCURRENT\fP case.
+ .PP
+ .B Note:
+ The \fBreencipher\fP command requires the CCA host library (libcsulcca.so)
+-to be installed.
++to be installed. For the supported environments and downloads, see:
++\fIhttp://www.ibm.com/security/cryptocards\fP
+ .
+ .SS "Import existing AES secure keys into the secure key repository"
+ .
+-- 
+2.17.2
+
+
+From ba7d612c055c887d5cbb596a369d32f00c47711d Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Tue, 29 Jan 2019 13:06:21 +0100
+Subject: [PATCH 16/17] zfcpdump: add install script for zfcpdump kernel
+ (#1600480)
+
+Summary:     zfcpdump: add install script for zfcpdump kernel
+Description: zipl expects to find the zfcpdump kernel at a specific location
+	     (usually /usr/lib/s390-tools/zfcpdump/zfcpdump-image). During
+	     kernel installation however, the kernels are installed to /boot.
+	     In order for zipl to find the image add a script that manages a
+	     link to the latest installed zfcpdump kernel at said location.
+---
+ .gitignore                      |   3 +-
+ common.mak                      |   7 +-
+ zfcpdump/10-zfcpdump.install.in | 114 ++++++++++++++++++++++++++++++++
+ zfcpdump/Makefile               |  22 ++++--
+ zipl/include/zipl.h             |   7 --
+ zipl/src/Makefile               |   7 +-
+ zipl/src/job.c                  |  10 +--
+ 7 files changed, 143 insertions(+), 27 deletions(-)
+ create mode 100644 zfcpdump/10-zfcpdump.install.in
+
+diff --git a/.gitignore b/.gitignore
+index 042233f..6cbec8c 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -76,7 +76,8 @@ zdsfs/zdsfs
+ zdump/zgetdump
+ zfcpdump/cpioinit
+ zfcpdump/zfcpdump_part
+-zfcpdump/zfcpdump_part.rd
++zfcpdump/zfcpdump-initrd
++zfcpdump/10-zfcpdump.install
+ ziomon/ziomon_mgr
+ ziomon/ziomon_util
+ ziomon/ziomon_zfcpdd
+diff --git a/common.mak b/common.mak
+index 6f0990e..6029687 100644
+--- a/common.mak
++++ b/common.mak
+@@ -182,9 +182,10 @@ GROUP		= $(shell id -gn)
+ export INSTALLDIR BINDIR LIBDIR MANDIR OWNER GROUP
+ 
+ # Special defines for zfcpdump
+-ZFCPDUMP_PART_IMAGE	= zfcpdump_part.image
+-ZFCPDUMP_PART_RD	= zfcpdump_part.rd
+-export ZFCPDUMP_DIR ZFCPDUMP_PART_IMAGE ZFCPDUMP_PART_RD
++ZFCPDUMP_IMAGE	= zfcpdump-image
++ZFCPDUMP_INITRD	= zfcpdump-initrd
++ZFCPDUMP_FLAVOR	= zfcpdump
++export ZFCPDUMP_DIR ZFCPDUMP_IMAGE ZFCPDUMP_INITRD ZFCPDUMP_FLAVOR
+ 
+ CFLAGS		?= $(DEFAULT_CFLAGS) $(OPT_FLAGS)
+ HOSTCFLAGS	?= $(DEFAULT_CFLAGS) $(OPT_FLAGS)
+diff --git a/zfcpdump/10-zfcpdump.install.in b/zfcpdump/10-zfcpdump.install.in
+new file mode 100644
+index 0000000..37fde3b
+--- /dev/null
++++ b/zfcpdump/10-zfcpdump.install.in
+@@ -0,0 +1,114 @@
++#!/bin/bash
++#
++# 10-zfcpdump.install - Installation script to handle zfcpdump kernels
++#
++# Copyright IBM Corp. 2018
++#
++# s390-tools is free software; you can redistribute it and/or modify
++# it under the terms of the MIT license. See LICENSE for details.
++#
++#
++# This script supports two modes:
++#
++#  1) Installing the images to /boot/<machine-id>/<kernel-version>
++#     subdirectories, i.e. BOOT_DIR_ABS, as recommended by the BLS.
++#     In this case file names are taken over from the original files.
++#
++#  2) Installing the images directly to /boot. In this case the files are
++#     renamed to <original-name>-<kernel-version>.
++#
++# The existence of BOOT_DIR_ABS is taken as trigger to switch between both
++# modes.
++#
++# The KERNEL_VERSION is assumed to contain '@flavor@' to identify the image
++# as a zfcpdump kernel.
++
++COMMAND="$1"
++KERNEL_VERSION="$2"
++BOOT_DIR_ABS="$3"
++KERNEL_IMAGE="$4"
++
++# Location zipl looks for the zfcpdump kernel
++ZFCPDUMP_IMAGE='@zfcpdump_image@'
++
++# Only handle zfcpdump kernels
++echo "$KERNEL_VERSION" | grep -q '@flavor@' || exit 0
++
++case "$COMMAND" in
++	add)
++		KERNEL_DIR="$(dirname $KERNEL_IMAGE)"
++		KERNEL_NAME="$(basename $KERNEL_IMAGE)"
++
++		for f in \
++			"$KERNEL_IMAGE" \
++			"$KERNEL_DIR"/System.map \
++			"$KERNEL_DIR"/config \
++			"$KERNEL_DIR"/zImage.stub
++		do
++			test -e "$f" || continue
++			test -d "$BOOT_DIR_ABS" \
++				&& DEST="$BOOT_DIR_ABS/$(basename $f)" \
++				|| DEST="/boot/$(basename $f)-$KERNEL_VERSION"
++
++			cp -aT "$f" "$DEST"
++			test $(command -v restorecon) && restorecon -R "$DEST"
++		done
++
++		# hmac file need special treatment
++		f="$KERNEL_DIR/.$KERNEL_NAME.hmac"
++		if [ -e "$f" ]; then
++			test -d "$BOOT_DIR_ABS" \
++				&& DEST="$BOOT_DIR_ABS/$(basename $f)" \
++				|| DEST="/boot/.$KERNEL_NAME-$KERNEL_VERSION.hmac"
++
++			cp -aT "$f" "$DEST"
++			test $(command -v restorecon) && restorecon -R "$DEST"
++		fi
++
++		# Set link so zipl finds the kernel
++		test -d "$BOOT_DIR_ABS" \
++			&& TARGET="$BOOT_DIR_ABS/$KERNEL_NAME" \
++			|| TARGET="/boot/$KERNEL_NAME-$KERNEL_VERSION"
++		ln -sf "$TARGET" "$ZFCPDUMP_IMAGE"
++		;;
++
++	remove)
++		# On removal
++		# $KERNEL_IMAGE is empty -> $KERNEL_NAME is empty -> rebuild it
++		KERNEL_NAME="$(basename $(readlink $ZFCPDUMP_IMAGE))"
++		if [ -d "$BOOT_DIR_ABS" ]; then
++			INSTALL_DIR="$(dirname $BOOT_DIR_ABS)"
++		else
++			INSTALL_DIR="/boot/"
++			KERNEL_NAME="$(echo $KERNEL_NAME \
++				| sed -e "s#\(.*\)-$KERNEL_VERSION#\1#")"
++		fi
++
++		for f in $(find "$INSTALL_DIR" -name "*$KERNEL_VERSION*"); do
++			rm -rf "$f"
++		done
++
++		# Update link to latest remaining zfcpdump kernel.
++		if [ $(readlink "$ZFCPDUMP_IMAGE" | grep "$KERNEL_VERSION") ]
++		then
++			NEXT_IMAGE=$( \
++				find "$INSTALL_DIR" -type f \
++				| grep '@flavor@' \
++				| grep "$KERNEL_NAME" \
++				| grep -v "hmac" \
++				| sort -V \
++				| tail -n1 )
++
++			test $NEXT_IMAGE \
++				&& ln -sf "$NEXT_IMAGE" "$ZFCPDUMP_IMAGE" \
++				|| rm -f "$ZFCPDUMP_IMAGE"
++		fi
++		;;
++	*)
++		;;
++esac
++
++# Prevent execution of all other scripts.
++# The zfcpdump kernel is stripped down to the bare minimum needed for
++# dumping. It is not supposed to be used for any other purpose.
++exit 77
+diff --git a/zfcpdump/Makefile b/zfcpdump/Makefile
+index 5fcb073..cb2fd41 100644
+--- a/zfcpdump/Makefile
++++ b/zfcpdump/Makefile
+@@ -1,6 +1,7 @@
+ include ../common.mak
+ 
+ CPIOINIT  = $(call echocmd,"  CPIOINI ",/$@)./cpioinit
++INSTALL_SCRIPTS = 10-zfcpdump.install
+ 
+ ifeq (${HAVE_LIBC_STATIC},0)
+ 
+@@ -20,7 +21,7 @@ check_dep:
+ 		"HAVE_LIBC_STATIC=0", \
+ 		"-static")
+ 
+-all: check_dep $(ZFCPDUMP_PART_RD)
++all: check_dep $(ZFCPDUMP_INITRD) scripts
+ 
+ cpioinit: cpioinit.c
+ 	$(HOSTCC) $(HOSTCFLAGS) -o $@ $^
+@@ -29,17 +30,26 @@ zfcpdump_part: zfcpdump.o zfcpdump_part.o
+ 	$(LINK) $(ALL_LDFLAGS) $^ -static -o $@
+ 	$(STRIP) -s $@
+ 
+-$(ZFCPDUMP_PART_RD): cpioinit zfcpdump_part
++$(ZFCPDUMP_INITRD): cpioinit zfcpdump_part
+ 	$(CPIOINIT) zfcpdump_part > $@.tmp
+ 	$(GZIP) -f $@.tmp
+-	$(MV) $@.tmp.gz $(ZFCPDUMP_PART_RD)
++	$(MV) $@.tmp.gz $(ZFCPDUMP_INITRD)
++
++scripts: $(INSTALL_SCRIPTS)
++	chmod +x $(INSTALL_SCRIPTS)
+ 
+ install: all
+-	$(INSTALL) -m 611 $(ZFCPDUMP_PART_RD) $(DESTDIR)$(ZFCPDUMP_DIR)
++	$(INSTALL) -m 611 $(ZFCPDUMP_INITRD) $(DESTDIR)$(ZFCPDUMP_DIR)
+ 
++%: %.in
++	zfcpdump_image=$(ZFCPDUMP_DIR)/$(ZFCPDUMP_IMAGE);	\
++	$(SED)	-e "s#@zfcpdump_image@#$$zfcpdump_image#g"	\
++		-e "s#@flavor@#$(ZFCPDUMP_FLAVOR)#g"		\
++	< $< > $@
+ endif
+ 
+ clean:
+-	rm -f *.o *.gz *.tmp *~ zfcpdump_part cpioinit $(ZFCPDUMP_PART_RD)
++	rm -f *.o *.gz *.tmp *~ zfcpdump_part cpioinit $(ZFCPDUMP_INITRD) \
++		$(INSTALL_SCRIPTS)
+ 
+-.PHONY: all clean install check_dep
++.PHONY: all clean install check_dep scripts
+diff --git a/zipl/include/zipl.h b/zipl/include/zipl.h
+index 2aed54f..770801e 100644
+--- a/zipl/include/zipl.h
++++ b/zipl/include/zipl.h
+@@ -48,13 +48,6 @@
+ #define MENU_DEFAULT_PROMPT		0
+ #define MENU_DEFAULT_TIMEOUT		0
+ 
+-#define FSDUMP_IMAGE	STRINGIFY(ZFCPDUMP_DIR) "/" STRINGIFY(ZFCPDUMP_FS_IMAGE)
+-#define FSDUMP_RAMDISK	STRINGIFY(ZFCPDUMP_DIR) "/" STRINGIFY(ZFCPDUMP_FS_RD)
+-#define FSDUMP_PART_IMAGE	STRINGIFY(ZFCPDUMP_DIR) "/" \
+-					STRINGIFY(ZFCPDUMP_PART_IMAGE)
+-#define FSDUMP_PART_RAMDISK	STRINGIFY(ZFCPDUMP_DIR) "/" \
+-					STRINGIFY(ZFCPDUMP_PART_RD)
+-
+ #define MAX_DUMP_VOLUMES		32
+ 
+ /* Internal component load address type */
+diff --git a/zipl/src/Makefile b/zipl/src/Makefile
+index 1634c0d..be14fce 100644
+--- a/zipl/src/Makefile
++++ b/zipl/src/Makefile
+@@ -2,11 +2,8 @@
+ include ../../common.mak
+ 
+ ALL_CPPFLAGS += -I../include -I../boot \
+-	    -DZFCPDUMP_DIR=$(ZFCPDUMP_DIR) \
+-	    -DZFCPDUMP_FS_IMAGE=$(ZFCPDUMP_FS_IMAGE) \
+-	    -DZFCPDUMP_FS_RD=$(ZFCPDUMP_FS_RD) \
+-	    -DZFCPDUMP_PART_IMAGE=$(ZFCPDUMP_PART_IMAGE) \
+-	    -DZFCPDUMP_PART_RD=$(ZFCPDUMP_PART_RD) \
++	    -DZFCPDUMP_IMAGE="STRINGIFY($(ZFCPDUMP_DIR)/$(ZFCPDUMP_IMAGE))" \
++	    -DZFCPDUMP_INITRD="STRINGIFY($(ZFCPDUMP_DIR)/$(ZFCPDUMP_INITRD))" \
+ 	    -D_FILE_OFFSET_BITS=64 $(NO_PIE_CFLAGS)
+ ALL_LDFLAGS += -Wl,-z,noexecstack $(NO_PIE_LDFLAGS)
+ 
+diff --git a/zipl/src/job.c b/zipl/src/job.c
+index e6d2981..22d2549 100644
+--- a/zipl/src/job.c
++++ b/zipl/src/job.c
+@@ -874,22 +874,22 @@ check_job_dump_images(struct job_dump_data* dump, char* name)
+ {
+ 	int rc;
+ 	/* Add data needed to convert fs dump job to IPL job */
+-	rc = misc_check_readable_file(FSDUMP_PART_IMAGE);
++	rc = misc_check_readable_file(ZFCPDUMP_IMAGE);
+ 	if (rc) {
+ 		error_text("Need external file '%s' for partition dump",
+-			   FSDUMP_PART_IMAGE);
++			   ZFCPDUMP_IMAGE);
+ 		return rc;
+ 	}
+-	dump->image = misc_strdup(FSDUMP_PART_IMAGE);
++	dump->image = misc_strdup(ZFCPDUMP_IMAGE);
+ 	if (dump->image == NULL)
+ 		return -1;
+ 	dump->image_addr = DEFAULT_IMAGE_ADDRESS;
+ 
+ 	/* Ramdisk is no longer required with new initramfs dump system */
+-	if (misc_check_readable_file(FSDUMP_PART_RAMDISK))
++	if (misc_check_readable_file(ZFCPDUMP_INITRD))
+ 		dump->ramdisk = NULL;
+ 	else {
+-		dump->ramdisk = misc_strdup(FSDUMP_PART_RAMDISK);
++		dump->ramdisk = misc_strdup(ZFCPDUMP_INITRD);
+ 		if (dump->ramdisk == NULL)
+ 			return -1;
+ 		dump->ramdisk_addr = UNSPECIFIED_ADDRESS;
+-- 
+2.17.2
+
+
+From eef1d70b8bd0ec96aa90f5dad9795196c85382ce Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Wed, 9 Jan 2019 13:58:10 +0100
+Subject: [PATCH 17/17] pkey: Support autoloading kernel pkey module (#1664632)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The module is loaded automatically based on CPU features, but it's still
+too late in some use cases. Thus allow distros to use explicit loading.
+
+See also: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=63c19be095d0f8eb8992674991e44b4228bd4179
+
+Closes: https://github.com/ibm-s390-tools/s390-tools/pull/51
+Signed-off-by: Dan Horák <dan@danny.cz>
+Reviewed-by: Ingo Franzki <ifranzki@linux.ibm.com>
+Signed-off-by: Jan Höppner <hoeppner@linux.ibm.com>
+(cherry picked from commit dffd41943e5c01be2f343da7726edabf9d2ec05e)
+---
+ etc/modules-load.d/s390-pkey.conf | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 etc/modules-load.d/s390-pkey.conf
+
+diff --git a/etc/modules-load.d/s390-pkey.conf b/etc/modules-load.d/s390-pkey.conf
+new file mode 100644
+index 0000000..972a099
+--- /dev/null
++++ b/etc/modules-load.d/s390-pkey.conf
+@@ -0,0 +1,2 @@
++# Load protected key support module on s390 early at boot
++pkey
+-- 
+2.17.2
+
