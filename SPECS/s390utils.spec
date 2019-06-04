@@ -5,7 +5,7 @@ Name:           s390utils
 Summary:        Utilities and daemons for IBM z Systems
 Group:          System Environment/Base
 Version:        1.23.0
-Release:        41%{?dist}
+Release:        41%{?dist}.1
 Epoch:          2
 License:        GPLv2 and GPLv2+ and CPL
 ExclusiveArch:  s390 s390x
@@ -798,6 +798,10 @@ User-space development files for the s390/s390x architecture.
 
 
 %changelog
+* Tue Apr 23 2019 Dan Horák <dhorak@redhat.com> - 2:1.23.0-41.1
+- ziomon: fix utilization data recording with multi-digit scsi hosts (#1701239)
+- Resolves: #1701239
+
 * Tue Jul 31 2018 Dan Horák <dhorak@redhat.com> - 2:1.23.0-41
 - add missing zkey infrastructure (#1610242)
 - Resolves: #1610242
