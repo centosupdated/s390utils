@@ -1,0 +1,70 @@
+diff -up s390-tools-2.2.0/common.mak.hardening s390-tools-2.2.0/common.mak
+--- s390-tools-2.2.0/common.mak.hardening	2017-12-07 14:36:50.000000000 +0100
++++ s390-tools-2.2.0/common.mak	2018-05-09 11:18:07.000000000 +0200
+@@ -207,6 +207,9 @@ ALL_CXXFLAGS	= -DS390_TOOLS_RELEASE=$(S3
+ ALL_CPPFLAGS	= -I $(rootdir)include $(CPPFLAGS)
+ ALL_LDFLAGS	= $(LDFLAGS)
+ 
++DAEMON_CFLAGS	= -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1
++DAEMON_LDFLAGS	= -specs=/usr/lib/rpm/redhat/redhat-hardened-ld
++
+ # make G=1
+ # Compile tools so that gcov can be used to collect code coverage data.
+ # See the gcov man page for details.
+diff -up s390-tools-2.2.0/cpacfstats/Makefile.hardening s390-tools-2.2.0/cpacfstats/Makefile
+--- s390-tools-2.2.0/cpacfstats/Makefile.hardening	2017-12-07 14:36:50.000000000 +0100
++++ s390-tools-2.2.0/cpacfstats/Makefile	2018-05-09 11:18:07.000000000 +0200
+@@ -2,6 +2,8 @@ include ../common.mak
+ 
+ ALL_CPPFLAGS += -DVERSION=$(VERSION)
+ 
++CFLAGS += $(DAEMON_CFLAGS)
++LDFLAGS += $(DAEMON_LDFLAGS)
+ 
+ ifeq (${HAVE_PFM},0)
+ 
+diff -up s390-tools-2.2.0/cpuplugd/Makefile.hardening s390-tools-2.2.0/cpuplugd/Makefile
+--- s390-tools-2.2.0/cpuplugd/Makefile.hardening	2017-12-07 14:36:50.000000000 +0100
++++ s390-tools-2.2.0/cpuplugd/Makefile	2018-05-09 11:18:07.000000000 +0200
+@@ -1,5 +1,7 @@
+ include ../common.mak
+ 
++CFLAGS += $(DAEMON_CFLAGS)
++
+ all: cpuplugd
+ 
+ LDLIBS += -lm
+@@ -7,7 +9,7 @@ LDLIBS += -lm
+ OBJECTS = daemon.o cpu.o info.o terms.o config.o main.o getopt.o mem.o
+ 
+ cpuplugd: $(OBJECTS)
+-	$(LINK) $(ALL_LDFLAGS) $^ $(LOADLIBES) $(LDLIBS) -o $@
++	$(LINK) $(DAEMON_LDFLAGS) $(LDFLAGS) $^ $(LOADLIBES) $(LDLIBS) -o $@
+ 
+ clean:
+ 	rm -f cpuplugd $(OBJECTS)
+diff -up s390-tools-2.2.0/mon_tools/Makefile.hardening s390-tools-2.2.0/mon_tools/Makefile
+--- s390-tools-2.2.0/mon_tools/Makefile.hardening	2017-12-07 14:36:50.000000000 +0100
++++ s390-tools-2.2.0/mon_tools/Makefile	2018-05-09 11:18:07.000000000 +0200
+@@ -1,5 +1,8 @@
+ include ../common.mak
+ 
++CFLAGS += $(DAEMON_CFLAGS)
++LDFLAGS += $(DAEMON_LDFLAGS)
++
+ all: mon_fsstatd mon_procd
+ 
+ mon_fsstatd: mon_fsstatd.o
+diff -up s390-tools-2.2.0/osasnmpd/Makefile.hardening s390-tools-2.2.0/osasnmpd/Makefile
+--- s390-tools-2.2.0/osasnmpd/Makefile.hardening	2018-05-09 11:18:07.000000000 +0200
++++ s390-tools-2.2.0/osasnmpd/Makefile	2018-05-09 11:19:53.000000000 +0200
+@@ -5,6 +5,9 @@ LDLIBS = `net-snmp-config --agent-libs`
+ ALL_CFLAGS += -fPIC
+ ALL_CFLAGS += `net-snmp-config --cflags`
+ 
++CFLAGS += $(DAEMON_CFLAGS)
++LDFLAGS += $(DAEMON_LDFLAGS)
++
+ OBJS = ibmOSAMib.o ibmOSAMibUtil.o osasnmpd.o
+ 
+ ifeq (${HAVE_SNMP},0)
