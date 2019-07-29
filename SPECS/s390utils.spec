@@ -5,7 +5,7 @@ Name:           s390utils
 Summary:        Utilities and daemons for IBM z Systems
 Group:          System Environment/Base
 Version:        2.2.0
-Release:        2%{?dist}
+Release:        4%{?dist}
 Epoch:          2
 License:        MIT
 ExclusiveArch:  s390 s390x
@@ -28,6 +28,7 @@ Source16:       ccw_init
 Source17:       ccw.udev
 Source21:       normalize_dasd_arg
 
+Patch0:         s390-tools-2.2.0-zkey.patch
 Patch1:         s390-tools-2.2.0-hardening.patch
 
 Patch1000:      cmsfs-1.1.8-warnings.patch
@@ -55,6 +56,7 @@ be used together with the zSeries (s390) Linux kernel and device drivers.
 %setup -q -n s390-tools-%{version} -a 4 -a 6
 
 # Fedora/RHEL changes
+%patch0 -p1
 %patch1 -p1 -b .hardening
 
 #
@@ -194,6 +196,8 @@ Requires:       ethtool
 BuildRequires:  ncurses-devel
 BuildRequires:  libpfm-devel
 BuildRequires:  glibc-static
+BuildRequires:  cryptsetup-devel >= 2.0.3
+BuildRequires:  json-c-devel
 
 
 %description base
@@ -323,6 +327,10 @@ For more information refer to the following publications:
    * "Device Drivers, Features, and Commands" chapter "Useful Linux commands"
    * "Using the dump tools"
 
+%pre base
+# check for zkeyadm group and create it
+getent group zkeyadm > /dev/null || groupadd -r zkeyadm
+
 %post base
 %systemd_post cpi.service
 %systemd_post dumpconf.service
@@ -386,6 +394,7 @@ For more information refer to the following publications:
 %{_bindir}/dump2tar
 %{_bindir}/vmconvert
 %{_bindir}/zkey
+%{_bindir}/zkey-cryptsetup
 %{_unitdir}/cpi.service
 %{_unitdir}/dumpconf.service
 %ghost %config(noreplace) %{_sysconfdir}/zipl.conf
@@ -398,6 +407,7 @@ For more information refer to the following publications:
 %{_mandir}/man1/vmconvert.1*
 %{_mandir}/man1/zfcpdbf.1*
 %{_mandir}/man1/zkey.1*
+%{_mandir}/man1/zkey-cryptsetup.1*
 %{_mandir}/man4/prandom.4*
 %{_mandir}/man5/zipl.conf.5*
 %{_mandir}/man8/chccwdev.8*
@@ -442,6 +452,8 @@ For more information refer to the following publications:
 %dir %{_datadir}/s390-tools/
 %{_datadir}/s390-tools/cpumf/
 %{_datadir}/s390-tools/netboot/
+%dir %attr(0770,root,zkeyadm) %{_sysconfdir}/zkey
+%dir %attr(0770,root,zkeyadm) %{_sysconfdir}/zkey/repository
 
 # Additional Redhat specific stuff
 /boot/tape0
@@ -787,6 +799,14 @@ User-space development files for the s390/s390x architecture.
 
 
 %changelog
+* Thu May 30 2019 Dan Horák <dhorak@redhat.com> - 2:2.2.0-4
+- add zkey-cryptsetup tool (#1612968)
+- Resolves: #1612968
+
+* Wed Aug 22 2018 Dan Horák <dhorak@redhat.com> - 2:2.2.0-3
+- add missing zkey infrastructure (#1612968)
+- Resolves: #1612968
+
 * Thu Jul 12 2018 Dan Horák <dhorak@redhat.com> - 2:2.2.0-2
 - fix build with kernel 4.x (#1600224)
 - Resolves: #1600224
