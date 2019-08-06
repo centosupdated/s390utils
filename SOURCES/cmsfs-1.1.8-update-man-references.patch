@@ -1,0 +1,71 @@
+From fa6dfec662139f60b36f7309e79ae317d4aa4ce4 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Tue, 26 Mar 2019 09:58:12 +0100
+Subject: [PATCH] drop references to not packaged man pages
+
+---
+ cmsfscat.8 | 2 --
+ cmsfsck.8  | 2 --
+ cmsfscp.8  | 2 --
+ cmsfslst.8 | 2 --
+ cmsfsvol.8 | 2 --
+ 5 files changed, 10 deletions(-)
+
+diff --git a/cmsfscat.8 b/cmsfscat.8
+index fa536a9..f757023 100644
+--- a/cmsfscat.8
++++ b/cmsfscat.8
+@@ -47,6 +47,4 @@ modelled after one written by Fritz Elfert <felfert@to.com>.
+ .BR cmsfslst (8)
+ .BR cmsfsck (8)
+ .BR cmsfscp (8)
+-.BR readcms (8)
+-.BR cmsmount (8)
+  
+diff --git a/cmsfsck.8 b/cmsfsck.8
+index 138a461..556c309 100644
+--- a/cmsfsck.8
++++ b/cmsfsck.8
+@@ -43,6 +43,4 @@ This man-page and utility written by Rick Troth <rtroth@bmc.com>.
+ .BR cmsfsvol (8)
+ .BR cmsfslst (8)
+ .BR cmsfscp (8)
+-.BR readcms (8)
+-.BR cmsmount (8)
+  
+diff --git a/cmsfscp.8 b/cmsfscp.8
+index 5c52f02..a2a3f3c 100644
+--- a/cmsfscp.8
++++ b/cmsfscp.8
+@@ -54,6 +54,4 @@ modelled after one written by Fritz Elfert <felfert@to.com>.
+ .BR cmsfsvol (8)
+ .BR cmsfslst (8)
+ .BR cmsfsck (8)
+-.BR readcms (8)
+-.BR cmsmount (8)
+  
+diff --git a/cmsfslst.8 b/cmsfslst.8
+index d31284c..75b796e 100644
+--- a/cmsfslst.8
++++ b/cmsfslst.8
+@@ -43,6 +43,4 @@ This man-page and utility written by Rick Troth <rtroth@bmc.com>.
+ .BR cmsfsvol (8)
+ .BR cmsfscp (8)
+ .BR cmsfsck (8)
+-.BR readcms (8)
+-.BR cmsmount (8)
+  
+diff --git a/cmsfsvol.8 b/cmsfsvol.8
+index 25ac545..f7722f6 100644
+--- a/cmsfsvol.8
++++ b/cmsfsvol.8
+@@ -38,6 +38,4 @@ This man-page and utility written by Rick Troth <rtroth@bmc.com>.
+ .BR cmsfslst (8)
+ .BR cmsfscp (8)
+ .BR cmsfsck (8)
+-.BR readcms (8)
+-.BR cmsmount (8)
+  
+-- 
+2.17.2
+
