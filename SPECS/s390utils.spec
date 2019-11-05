@@ -1,11 +1,15 @@
 %define cmsfsver 1.1.8c
 %define vipaver 2.1.0
 
+%if 0%{?rhel} >= 8
+%global signzipl 1
+%endif
+
 Name:           s390utils
 Summary:        Utilities and daemons for IBM z Systems
 Group:          System Environment/Base
 Version:        2.6.0
-Release:        14%{?dist}
+Release:        22%{?dist}
 Epoch:          2
 License:        MIT
 ExclusiveArch:  s390 s390x
@@ -29,6 +33,11 @@ Source22:       00-zipl-prepare.install
 Source23:       20-zipl-kernel.install
 Source24:       52-zipl-rescue.install
 Source25:       91-zipl.install
+
+# for secure boot
+%if 0%{?signzipl}
+%define pesign_name redhatsecureboot302
+%endif
 
 # backported stuff for RHEL
 Patch0:         s390-tools-rhel.patch
@@ -131,6 +140,18 @@ make install \
         SYSTEMDSYSTEMUNITDIR=%{_unitdir} \
         DISTRELEASE=%{release} \
         V=1
+
+# sign the stage3 bootloader
+%if 0%{?signzipl}
+if [ -x /usr/bin/rpm-sign ]; then
+    pushd %{buildroot}/lib/s390-tools/
+        rpm-sign --key "%{pesign_name}" --lkmsign stage3.bin --output stage3.signed
+        mv stage3.signed stage3.bin
+    popd
+else
+    echo "rpm-sign not available, stage3 won't be signed"
+fi
+%endif
 
 mkdir -p $RPM_BUILD_ROOT{/boot,%{_udevrulesdir},%{_sysconfdir}/{profile.d,sysconfig},%{_prefix}/lib/modules-load.d}
 install -p -m 644 zipl/boot/tape0.bin $RPM_BUILD_ROOT/boot/tape0
@@ -410,6 +431,7 @@ systemctl --no-reload preset device_cio_free.service >/dev/null 2>&1 || :
 %{_sbindir}/vmur
 %{_sbindir}/xcec-bridge
 %{_sbindir}/zcryptctl
+%{_sbindir}/zcryptstats
 %{_sbindir}/zfcpdbf
 %{_sbindir}/zgetdump
 %{_sbindir}/zipl
@@ -475,6 +497,7 @@ systemctl --no-reload preset device_cio_free.service >/dev/null 2>&1 || :
 %{_mandir}/man8/vmcp.8*
 %{_mandir}/man8/vmur.8*
 %{_mandir}/man8/zcryptctl.8*
+%{_mandir}/man8/zcryptstats.8*
 %{_mandir}/man8/zgetdump.8*
 %{_mandir}/man8/zipl.8*
 %{_mandir}/man8/znetconf.8*
@@ -837,6 +860,44 @@ User-space development files for the s390/s390x architecture.
 
 
 %changelog
+* Thu Sep 26 2019 Javier Martinez Canillas <javierm@redhat.com> - 2:2.6.0-22
+- force a BLS config if /boot/loader/entries directory exists (#1755899)
+- Resolves: #1755899
+
+* Thu Sep 12 2019 Dan Horák <dhorak@redhat.com> - 2:2.6.0-21.1
+- rebuild
+
+* Wed Sep 04 2019 Dan Horák <dhorak@redhat.com> - 2:2.6.0-21
+- sign bootloader stage3 (#1739496)
+- Resolves: #1739496
+
+* Tue Aug 13 2019 Dan Horák <dhorak@redhat.com> - 2:2.6.0-20
+- zipl: fix zfcp dump image location (#1730707)
+- Resolves: #1730707
+
+* Wed Aug 07 2019 Dan Horák <dhorak@redhat.com> - 2:2.6.0-19
+- fdasd: Fix exit status in error cases (#1734816)
+- zipl: do not overwrite BOOT_IMAGE entry (#1728677)
+- Resolves: #1734816 #1728677
+
+* Wed Jul 24 2019 Dan Horák <dhorak@redhat.com> - 2:2.6.0-18
+- zdev: Do not export inacceptable attribute values (#1731960)
+- Resolves: #1731960
+
+* Fri Jul 19 2019 Dan Horák <dhorak@redhat.com> - 2:2.6.0-17
+- ziomon: fix utilization recording with multi-digit scsi hosts (#1731203)
+- Resolves: #1731203
+
+* Thu Jul 18 2019 Dan Horák <dhorak@redhat.com> - 2:2.6.0-16
+- cpumf: Add support for CPU-Measurement Facility counters SVN 6 (#1683276)
+- Resolves: #1683276
+
+* Tue May 21 2019 Dan Horák <dhorak@redhat.com> - 2:2.6.0-15
+- zpcictl: Check for regular directory (#1695001)
+- s390-tools: Add zcryptstats tool (#1658756)
+- zipl: Secure Boot support for SCSI IPL (#1659401)
+- Resolves: #1659401 #1658756 #1695001
+
 * Wed Feb 27 2019 Dan Horák <dhorak@redhat.com> - 2:2.6.0-14
 - pkey: Support autoloading kernel pkey module (#1664632)
 - Related: #1664632
