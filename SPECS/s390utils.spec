@@ -1,11 +1,15 @@
 %define cmsfsver 1.1.8c
 %define vipaver 2.1.0
 
+%if 0%{?rhel} >= 8
+%global signzipl 1
+%endif
+
 Name:           s390utils
 Summary:        Utilities and daemons for IBM z Systems
 Group:          System Environment/Base
 Version:        2.6.0
-Release:        15%{?dist}
+Release:        25%{?dist}
 Epoch:          2
 License:        MIT
 ExclusiveArch:  s390 s390x
@@ -30,17 +34,20 @@ Source23:       20-zipl-kernel.install
 Source24:       52-zipl-rescue.install
 Source25:       91-zipl.install
 
+# for secure boot
+%if 0%{?signzipl}
+%define pesign_name redhatsecureboot302
+%endif
+
 # backported stuff for RHEL
 Patch0:         s390-tools-rhel.patch
 # BLS support in zipl
 # change the defaults to match Fedora environment
 Patch100:       s390-tools-zipl-invert-script-options.patch
-# https://github.com/ibm-s390-tools/s390-tools/pull/36
-Patch101:       s390-tools-zipl-fiemap.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1640968
 Patch102:       s390-tools-zipl-sort-like-rpm.patch
-# https://github.com/ibm-s390-tools/s390-tools/pull/47
-Patch103:       s390-tools-zipl-title-section-name.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1772054
+Patch103:       s390-tools-zipl-bls-loadaddr.patch
 
 Patch1000:      cmsfs-1.1.8-warnings.patch
 Patch1001:      cmsfs-1.1.8-kernel26.patch
@@ -68,14 +75,13 @@ be used together with the zSeries (s390) Linux kernel and device drivers.
 %prep
 %setup -q -n s390-tools-%{version} -a 4 -a 6
 
-# Backported suff for RHEL
+# Backported stuff for RHEL
 %patch0 -p1
 
 # BLS support in zipl
 %patch100 -p1 -b .zipl-invert-script-options
-%patch101 -p1 -b .zipl-fiemap
 %patch102 -p1 -b .zipl-sort-like-rpm
-%patch103 -p1 -b .zipl-title-section-name
+%patch103 -p1 -b .zipl-bls-loadaddr
 
 #
 # cmsfs
@@ -131,6 +137,18 @@ make install \
         SYSTEMDSYSTEMUNITDIR=%{_unitdir} \
         DISTRELEASE=%{release} \
         V=1
+
+# sign the stage3 bootloader
+%if 0%{?signzipl}
+if [ -x /usr/bin/rpm-sign ]; then
+    pushd %{buildroot}/lib/s390-tools/
+        rpm-sign --key "%{pesign_name}" --lkmsign stage3.bin --output stage3.signed
+        mv stage3.signed stage3.bin
+    popd
+else
+    echo "rpm-sign not available, stage3 won't be signed"
+fi
+%endif
 
 mkdir -p $RPM_BUILD_ROOT{/boot,%{_udevrulesdir},%{_sysconfdir}/{profile.d,sysconfig},%{_prefix}/lib/modules-load.d}
 install -p -m 644 zipl/boot/tape0.bin $RPM_BUILD_ROOT/boot/tape0
@@ -839,7 +857,68 @@ User-space development files for the s390/s390x architecture.
 
 
 %changelog
-* Wed Feb 27 2019 Dan Horák <dhorak@redhat.com> - 2:2.6.0-15
+* Fri Dec 13 2019 Dan Horák <dhorak@redhat.com> - 2:2.6.0-25
+- kernel-install: skip BOOT_IMAGE param when copying the cmdline to BLS snippets (#1782321)
+- Resolves: #1782321
+
+* Wed Dec 11 2019 Dan Horák <dhorak@redhat.com> - 2:2.6.0-24.1
+- rebuild
+
+* Tue Dec 10 2019 Dan Horák <dhorak@redhat.com> - 2:2.6.0-24
+- zipl: fix handling of values with load address in BLS (#1772054)
+- kernel-install: fix /tmp being deleted when kernel-core is installed in a container (#1778771)
+- kernel-install: fix BLS-related decision logic (#1778243)
+- Resolves: #1772054 #1778771 #1778243
+
+* Thu Nov 07 2019 Dan Horák <dhorak@redhat.com> - 2:2.6.0-23
+- zipl: config file handling improvements for CoreOS (#1764706)
+- zipl: fix the scanned tokens array size calculation (#1751587)
+- lstape, lsluns: handle non-zfcp; lin_tape multiple paths (#1766569)
+- zcrypt: CEX7S exploitation support (#1723837)
+- zkey: Add support for CCA AES CIPHER keys (#1719623)
+- zkey: check master key consistency (#1753153)
+- zkey: various enhancements (#1725881)
+- zipl: set correct secure IPL default value (#1750326)
+- zipl: Fix error message printed with --dumptofs (#1750307)
+- zdev: add zfcp dix parameter handling (#1723852)
+- zdsfs: add online vtoc refresh (#1685536)
+- dasdfmt/lsdasd: Add Thin provisioning base support (#1651733)
+- Resolves: #1651733 #1685536 #1723852 #1750307 #1750326 #1725881 #1753153
+- Resolves: #1719623 #1723837 #1766569 #1751587 #1764706
+
+* Thu Sep 26 2019 Javier Martinez Canillas <javierm@redhat.com> - 2:2.6.0-22
+- force a BLS config if /boot/loader/entries directory exists (#1755899)
+- Resolves: #1755899
+
+* Thu Sep 12 2019 Dan Horák <dhorak@redhat.com> - 2:2.6.0-21.1
+- rebuild
+
+* Wed Sep 04 2019 Dan Horák <dhorak@redhat.com> - 2:2.6.0-21
+- sign bootloader stage3 (#1739496)
+- Resolves: #1739496
+
+* Tue Aug 13 2019 Dan Horák <dhorak@redhat.com> - 2:2.6.0-20
+- zipl: fix zfcp dump image location (#1730707)
+- Resolves: #1730707
+
+* Wed Aug 07 2019 Dan Horák <dhorak@redhat.com> - 2:2.6.0-19
+- fdasd: Fix exit status in error cases (#1734816)
+- zipl: do not overwrite BOOT_IMAGE entry (#1728677)
+- Resolves: #1734816 #1728677
+
+* Wed Jul 24 2019 Dan Horák <dhorak@redhat.com> - 2:2.6.0-18
+- zdev: Do not export inacceptable attribute values (#1731960)
+- Resolves: #1731960
+
+* Fri Jul 19 2019 Dan Horák <dhorak@redhat.com> - 2:2.6.0-17
+- ziomon: fix utilization recording with multi-digit scsi hosts (#1731203)
+- Resolves: #1731203
+
+* Thu Jul 18 2019 Dan Horák <dhorak@redhat.com> - 2:2.6.0-16
+- cpumf: Add support for CPU-Measurement Facility counters SVN 6 (#1683276)
+- Resolves: #1683276
+
+* Tue May 21 2019 Dan Horák <dhorak@redhat.com> - 2:2.6.0-15
 - zpcictl: Check for regular directory (#1695001)
 - s390-tools: Add zcryptstats tool (#1658756)
 - zipl: Secure Boot support for SCSI IPL (#1659401)
