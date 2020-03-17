@@ -5,7 +5,7 @@ Name:           s390utils
 Summary:        Utilities and daemons for IBM z Systems
 Group:          System Environment/Base
 Version:        1.23.0
-Release:        45%{?dist}
+Release:        45%{?dist}.1
 Epoch:          2
 License:        GPLv2 and GPLv2+ and CPL
 ExclusiveArch:  s390 s390x
@@ -810,6 +810,10 @@ User-space development files for the s390/s390x architecture.
 
 
 %changelog
+* Mon Jan 20 2020 Dan Horák <dhorak@redhat.com> - 2:1.23.0-45.1
+- libdasd: fix buffer overflow (#1792360)
+- Resolves: #1792360
+
 * Mon May 20 2019 Dan Horák <dhorak@redhat.com> - 2:1.23.0-45
 - lstape, lsluns: handle non-zfcp; lin_tape multiple paths (#1625372)
 - Resolves: #1625372
