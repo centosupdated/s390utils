@@ -9,7 +9,7 @@ Name:           s390utils
 Summary:        Utilities and daemons for IBM z Systems
 Group:          System Environment/Base
 Version:        2.6.0
-Release:        22%{?dist}
+Release:        28%{?dist}
 Epoch:          2
 License:        MIT
 ExclusiveArch:  s390 s390x
@@ -44,12 +44,10 @@ Patch0:         s390-tools-rhel.patch
 # BLS support in zipl
 # change the defaults to match Fedora environment
 Patch100:       s390-tools-zipl-invert-script-options.patch
-# https://github.com/ibm-s390-tools/s390-tools/pull/36
-Patch101:       s390-tools-zipl-fiemap.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1640968
 Patch102:       s390-tools-zipl-sort-like-rpm.patch
-# https://github.com/ibm-s390-tools/s390-tools/pull/47
-Patch103:       s390-tools-zipl-title-section-name.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1772054
+Patch103:       s390-tools-zipl-bls-loadaddr.patch
 
 Patch1000:      cmsfs-1.1.8-warnings.patch
 Patch1001:      cmsfs-1.1.8-kernel26.patch
@@ -77,14 +75,13 @@ be used together with the zSeries (s390) Linux kernel and device drivers.
 %prep
 %setup -q -n s390-tools-%{version} -a 4 -a 6
 
-# Backported suff for RHEL
+# Backported stuff for RHEL
 %patch0 -p1
 
 # BLS support in zipl
 %patch100 -p1 -b .zipl-invert-script-options
-%patch101 -p1 -b .zipl-fiemap
 %patch102 -p1 -b .zipl-sort-like-rpm
-%patch103 -p1 -b .zipl-title-section-name
+%patch103 -p1 -b .zipl-bls-loadaddr
 
 #
 # cmsfs
@@ -860,6 +857,47 @@ User-space development files for the s390/s390x architecture.
 
 
 %changelog
+* Mon Jan 27 2020 Dan Horák <dhorak@redhat.com> - 2:2.6.0-28
+- zkey: Fix listing of keys on file systems reporting DT_UNKNOWN (#1792957)
+- Resolves: #1792957
+
+* Mon Jan 27 2020 Dan Horák <dhorak@redhat.com> - 2:2.6.0-27
+- zkey: Fix display of clear key size for XTS keys (#1794375)
+- Resolves: #1794375
+
+* Wed Jan 15 2020 Dan Horák <dhorak@redhat.com> - 2:2.6.0-26
+- fix service order after switching to real root file system (#1790790)
+- Resolves: #1790790
+
+* Fri Dec 13 2019 Dan Horák <dhorak@redhat.com> - 2:2.6.0-25
+- kernel-install: skip BOOT_IMAGE param when copying the cmdline to BLS snippets (#1782321)
+- Resolves: #1782321
+
+* Wed Dec 11 2019 Dan Horák <dhorak@redhat.com> - 2:2.6.0-24.1
+- rebuild
+
+* Tue Dec 10 2019 Dan Horák <dhorak@redhat.com> - 2:2.6.0-24
+- zipl: fix handling of values with load address in BLS (#1772054)
+- kernel-install: fix /tmp being deleted when kernel-core is installed in a container (#1778771)
+- kernel-install: fix BLS-related decision logic (#1778243)
+- Resolves: #1772054 #1778771 #1778243
+
+* Thu Nov 07 2019 Dan Horák <dhorak@redhat.com> - 2:2.6.0-23
+- zipl: config file handling improvements for CoreOS (#1764706)
+- zipl: fix the scanned tokens array size calculation (#1751587)
+- lstape, lsluns: handle non-zfcp; lin_tape multiple paths (#1766569)
+- zcrypt: CEX7S exploitation support (#1723837)
+- zkey: Add support for CCA AES CIPHER keys (#1719623)
+- zkey: check master key consistency (#1753153)
+- zkey: various enhancements (#1725881)
+- zipl: set correct secure IPL default value (#1750326)
+- zipl: Fix error message printed with --dumptofs (#1750307)
+- zdev: add zfcp dix parameter handling (#1723852)
+- zdsfs: add online vtoc refresh (#1685536)
+- dasdfmt/lsdasd: Add Thin provisioning base support (#1651733)
+- Resolves: #1651733 #1685536 #1723852 #1750307 #1750326 #1725881 #1753153
+- Resolves: #1719623 #1723837 #1766569 #1751587 #1764706
+
 * Thu Sep 26 2019 Javier Martinez Canillas <javierm@redhat.com> - 2:2.6.0-22
 - force a BLS config if /boot/loader/entries directory exists (#1755899)
 - Resolves: #1755899
