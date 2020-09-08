@@ -9,7 +9,7 @@ Name:           s390utils
 Summary:        Utilities and daemons for IBM z Systems
 Group:          System Environment/Base
 Version:        2.6.0
-Release:        28%{?dist}
+Release:        28%{?dist}.2
 Epoch:          2
 License:        MIT
 ExclusiveArch:  s390 s390x
@@ -223,7 +223,6 @@ Requires:       gawk sed coreutils
 Requires:       sysfsutils
 Requires:       sg3_utils
 Requires:       ethtool
-Requires:       network-scripts
 %{?systemd_requires}
 BuildRequires:  perl-generators
 BuildRequires:  ncurses-devel
@@ -857,6 +856,14 @@ User-space development files for the s390/s390x architecture.
 
 
 %changelog
+* Tue Jul 07 2020 Dan Horák <dhorak@redhat.com> - 2:2.6.0-28.2
+- avoid dependency on network-scripts (#1852525)
+- Resolves: #1852525
+
+* Thu Jun 25 2020 Dan Horák <dhorak@redhat.com> - 2:2.6.0-28.1
+- zipl/libc: Fix potential buffer overflow in printf (#1847536)
+- Resolves: #1847536
+
 * Mon Jan 27 2020 Dan Horák <dhorak@redhat.com> - 2:2.6.0-28
 - zkey: Fix listing of keys on file systems reporting DT_UNKNOWN (#1792957)
 - Resolves: #1792957

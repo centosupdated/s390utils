@@ -1,7 +1,7 @@
 From ab2402c95f031ad97544a86e4418cb765313eee8 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Fri, 31 Aug 2018 10:07:35 +0200
-Subject: [PATCH 01/43] drop LOADLIBES variable
+Subject: [PATCH 01/44] drop LOADLIBES variable
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -128,13 +128,13 @@ index 778401b..61c2399 100644
  install: all
  	$(SED) -e 's/%S390_TOOLS_VERSION%/$(S390_TOOLS_RELEASE)/' \
 -- 
-2.21.1
+2.21.3
 
 
 From ed7cf76fd149a9fed3ce9f728e072bccc44997cb Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Fri, 31 Aug 2018 10:13:38 +0200
-Subject: [PATCH 02/43] zkey: Drop redundant include
+Subject: [PATCH 02/44] zkey: Drop redundant include
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -157,13 +157,13 @@ index 68f35cf..725cb3b 100644
  
  detect-libcryptsetup.h:
 -- 
-2.21.1
+2.21.3
 
 
 From 3a354d9d8e83a36edb9ce68fb85b3cc4afd19991 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Fri, 31 Aug 2018 10:17:07 +0200
-Subject: [PATCH 03/43] zkey: Be consistent when refering to libutil.a
+Subject: [PATCH 03/44] zkey: Be consistent when refering to libutil.a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -200,13 +200,13 @@ index 725cb3b..7e2047a 100644
  install-common:
  	$(INSTALL) -d -m 755 $(DESTDIR)$(USRBINDIR)
 -- 
-2.21.1
+2.21.3
 
 
 From 913721b06be3b4662593c3f1a344256c46ce841a Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Fri, 31 Aug 2018 04:29:39 -0400
-Subject: [PATCH 04/43] zkey: Be explicit about linking the tools
+Subject: [PATCH 04/44] zkey: Be explicit about linking the tools
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -237,13 +237,13 @@ index 7e2047a..901ddd4 100644
  install-common:
  	$(INSTALL) -d -m 755 $(DESTDIR)$(USRBINDIR)
 -- 
-2.21.1
+2.21.3
 
 
 From 6a3da6ec34a0947bd14cd0a36ab08b607236a414 Mon Sep 17 00:00:00 2001
 From: Ingo Franzki <ifranzki@linux.ibm.com>
 Date: Wed, 17 Oct 2018 13:52:48 +0200
-Subject: [PATCH 05/43] zkey: Makefile: Avoid relink of modules during 'make
+Subject: [PATCH 05/44] zkey: Makefile: Avoid relink of modules during 'make
  install'
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -295,13 +295,13 @@ index 901ddd4..bc7bc33 100644
 +	zkey-cryptsetup-skip-jsonc install-common install-zkey \
 +	install-zkey-cryptsetup
 -- 
-2.21.1
+2.21.3
 
 
 From e7b59a9f7cc5d049ef68331855a881beb85a1347 Mon Sep 17 00:00:00 2001
 From: Ingo Franzki <ifranzki@linux.ibm.com>
 Date: Thu, 25 Oct 2018 12:57:29 +0200
-Subject: [PATCH 06/43] zkey: Makefile: Don't rebuild .o.d files on 'make
+Subject: [PATCH 06/44] zkey: Makefile: Don't rebuild .o.d files on 'make
  install'
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -366,13 +366,13 @@ index bc7bc33..a44b14b 100644
  
  .PHONY: all install clean zkey-skip zkey-cryptsetup-skip-cryptsetup2 \
 -- 
-2.21.1
+2.21.3
 
 
 From dc92c4ce7963dcf5018c3ef3672b6d217f29842f Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 19 Nov 2018 11:26:40 +0100
-Subject: [PATCH 07/43] zpcictl: Add tool to manage PCI devices (#1525409)
+Subject: [PATCH 07/44] zpcictl: Add tool to manage PCI devices (#1525409)
 
 Summary:     zpcictl: Add tool to manage PCI devices
 Description: Use the zpcictl tool to manage PCI devices on the IBM Z
@@ -976,13 +976,13 @@ index 0000000..5187e7c
 +
 +#endif /* ZPCICTL_H */
 -- 
-2.21.1
+2.21.3
 
 
 From c17b203ee85a63c812654e937f0c5cb3da6229e3 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 19 Nov 2018 11:35:09 +0100
-Subject: [PATCH 08/43] zpcictl: Read device link to obtain device address
+Subject: [PATCH 08/44] zpcictl: Read device link to obtain device address
  (#1639220)
 
 Description:  zpcictl: Read device link to obtain device address
@@ -1183,13 +1183,13 @@ index 5f63b17..a9e38fb 100644
  	if (!pdev->device && pdev->class == PCI_CLASS_NVME)
  		get_device_node(pdev);
 -- 
-2.21.1
+2.21.3
 
 
 From 8d8e0a970dbde0ca4486192aed806d837f080370 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 19 Nov 2018 11:36:36 +0100
-Subject: [PATCH 09/43] zpcictl: Change wording of man-page and help output
+Subject: [PATCH 09/44] zpcictl: Change wording of man-page and help output
  (#1643451)
 
 Description:  zpcictl: Change wording of man-page and help output
@@ -1327,13 +1327,13 @@ index a9e38fb..7cfa0d3 100644
  	UTIL_OPT_VERSION,
  	UTIL_OPT_END
 -- 
-2.21.1
+2.21.3
 
 
 From 916022e17d4cb189c0d83028ed09d3f4600046dd Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 19 Nov 2018 11:37:34 +0100
-Subject: [PATCH 10/43] zdev: qeth BridgePort and VNICC attribute conflict
+Subject: [PATCH 10/44] zdev: qeth BridgePort and VNICC attribute conflict
  (#1643452)
 
 Description:  zdev: qeth BridgePort and VNICC attribute conflict
@@ -1402,13 +1402,13 @@ index 46bc23d..6191ad1 100644
  		if (t == group_bridge && (!bridge || !bridge->specified))
  			bridge = s;
 -- 
-2.21.1
+2.21.3
 
 
 From e2916bdb493e9565d74b0334fa45f17c6f0f730c Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 19 Nov 2018 11:38:30 +0100
-Subject: [PATCH 11/43] qethqoat: add OSA-Express7S support (#1644384)
+Subject: [PATCH 11/44] qethqoat: add OSA-Express7S support (#1644384)
 
 Description:  qethqoat: add OSA-Express7S support
 Symptom:      qethqoat fails to report HW generation and link speed for
@@ -1468,13 +1468,13 @@ index dd7e992..e692937 100644
  #define OAT_PORT_MEDIA_COPPER      0x01
  #define OAT_PORT_MEDIA_MULTI_MODE  0x02
 -- 
-2.21.1
+2.21.3
 
 
 From ba7eb5cd9d858f2ff8bd29e0b610337896587b94 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 19 Nov 2018 11:39:35 +0100
-Subject: [PATCH 12/43] zcryptctl: add zcryptctl to manage multiple zcrypt
+Subject: [PATCH 12/44] zcryptctl: add zcryptctl to manage multiple zcrypt
  nodes (#1646354)
 
 Summary:     zcryptctl: add zcryptctl to manage multiple zcrypt nodes
@@ -2713,13 +2713,13 @@ index 0000000..8326a08
 +	return rc;
 +}
 -- 
-2.21.1
+2.21.3
 
 
 From d5aab30ab6dd79a47d821b39e9f803d4afe8ed7b Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 19 Nov 2018 11:40:35 +0100
-Subject: [PATCH 13/43] lszcrypt: support for alternate zcrypt device drivers
+Subject: [PATCH 13/44] lszcrypt: support for alternate zcrypt device drivers
  (#1646355)
 
 Summary:     lszcrypt: support for alternate zcrypt device drivers
@@ -3066,13 +3066,13 @@ index eb3cd6e..580407f 100644
  
  /*
 -- 
-2.21.1
+2.21.3
 
 
 From 47e15616b0c81f85918794a0af2073aac6455826 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Tue, 11 Dec 2018 09:46:40 +0100
-Subject: [PATCH 14/43] zkey: Fails to run commands generated by 'zkey
+Subject: [PATCH 14/44] zkey: Fails to run commands generated by 'zkey
  cryptsetup' (#1650628)
 
 Description:  zkey: Fails to run commands generated by 'zkey cryptsetup'
@@ -3102,13 +3102,13 @@ index 11f555c..a4ad634 100644
  		return rc;
  
 -- 
-2.21.1
+2.21.3
 
 
 From 3328fadb3147a24bae10495259fa7fd00b973eec Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Tue, 11 Dec 2018 10:14:05 +0100
-Subject: [PATCH 15/43] zkey: Enhance error message about missing CCA library
+Subject: [PATCH 15/44] zkey: Enhance error message about missing CCA library
  (#1655134)
 
 Description:  zkey: Enhance error message about missing CCA library.
@@ -3196,13 +3196,13 @@ index c9f7906..0837b27 100644
  .SS "Import existing AES secure keys into the secure key repository"
  .
 -- 
-2.21.1
+2.21.3
 
 
 From ba7d612c055c887d5cbb596a369d32f00c47711d Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Tue, 29 Jan 2019 13:06:21 +0100
-Subject: [PATCH 16/43] zfcpdump: add install script for zfcpdump kernel
+Subject: [PATCH 16/44] zfcpdump: add install script for zfcpdump kernel
  (#1600480)
 
 Summary:     zfcpdump: add install script for zfcpdump kernel
@@ -3496,13 +3496,13 @@ index e6d2981..22d2549 100644
  			return -1;
  		dump->ramdisk_addr = UNSPECIFIED_ADDRESS;
 -- 
-2.21.1
+2.21.3
 
 
 From eef1d70b8bd0ec96aa90f5dad9795196c85382ce Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 9 Jan 2019 13:58:10 +0100
-Subject: [PATCH 17/43] pkey: Support autoloading kernel pkey module (#1664632)
+Subject: [PATCH 17/44] pkey: Support autoloading kernel pkey module (#1664632)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -3531,13 +3531,13 @@ index 0000000..972a099
 +# Load protected key support module on s390 early at boot
 +pkey
 -- 
-2.21.1
+2.21.3
 
 
 From 7a3ba6fb39f015da0ee10e1dc0e14ae9fcf6347f Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Tue, 21 May 2019 13:39:08 +0200
-Subject: [PATCH 18/43] zipl: Secure Boot support for SCSI IPL (#1659401)
+Subject: [PATCH 18/44] zipl: Secure Boot support for SCSI IPL (#1659401)
 
 Description: The Secure Boot firmware feature ensures that only signed
              and verified code is executed during IPL.
@@ -5329,13 +5329,13 @@ index fe72e9a..e57361e 100644
  	/* targetbase= */
  	/* targetgeometry= */
 -- 
-2.21.1
+2.21.3
 
 
 From 100c89a273fb4bcc1deb93aaf77ac9264d9ac3ee Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 2 May 2019 15:46:39 +0200
-Subject: [PATCH 19/43] zipl: update stage3 objcopy command for gcc9 (#1659401)
+Subject: [PATCH 19/44] zipl: update stage3 objcopy command for gcc9 (#1659401)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -5361,13 +5361,13 @@ index da7e95f..a049797 100644
  		--only-section=.stage2dump.tail \
  		--only-section=.eckd2dump_mv.tail \
 -- 
-2.21.1
+2.21.3
 
 
 From 78f0479055e025ba849766aa2d60c22a7bcdbfba Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Tue, 21 May 2019 13:49:09 +0200
-Subject: [PATCH 20/43] s390-tools: Add zcryptstats tool (#1658756)
+Subject: [PATCH 20/44] s390-tools: Add zcryptstats tool (#1658756)
 
 Description: The zcryptstats tool displays usage statistics of
              IBM Crypto Express adapters. It obtains cryptographic
@@ -8358,13 +8358,13 @@ index 0000000..136d5ba
 +}
 +
 -- 
-2.21.1
+2.21.3
 
 
 From c0670b62ccd7a9f1f1b3a8a49114c2e3c673ecd9 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Jan=20H=C3=B6ppner?= <hoeppner@linux.ibm.com>
 Date: Mon, 1 Apr 2019 09:53:06 +0200
-Subject: [PATCH 21/43] zpcictl: Check for regular directory (#1695001)
+Subject: [PATCH 21/44] zpcictl: Check for regular directory (#1695001)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -8402,13 +8402,13 @@ index 7cfa0d3..f2a55ad 100644
  	free(path);
  
 -- 
-2.21.1
+2.21.3
 
 
 From 9f0fe2e3d5bcc079577700d778e3f1a58fced510 Mon Sep 17 00:00:00 2001
 From: Thomas Richter <tmricht@linux.ibm.com>
 Date: Wed, 10 Jul 2019 13:01:09 +0200
-Subject: [PATCH 22/43] cpumf: Add support for CPU-Measurement Facility
+Subject: [PATCH 22/44] cpumf: Add support for CPU-Measurement Facility
  counters SVN 6 (#1683276)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -8528,13 +8528,13 @@ index a8a2846..5729b95 100644
 +	8562		=> 'cpum-cf-extended-z14.ctr',
  };
 -- 
-2.21.1
+2.21.3
 
 
 From f58ee5580cd6e357dce488d9cd3d999e7ad61f16 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Fri, 19 Jul 2019 09:41:08 +0200
-Subject: [PATCH 23/43] ziomon: fix utilization recording with multi-digit scsi
+Subject: [PATCH 23/44] ziomon: fix utilization recording with multi-digit scsi
  hosts (#1731203)
 
 Description:   ziomon: fix utilization recording with multi-digit scsi hosts
@@ -8611,13 +8611,13 @@ index 87c4bc4..26fa269 100755
                       ddebug "      adding ${checked_devs[${#checked_devs[@]}-1]}";
                       WRP_HOST_ADAPTERS[${#WRP_HOST_ADAPTERS[@]}]="host${line%%:*}";
 -- 
-2.21.1
+2.21.3
 
 
 From ef93298c3f0a8d318c0568f3bec10b76279bb15b Mon Sep 17 00:00:00 2001
 From: Peter Oberparleiter <oberpar@linux.ibm.com>
 Date: Tue, 12 Mar 2019 14:05:17 +0100
-Subject: [PATCH 24/43] zdev: Do not export inacceptable attribute values
+Subject: [PATCH 24/44] zdev: Do not export inacceptable attribute values
  (#1731960)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -8669,13 +8669,13 @@ index f1acb8a..a66db0b 100644
  			/* All non-default values should be exported. */
  			return true;
 -- 
-2.21.1
+2.21.3
 
 
 From de7f4178f2178268ed65292bf5e1f42894832d9a Mon Sep 17 00:00:00 2001
 From: Stefan Haberland <sth@linux.ibm.com>
 Date: Wed, 17 Jul 2019 17:26:40 +0200
-Subject: [PATCH 25/43] zipl: do not overwrite BOOT_IMAGE entry (#1728677)
+Subject: [PATCH 25/44] zipl: do not overwrite BOOT_IMAGE entry (#1728677)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -8765,13 +8765,13 @@ index 91477b1..3a02001 100644
  #define STAGE3_FLAG_SCSI	 0x0001000000000000ULL
  #define STAGE3_FLAG_KDUMP	 0x0002000000000000ULL
 -- 
-2.21.1
+2.21.3
 
 
 From d25f635ebdb0f2faa8ca018859c3223c3dac4d0f Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Jan=20H=C3=B6ppner?= <hoeppner@linux.ibm.com>
 Date: Wed, 31 Jul 2019 15:25:00 +0200
-Subject: [PATCH 26/43] fdasd: Fix exit status in error cases (#1734816)
+Subject: [PATCH 26/44] fdasd: Fix exit status in error cases (#1734816)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -8814,13 +8814,13 @@ index 085d2be..5de7955 100644
 +	return EXIT_FAILURE;
  }
 -- 
-2.21.1
+2.21.3
 
 
 From 89ed5688c2b351f487e75e3035948aadcab73a8f Mon Sep 17 00:00:00 2001
 From: Stefan Haberland <sth@linux.ibm.com>
 Date: Wed, 7 Aug 2019 16:59:20 +0200
-Subject: [PATCH 27/43] zipl: fix zfcp dump image location (#1730707)
+Subject: [PATCH 27/44] zipl: fix zfcp dump image location (#1730707)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -8886,13 +8886,13 @@ index 2d8de8f..e68d1b7 100644
  	if (rc)
  		goto error;
 -- 
-2.21.1
+2.21.3
 
 
 From 9e5da1e34622725dd9fb7a681f99552bcdabe414 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 7 Nov 2019 12:23:26 +0100
-Subject: [PATCH 28/43] dasdfmt/lsdasd: Add Thin provisioning base support
+Subject: [PATCH 28/44] dasdfmt/lsdasd: Add Thin provisioning base support
  (#1651733)
 
 Summary:     dasdfmt/lsdasd: Add Thin provisioning base support
@@ -10403,13 +10403,13 @@ index a6c4333..20b53f5 100644
  			rc = -1;
  			goto out;
 -- 
-2.21.1
+2.21.3
 
 
 From 836d4b9f0f4387a3e35125be8ee50563501d6ab7 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 7 Nov 2019 12:29:42 +0100
-Subject: [PATCH 29/43] zdsfs: add online vtoc refresh (#1685536)
+Subject: [PATCH 29/44] zdsfs: add online vtoc refresh (#1685536)
 
 Description: Enable zdsfs to access datasets that were created after zdsfs was
              mounted without the need to remount zdsfs.
@@ -11065,13 +11065,13 @@ index 462fda7..d7a83ee 100644
  
  static void zdsfs_process_device_file(const char *devfile)
 -- 
-2.21.1
+2.21.3
 
 
 From db8ece16f1c2b4e514d39505397bc4d70052617b Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 7 Nov 2019 12:31:54 +0100
-Subject: [PATCH 30/43] zdev: add zfcp dix parameter handling (#1723852)
+Subject: [PATCH 30/44] zdev: add zfcp dix parameter handling (#1723852)
 
 Description: The zfcp kernel module was changed to introduce separate
              parameters for selecting DIF and DIF&DIX. This patch
@@ -11135,13 +11135,13 @@ index 03aa252..82dac57 100644
  		&zfcp_tattr_no_auto_port_rescan,
  		&zfcp_tattr_port_scan_ratelimit,
 -- 
-2.21.1
+2.21.3
 
 
 From 41bb1d87abfe5f4b856ba885109749d42959a812 Mon Sep 17 00:00:00 2001
 From: Philipp Rudo <prudo@linux.ibm.com>
 Date: Wed, 21 Aug 2019 12:34:43 +0200
-Subject: [PATCH 31/43] zipl: Fix error message printed with --dumptofs
+Subject: [PATCH 31/44] zipl: Fix error message printed with --dumptofs
  (#1750307)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -11169,13 +11169,13 @@ index e68d1b7..5dcebaf 100644
  			break;
  		case 'M':
 -- 
-2.21.1
+2.21.3
 
 
 From 47f3a82078811bd4dfad2726ed3ba38cc0fe2e3f Mon Sep 17 00:00:00 2001
 From: Stefan Haberland <sth@linux.ibm.com>
 Date: Wed, 4 Sep 2019 13:01:53 +0200
-Subject: [PATCH 32/43] zipl: set correct secure IPL default value (#1750326)
+Subject: [PATCH 32/44] zipl: set correct secure IPL default value (#1750326)
 
 Set secure IPL to auto as default value to match documented behavior.
 
@@ -11197,13 +11197,13 @@ index 5dcebaf..1178a7d 100644
  	if (cmdline.help) {
  		job->command_line = 1;
 -- 
-2.21.1
+2.21.3
 
 
 From d64cb3431d7cd51a4b4c24ed3e0a2e50a024b50b Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 7 Nov 2019 12:49:06 +0100
-Subject: [PATCH 33/43] zkey: various enhancements (#1725881)
+Subject: [PATCH 33/44] zkey: various enhancements (#1725881)
 
 Description: Enhancements to zkey in response to first (customer) experiences
 
@@ -13070,13 +13070,13 @@ index 3a8909a..2ecbb90 100644
  			print_help(command);
  			return EXIT_SUCCESS;
 -- 
-2.21.1
+2.21.3
 
 
 From 86c3031204f6e52455bba1dfc89d619ce26debe9 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 7 Nov 2019 13:16:36 +0100
-Subject: [PATCH 34/43] zkey: check master key consistency (#1753153)
+Subject: [PATCH 34/44] zkey: check master key consistency (#1753153)
 
 Description: Enhances the zkey tool to perform a cross check whether the
              APQNs associated with a secure key have the same master key.
@@ -16369,13 +16369,13 @@ index 2ecbb90..a0dbc0b 100644
  		close(g.pkey_fd);
  	if (g.keystore)
 -- 
-2.21.1
+2.21.3
 
 
 From c5e94c1cf3b03d290752227d21540b8786df8131 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 7 Nov 2019 13:23:55 +0100
-Subject: [PATCH 35/43] zkey: Add support for CCA AES CIPHER keys (#1719623)
+Subject: [PATCH 35/44] zkey: Add support for CCA AES CIPHER keys (#1719623)
 
 Description: With CCA 5 there is a new secure key type, the so called
              variable length symmetric cipher key token. This token format
@@ -20981,13 +20981,13 @@ index a0dbc0b..3ae9a9b 100644
  			g.force = 1;
  			break;
 -- 
-2.21.1
+2.21.3
 
 
 From a9fe5d1477161d658bcade0f85309eefe9fcb0bc Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 7 Nov 2019 13:29:28 +0100
-Subject: [PATCH 36/43] zcrypt: CEX7S exploitation support (#1723837)
+Subject: [PATCH 36/44] zcrypt: CEX7S exploitation support (#1723837)
 
 Description: CEX7S exploitation support to lszcrypt, chzcrypt
              and zcryptstats.
@@ -21290,13 +21290,13 @@ index 136d5ba..3bb2078 100644
  	}
  	pr_verbose("Device '%s' has been opened successfully", CHSC_DEVICE);
 -- 
-2.21.1
+2.21.3
 
 
 From afcf268f8af2a6e925c44c057cb04c2dc38c9b10 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 7 Nov 2019 13:48:23 +0100
-Subject: [PATCH 37/43] lstape, lsluns: handle non-zfcp; lin_tape multiple
+Subject: [PATCH 37/44] lstape, lsluns: handle non-zfcp; lin_tape multiple
  paths (#1766569)
 
 Symptom:      lstape shows unexpected additional Device suffix numbers in
@@ -21737,13 +21737,13 @@ index 544cb08..019b6e5 100644
 +Show all SCSI tape or changer devices with maximum information.
 +.RE
 -- 
-2.21.1
+2.21.3
 
 
 From 164d283c73cc17b8a5927a449ed59671545f7066 Mon Sep 17 00:00:00 2001
 From: Javier Martinez Canillas <javierm@redhat.com>
 Date: Tue, 1 Oct 2019 15:33:59 +0200
-Subject: [PATCH 38/43] zipl: fix the scanned tokens array size calculation
+Subject: [PATCH 38/44] zipl: fix the scanned tokens array size calculation
  (#1751587)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21810,13 +21810,13 @@ index e57361e..ee04251 100644
  		if (!buffer)
  			goto err;
 -- 
-2.21.1
+2.21.3
 
 
 From ba8021cb17f74ea5130d7c5acdc267b6fb0a433c Mon Sep 17 00:00:00 2001
 From: Eric Sandeen <sandeen@sandeen.net>
 Date: Wed, 12 Sep 2018 09:40:22 -0500
-Subject: [PATCH 39/43] zipl: use FIEMAP mapping ioctl if it exists (moved from
+Subject: [PATCH 39/44] zipl: use FIEMAP mapping ioctl if it exists (moved from
  Patch101)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21932,13 +21932,13 @@ index 0d8e779..43092bf 100644
  		/* This is a hole in the file */
  		*physical = 0;
 -- 
-2.21.1
+2.21.3
 
 
 From 658eef5bc3ea1ec9b917c35a36dcbe1219bd0b08 Mon Sep 17 00:00:00 2001
 From: Javier Martinez Canillas <javierm@redhat.com>
 Date: Tue, 6 Nov 2018 13:29:32 +0100
-Subject: [PATCH 40/43] zipl: use the BLS "title" field as the IPL section name
+Subject: [PATCH 40/44] zipl: use the BLS "title" field as the IPL section name
  (moved from Patch103)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21993,13 +21993,13 @@ index ee04251..b8fea13 100644
  	}
  
 -- 
-2.21.1
+2.21.3
 
 
 From 2515287113812346ef8a3bb00a80632b698ab542 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 7 Nov 2019 14:37:36 +0100
-Subject: [PATCH 41/43] zipl: config file handling improvements for CoreOS
+Subject: [PATCH 41/44] zipl: config file handling improvements for CoreOS
  (#1764706)
 
 Use TOOLS_SYSCONFDIR for the default zipl.conf path - c01bcfa73a6d795f33df639ba36304a704d13561
@@ -22275,13 +22275,13 @@ index b8fea13..f4228d3 100644
  static int
  scan_get_defaultboot_type(char* keyword[], int line[], int section_line,
 -- 
-2.21.1
+2.21.3
 
 
 From 1ca71226d392c59855432ee992e263be680644d3 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 27 Jan 2020 11:22:42 +0100
-Subject: [PATCH 42/43] zkey: Fix display of clear key size for XTS keys
+Subject: [PATCH 42/44] zkey: Fix display of clear key size for XTS keys
  (#1794375)
 
 Description:   zkey: Fix display of clear key size for XTS keys
@@ -22332,13 +22332,13 @@ index 462f9fe..640ff86 100644
  				*bitsize += cipherkey->pl - 384;
  		}
 -- 
-2.21.1
+2.21.3
 
 
 From 2beeedb4f5eca1cf2faf34d1a0db176ea887854f Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 27 Jan 2020 11:39:24 +0100
-Subject: [PATCH 43/43] zkey: Fix listing of keys on file systems reporting
+Subject: [PATCH 43/44] zkey: Fix listing of keys on file systems reporting
  DT_UNKNOWN (#1792957)
 
 Description:   zkey: Fix listing of keys on file systems reporting DT_UNKNOWN.
@@ -22381,5 +22381,515 @@ index af67721..e6be3a4 100644
  
  	len = strlen(dirent->d_name);
 -- 
-2.21.1
+2.21.3
+
+
+From 4d0488330d69aa634d3c5bc68c8036b2ddc97144 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Wed, 27 May 2020 10:29:10 +0200
+Subject: [PATCH 44/44] zipl/libc: Fix potential buffer overflow in printf
+ (#1847536)
+
+Description:   zipl/libc: Fix potential buffer overflow in printf
+Symptom:       Crash of the zipl boot loader during boot.
+Problem:       The zipl boot loaders have their own minimalistic libc
+               implementation. In it printf and sprintf use vsprintf for string
+               formatting. Per definition vsprintf assumes that the buffer it
+               writes to is large enough to contain the formatted string and
+               performs no size checks. This is problematic for the boot
+               loaders because the buffer they use are often allocated on the
+               stack. Thus even small changes to the string format can
+               potentially cause buffer overflows on the stack.
+Solution:      Implement vsnprintf and make use of it.
+Reproduction:  Use printf to print a string with >81 characters (exact number
+               depends on the stack layout/compiler used).
+Upstream-ID:   6fe9e6c55c69c14971dca55551009f5060418aae
+Upstream-ID:   8874b908254c47c8a6fd7a1aca2c7371c11035c4
+Upstream-ID:   f7430027b41d5ad6220e962a179c2a5213330a44
+Upstream-ID:   36fed0e6c6590631c4ce1707c8fe3c3397bcce4d
+---
+ zipl/boot/libc.c      | 360 ++++++++++++++++++++++++++++--------------
+ zipl/boot/libc.h      |   4 +-
+ zipl/boot/menu.c      |   2 +-
+ zipl/boot/menu.h      |   1 -
+ zipl/boot/tape2dump.c |   2 +-
+ 5 files changed, 248 insertions(+), 121 deletions(-)
+
+diff --git a/zipl/boot/libc.c b/zipl/boot/libc.c
+index 5944c4e..bd88d15 100644
+--- a/zipl/boot/libc.c
++++ b/zipl/boot/libc.c
+@@ -125,81 +125,6 @@ int strncmp(const char *s1, const char *s2, unsigned long count)
+ 	return 0;
+ }
+ 
+-/*
+- * Convert number to string
+- *
+- * Parameters:
+- *
+- * - buf:   Output buffer
+- * - base:  Base used for formatting (e.g. 10 or 16)
+- * - val:   Number to format
+- * - zero:  If > 0, fill with leading zeros, otherwise use blanks
+- * - count: Minimum number of characters used for output string
+- */
+-static int num_to_str(char *buf, int base, unsigned long val, int zero,
+-		      unsigned long count)
+-{
+-	static const char conv_vec[] = {'0', '1', '2', '3', '4', '5', '6', '7',
+-					'8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
+-	unsigned long num = 0, val_work = val, in_number = 1;
+-	int i;
+-
+-	/* Count number of characters needed for number */
+-	do {
+-		num++;
+-		val_work /= base;
+-	} while (val_work);
+-	/* Real character number overwrites count */
+-	if (count < num)
+-		count = num;
+-	/* Format number */
+-	for (i = count - 1; i >= 0; i--) {
+-		if (in_number) {
+-			buf[i] = conv_vec[val % base];
+-			val /= base;
+-			in_number = val ? 1 : 0;
+-		} else {
+-			buf[i] = zero ? '0' : ' ';
+-		}
+-	}
+-	buf[count] = 0;
+-	return count;
+-}
+-
+-/*
+- * Convert string to string with indentation
+- */
+-static int str_to_str(char *buf, const char *str, unsigned long count)
+-{
+-	unsigned long size;
+-
+-	size = strlen(str);
+-	if (count < size)
+-		count = size;
+-	else
+-		memset(buf, ' ', count - size);
+-	strcpy(buf + (count - size), str);
+-	return count;
+-}
+-
+-/*
+- * Convert string to number with given base
+- */
+-unsigned long strtoul(const char *nptr, char **endptr, int base)
+-{
+-	unsigned long val = 0;
+-
+-	while (isdigit(*nptr)) {
+-		if (val != 0)
+-			val *= base;
+-		val += *nptr - '0';
+-		nptr++;
+-	}
+-	if (endptr)
+-		*endptr = (char *) nptr;
+-	return val;
+-}
+-
+ /*
+  * Convert ebcdic string to number with given base
+  */
+@@ -218,79 +143,282 @@ unsigned long ebcstrtoul(char *nptr, char **endptr, int base)
+ 	return val;
+ }
+ 
+-/*
+- * Convert string to number with given base
+- */
+-static int sprintf_fmt(char type, char *buf, unsigned long val, int zero,
+-		       int count)
++static int skip_atoi(const char **c)
+ {
+-	switch (type) {
++	int i = 0;
++
++	do {
++		i = i*10 + *((*c)++) - '0';
++	} while (isdigit(**c));
++
++	return i;
++}
++
++enum format_type {
++	FORMAT_TYPE_NONE,
++	FORMAT_TYPE_STR,
++	FORMAT_TYPE_ULONG,
++};
++
++struct printf_spec {
++	unsigned int	type:8;		/* format_type enum */
++	signed int	field_width:24;	/* width of output field */
++	unsigned int	zeropad:1;	/* pad numbers with zero */
++	unsigned int	base:8;		/* number base, 8, 10 or 16 only */
++	signed int	precision:16;	/* # of digits/chars */
++};
++
++#define FIELD_WIDTH_MAX ((1 << 23) - 1)
++
++static int format_decode(const char *fmt, struct printf_spec *spec)
++{
++	const char *start = fmt;
++
++	spec->type = FORMAT_TYPE_NONE;
++	while (*fmt) {
++		if (*fmt == '%')
++			break;
++		fmt++;
++	}
++
++	/* return current non-format string */
++	if (fmt != start || !*fmt)
++		return fmt - start;
++
++	/* first char is '%', skip it */
++	fmt++;
++	if (*fmt == '0') {
++		spec->zeropad = 1;
++		fmt++;
++	}
++
++	spec->field_width = -1;
++	if (isdigit(*fmt))
++		spec->field_width = skip_atoi(&fmt);
++
++	spec->precision = -1;
++	if (*fmt == '.') {
++		fmt++;
++		if (isdigit(*fmt))
++			spec->precision = skip_atoi(&fmt);
++	}
++
++	/* always use long form, i.e. ignore long qualifier */
++	if (*fmt == 'l')
++		fmt++;
++
++	switch (*fmt) {
+ 	case 's':
+-		return str_to_str(buf, (const char *) val, count);
+-	case 'x':
+-		return num_to_str(buf, 16, val, zero, count);
++		spec->type = FORMAT_TYPE_STR;
++		break;
++
++	case 'o':
++		spec->base = 8;
++		spec->type = FORMAT_TYPE_ULONG;
++		break;
++
+ 	case 'u':
+-		return num_to_str(buf, 10, val, zero, count);
++		spec->base = 10;
++		spec->type = FORMAT_TYPE_ULONG;
++		break;
++
++	case 'x':
++		spec->base = 16;
++		spec->type = FORMAT_TYPE_ULONG;
++		break;
++
+ 	default:
+ 		libc_stop(EINTERNAL);
+ 	}
+-	return 0;
++
++	return ++fmt - start;
++}
++
++static char *string(char *buf, char *end, const char *s,
++		    struct printf_spec *spec)
++{
++	int limit = spec->precision;
++	int len = 0;
++	int spaces;
++
++	/* Copy string to buffer */
++	while (limit--) {
++		char c = *s++;
++		if (!c)
++			break;
++		if (buf < end)
++			*buf = c;
++		buf++;
++		len++;
++	}
++
++	/* right align if necessary */
++	if (len < spec->field_width && buf < end) {
++		spaces = spec->field_width - len;
++		if (spaces >= end - buf)
++			spaces = end - buf;
++		memmove(buf + spaces, buf, len);
++		memset(buf, ' ', spaces);
++		buf += spaces;
++	}
++
++	return buf;
++}
++
++static char *number(char *buf, char *end, unsigned long val,
++		    struct printf_spec *spec)
++{
++	/* temporary buffer to prepare the string.
++	 * Worst case: base = 8 -> 3 bits per char -> 2.67 chars per byte */
++	char tmp[3 * sizeof(val)];
++	static const char vec[] = {'0', '1', '2', '3', '4', '5', '6', '7',
++				   '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
++	int field_width = spec->field_width;
++	int precision = spec->precision;
++	int len;
++
++	/* prepare string in reverse order */
++	len = 0;
++	while (val) {
++		tmp[len++] = vec[val % spec->base];
++		val /= spec->base;
++	}
++
++	if (len > precision)
++		precision = len;
++
++	field_width -= precision;
++	while (field_width-- > 0) {
++		char c = spec->zeropad ? '0' : ' ';
++		if (buf < end)
++			*buf = c;
++		buf++;
++	}
++
++	/* needed if no field width but a precision is given */
++	while (len < precision--) {
++		if (buf < end)
++			*buf = '0';
++		buf++;
++	}
++
++	while (len-- > 0) {
++		if (buf < end)
++			*buf = tmp[len];
++		buf++;
++	}
++
++	return buf;
+ }
+ 
+ /*
+- * Print formated string (va version)
++ * vsnprintf - Format string and place in a buffer
++ *
++ * This funcion only supports a subset of format options defined in the
++ * C standard, i.e.
++ * specifiers:
++ *	* %s (strings)
++ *	* %o (unsigned int octal)
++ *	* %u (unsigned int decimal)
++ *	* %x (unsigned int hexadecimal)
++ *
++ * length modifier:
++ *	* 'l' (ignored, see below)
++ *
++ * flag:
++ *	* '0' (zero padding for integers)
++ *
++ * precision and field width as integers, i.e. _not_ by asterix '*'.
++ *
++ * The integer specifiers (o, u and, x) always use the long form, i.e.
++ * assume the argument to be of type 'unsigned long int'.
++ *
++ * Returns the number of characters the function would have generated for
++ * the given input (excluding the trailing '\0'. If the return value is
++ * greater than or equal @size the resulting string is trunctuated.
+  */
+-static void vsprintf(char *str, const char *fmt, va_list va)
++static int vsnprintf(char *buf, unsigned long size, const char *fmt,
++		     va_list args)
+ {
+-	unsigned long val, zero, count;
+-	char *fmt_next;
++	struct printf_spec spec = {0};
++	char *str, *end;
+ 
+-	do {
+-		if (*fmt == '%') {
+-			fmt++;
+-			if (*fmt == '0') {
+-				zero = 1;
+-				fmt++;
+-			} else {
+-				zero = 0;
++	str = buf;
++	end = buf + size;
++
++	/* use negative (large positive) buffer sizes as indication for
++	 * unknown/unlimited buffer sizes. */
++	if (end < buf) {
++		end = ((void *)-1);
++		size = end - buf;
++	}
++
++	while (*fmt) {
++		const char *old_fmt = fmt;
++		int read = format_decode(fmt, &spec);
++		int copy;
++
++		fmt += read;
++
++		switch (spec.type) {
++		case FORMAT_TYPE_NONE:
++			copy = read;
++			if (str < end) {
++				if (copy > end - str)
++					copy = end - str;
++				memcpy(str, old_fmt, copy);
+ 			}
+-			/* No number found by strtoul: count=0 fmt_next=fmt */
+-			count = strtoul(fmt, &fmt_next, 10);
+-			fmt = fmt_next;
+-			if (*fmt == 'l')
+-				fmt++;
+-			val = va_arg(va, unsigned long);
+-			str += sprintf_fmt(*fmt, str, val, zero, count);
+-			fmt++;
+-		} else {
+-			*str++ = *fmt++;
++			str += read;
++			break;
++
++		case FORMAT_TYPE_STR:
++			str = string(str, end, va_arg(args, char *), &spec);
++			break;
++
++		case FORMAT_TYPE_ULONG:
++			str = number(str, end, va_arg(args, unsigned long),
++				     &spec);
++			break;
+ 		}
+-	} while (*fmt);
+-	*str = 0;
++	}
++
++	if (size) {
++		if (str < end)
++			*str = '\0';
++		else
++			end[-1] = '\0';
++	}
++	return str - buf;
+ }
+ 
+ /*
+- * Write formated string to string
++ * Write formatted string to buffer
+  */
+-void sprintf(char *str, const char *fmt, ...)
++void snprintf(char *buf, unsigned long size, const char *fmt, ...)
+ {
+ 	va_list va;
+ 
+ 	va_start(va, fmt);
+-	vsprintf(str, fmt, va);
++	vsnprintf(buf, size, fmt, va);
+ 	va_end(va);
+ }
+ 
+ /*
+- * Print formated string
++ * Print formatted string to console
+  */
+ void printf(const char *fmt, ...)
+ {
+-	char buf[81];
++	char buf[LINE_LENGTH + 1];
++	int len;
+ 	va_list va;
+ 
+ 	va_start(va, fmt);
+-	vsprintf(buf, fmt, va);
++	len = vsnprintf(buf, sizeof(buf), fmt, va);
++	if (len > LINE_LENGTH) {
++		buf[LINE_LENGTH - 1] = '.';
++		buf[LINE_LENGTH - 2] = '.';
++		buf[LINE_LENGTH - 3] = '.';
++	}
+ 	sclp_print(buf);
+ 	va_end(va);
+ }
+diff --git a/zipl/boot/libc.h b/zipl/boot/libc.h
+index 44097fa..68ecd00 100644
+--- a/zipl/boot/libc.h
++++ b/zipl/boot/libc.h
+@@ -40,6 +40,7 @@
+ #define ENOTTY		25	/* Not a typewriter */
+ 
+ #define MIB	(1024ULL * 1024)
++#define LINE_LENGTH 80 /* max line length printed by printf */
+ 
+ typedef unsigned long long uint64_t;
+ typedef unsigned int uint32_t;
+@@ -47,13 +48,12 @@ typedef unsigned short uint16_t;
+ typedef unsigned char uint8_t;
+ 
+ void printf(const char *, ...);
+-void sprintf(char *, const char *, ...);
++void snprintf(char *buf, unsigned long size, const char *fmt, ...);
+ void *memcpy(void *, const void *, unsigned long);
+ void *memmove(void *, const void *, unsigned long);
+ void *memset(void *, int c, unsigned long);
+ char *strcat(char *, const char *);
+ int strncmp(const char *, const char *, unsigned long);
+-unsigned long strtoul(const char *, char **, int);
+ unsigned long ebcstrtoul(char *, char **, int);
+ int strlen(const char *);
+ char *strcpy(char *, const char *);
+diff --git a/zipl/boot/menu.c b/zipl/boot/menu.c
+index 3f68620..35ac4de 100644
+--- a/zipl/boot/menu.c
++++ b/zipl/boot/menu.c
+@@ -186,7 +186,7 @@ boot:
+ 			(void *)&__stage2_params + TEXT_OFFSET));
+ 
+ 	/* append 'BOOT_IMAGE=<num>' to parmline */
+-	sprintf(endstring, " BOOT_IMAGE=%u", value);
++	snprintf(endstring, sizeof(endstring), " BOOT_IMAGE=%u", value);
+ 	if ((strlen(cmd_line_extra) + strlen(endstring)) < COMMAND_LINE_SIZE)
+ 		strcat(cmd_line_extra, endstring);
+ 
+diff --git a/zipl/boot/menu.h b/zipl/boot/menu.h
+index 1b103a8..ee0f2c5 100644
+--- a/zipl/boot/menu.h
++++ b/zipl/boot/menu.h
+@@ -20,7 +20,6 @@
+ /* max command line length */
+ #define COMMAND_LINE_SIZE	        896
+ #define BOOT_MENU_ENTRIES		63
+-#define LINE_LENGTH                     80
+ #define PARAM_SIZE                      8
+ #define TEXT_OFFSET                     4
+ 
+diff --git a/zipl/boot/tape2dump.c b/zipl/boot/tape2dump.c
+index 1da3ce1..800b943 100644
+--- a/zipl/boot/tape2dump.c
++++ b/zipl/boot/tape2dump.c
+@@ -186,7 +186,7 @@ static void progress_print_disp(unsigned long addr)
+ 
+ 	if (addr % (1024 * 1024 * 16) != 0)
+ 		return;
+-	sprintf(msg, "%08u", addr >> 20);
++	snprintf(msg, sizeof(msg), "%08u", addr >> 20);
+ 	ccw_load_display(msg);
+ }
+ 
+-- 
+2.21.3
 
