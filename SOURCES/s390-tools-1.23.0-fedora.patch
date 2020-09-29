@@ -1,7 +1,7 @@
 From 9b225fac81186176075f673dfe5cf8e373b2068a Mon Sep 17 00:00:00 2001
 From: Dan Horak <dan@danny.cz>
 Date: Sun, 20 Jul 2008 09:24:05 +0200
-Subject: [PATCH 001/116] s390-tools-1.5.3-zipl-zfcpdump-2
+Subject: [PATCH 001/120] s390-tools-1.5.3-zipl-zfcpdump-2
 
 ---
  common.mak | 4 ++--
@@ -23,13 +23,13 @@ index 44adc6e..4373da5 100644
  export ZFCPDUMP_DIR ZFCPDUMP_IMAGE ZFCPDUMP_RD
  
 -- 
-2.21.0
+2.21.1
 
 
 From a3d9221076f9eb7cc8434baac71327f786351c63 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 23 Apr 2009 11:46:01 +0200
-Subject: [PATCH 002/116] s390-tools-1.8.1-fdasd-su
+Subject: [PATCH 002/120] s390-tools-1.8.1-fdasd-su
 
 ---
  fdasd/fdasd.c | 10 ++++++----
@@ -57,13 +57,13 @@ index ba22475..f2ac417 100644
  
  		if (anc->verbose) printf("disk layout check   : ok\n");
 -- 
-2.21.0
+2.21.1
 
 
 From d13c754f68ea838a47b8125006b9b493cfbbb7f4 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 21 Aug 2013 12:13:30 +0200
-Subject: [PATCH 003/116] dbginfo.sh: Avoiding exclusion list for pipes in
+Subject: [PATCH 003/120] dbginfo.sh: Avoiding exclusion list for pipes in
  sysfs
 
 Description:  dbginfo.sh: Avoiding exclusion list for pipes in sysfs
@@ -128,13 +128,13 @@ index 6d07132..0ada40b 100755
  	touch "${WORKDIR_BASE}${SCRIPTNAME}".lock
      fi
 -- 
-2.21.0
+2.21.1
 
 
 From 7d540e7f40c731092ac655d1d38af7d69ceee706 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 21 Aug 2013 12:13:58 +0200
-Subject: [PATCH 004/116] zipl: Fix zipl "--force" option for DASD multi-volume
+Subject: [PATCH 004/120] zipl: Fix zipl "--force" option for DASD multi-volume
  dump
 
 Description:  zipl: Fix zipl "--force" option for DASD multi-volume dump
@@ -179,13 +179,13 @@ index f1cec78..529d6b3 100644
  .Lmem_upper_limit:
  	.long 0xffffffff,0xffffffff           # can be used for memsize=xxx
 -- 
-2.21.0
+2.21.1
 
 
 From 21caf0d0dc05c5e950f369f72027a203a7d3e772 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Tue, 5 Nov 2013 12:23:18 +0100
-Subject: [PATCH 005/116] zipl: Use "possible_cpus" kernel parameter
+Subject: [PATCH 005/120] zipl: Use "possible_cpus" kernel parameter
 
 Description:  zipl: Use "possible_cpus" kernel parameter
 Symptom:      The zfcpdump system might run out-of memory.
@@ -219,13 +219,13 @@ index cc2ed16..68dffe1 100644
  	return result;
  }
 -- 
-2.21.0
+2.21.1
 
 
 From d3792e20601152ac2deea8d592b9fc176590ec5f Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Tue, 19 Nov 2013 18:02:03 +0100
-Subject: [PATCH 006/116] dbginfo.sh: enhancements for script execution and man
+Subject: [PATCH 006/120] dbginfo.sh: enhancements for script execution and man
  page
 
 Description:  dbginfo.sh: enhancements for script execution and man page
@@ -781,13 +781,13 @@ index cdef849..c0975cc 100644
  Run the script with root authority.
  .br
 -- 
-2.21.0
+2.21.1
 
 
 From 31cd858e82efd289c4ea8ea4801346746aefcd2c Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Tue, 19 Nov 2013 18:02:35 +0100
-Subject: [PATCH 007/116] dbginfo.sh: avoid double data collection
+Subject: [PATCH 007/120] dbginfo.sh: avoid double data collection
 
 Description:  dbginfo.sh: avoid double data collection
 Symptom:      Execution of dbginfo.sh fails with 'no space left on device'
@@ -829,13 +829,13 @@ index 9b64076..e83774b 100755
  
  ########################################
 -- 
-2.21.0
+2.21.1
 
 
 From 4009f4a16c96f7fee65d77de112ef61109fdc0bb Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 15 Jan 2014 15:08:29 +0100
-Subject: [PATCH 008/116] zipl: fix segmentation fault in automenu array
+Subject: [PATCH 008/120] zipl: fix segmentation fault in automenu array
 
 Description:  zipl: fix segmentation fault in automenu array
 Symptom:      Building an automenu with a large number of entries may
@@ -872,13 +872,13 @@ index 597b01c..c357418 100644
  	new_scan = misc_malloc(size);
  	if (!new_scan)
 -- 
-2.21.0
+2.21.1
 
 
 From 5eca8bced9faf6a15bdb7a0c43b53b6817a53473 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 29 Jan 2014 10:37:03 +0100
-Subject: [PATCH 009/116] zipl: Fix zfcpdump "struct job_ipl_data"
+Subject: [PATCH 009/120] zipl: Fix zfcpdump "struct job_ipl_data"
  initialization
 
 Description:  zipl: Fix zfcpdump "struct job_ipl_data" initialization
@@ -915,13 +915,13 @@ index 68dffe1..d573eda 100644
  	ipl.image_addr = dump_fs->image_addr;
  	ipl.ramdisk = dump_fs->ramdisk;
 -- 
-2.21.0
+2.21.1
 
 
 From 89e147e16348335cdfe6438e43171e7848e94dce Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 3 Feb 2014 09:55:38 +0100
-Subject: [PATCH 010/116] znetconf,lsqeth: Allow for 16-char network interface
+Subject: [PATCH 010/120] znetconf,lsqeth: Allow for 16-char network interface
  name
 
 Description:  znetconf,lsqeth: Allow for 16-char network interface names
@@ -987,13 +987,13 @@ index 73bbe32..87c881b 100755
  	then
  		printf "$LIST_FORMAT_STRING" "Device IDs" "Type" \
 -- 
-2.21.0
+2.21.1
 
 
 From 78560f75fa2ce043ff63647cc1618f69251dbbf7 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 10 Feb 2014 10:20:51 +0100
-Subject: [PATCH 011/116] znetconf: Allow for 16-char network interface names
+Subject: [PATCH 011/120] znetconf: Allow for 16-char network interface names
 
 Description:  znetconf: Allow for 16-char network interface names
 Symptom:      In the output of `znetconf -r/R` interface name is truncated.
@@ -1030,13 +1030,13 @@ index 87c881b..09f0904 100755
  	return 0
  }
 -- 
-2.21.0
+2.21.1
 
 
 From 883724cff09a02a19268a47102816e161a4b01af Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 10 Feb 2014 10:21:23 +0100
-Subject: [PATCH 012/116] qetharp: Allow for 16-char network interface names
+Subject: [PATCH 012/120] qetharp: Allow for 16-char network interface names
 
 Description:  qetharp: Allow for 16-char network interface names
 Symptom:      In the output of `qetharp -p` interface name is truncated.
@@ -1090,13 +1090,13 @@ index 58debdc..5eccda3 100644
  			(flags==OSA_TR_FLAGS)? "tr":"n/a",
  			opin->dev_name);
 -- 
-2.21.0
+2.21.1
 
 
 From e7c5ab26f13a84df52c6cd772eb80d1d44c7db49 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 23 Jul 2014 14:45:08 +0200
-Subject: [PATCH 013/116] qetharp: limit interface name argument to 15
+Subject: [PATCH 013/120] qetharp: limit interface name argument to 15
  characters
 
 Description:  qetharp: limit interface name argument to 15 characters
@@ -1138,13 +1138,13 @@ index 5eccda3..c7126cf 100644
  		return -1;
  	}
 -- 
-2.21.0
+2.21.1
 
 
 From 2e0a9e2e947035334264de9ada288ae3daad4779 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 23 Jul 2014 14:45:46 +0200
-Subject: [PATCH 014/116] dbginfo.sh: Add collection of journalctl
+Subject: [PATCH 014/120] dbginfo.sh: Add collection of journalctl
 
 Description:  dbginfo.sh: Add collection of journalctl
 Symptom:      * Incomplete data collection. Specifically, the journalctl is
@@ -1685,13 +1685,13 @@ index e83774b..b290202 100755
  pr_log_stdout ""
  
 -- 
-2.21.0
+2.21.1
 
 
 From faee7005cdb796752c7e98855f237c2dd815b8e3 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 23 Jul 2014 14:47:06 +0200
-Subject: [PATCH 015/116] zdsfs: backport of prerequisite util_list cleanup
+Subject: [PATCH 015/120] zdsfs: backport of prerequisite util_list cleanup
 
 Summary:     zdsfs: backport of prerequisite util_list cleanup
 Description: The zdsfs implementation uses the s390-tools common code list
@@ -2410,13 +2410,13 @@ index e068a02..d0060be 100644
  	l.dump.size = MAX(l.dump.size, dfo_chunk->end + 1);
  }
 -- 
-2.21.0
+2.21.1
 
 
 From 4153f8fe9846e32e92e2d1a23b64c81835d4c60c Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 23 Jul 2014 14:59:04 +0200
-Subject: [PATCH 016/116] zdsfs: add new tool to access z/OS data sets
+Subject: [PATCH 016/120] zdsfs: add new tool to access z/OS data sets
 
 Summary:     zdsfs: add new tool to access z/OS data sets
 Description: This feature introduces the new tool zdsfs, which is a FUSE file
@@ -10238,13 +10238,13 @@ index 0000000..0fe921a
 +	return rc;
 +}
 -- 
-2.21.0
+2.21.1
 
 
 From 3695fd9337d142046c0dd03793ac25c84b6a5b15 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 23 Jul 2014 14:59:54 +0200
-Subject: [PATCH 017/116] qethqoat: OSA-Express5S Support
+Subject: [PATCH 017/120] qethqoat: OSA-Express5S Support
 
 Summary:     qethqoat: OSA-Express5S Support
 Description: Add support for OSA-Express5s cards.
@@ -10280,13 +10280,13 @@ index 221c474..8e9ee8b 100644
  #define OAT_PORT_SPEED_UNKNOWN      0x00
  #define OAT_PORT_SPEED_10mbs_half   0x01
 -- 
-2.21.0
+2.21.1
 
 
 From 483b24d1ee7e4231f0e92b4d8a5b276dc41ec3df Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 23 Jul 2014 15:00:32 +0200
-Subject: [PATCH 018/116] lszcrypt: Support EP11 crypto adapters
+Subject: [PATCH 018/120] lszcrypt: Support EP11 crypto adapters
 
 Summary:    lszcrypt: Support EP11 crypto adapters
 Description: This feature extends the lszcrypt command by a new capability
@@ -10347,13 +10347,13 @@ index e8ca6ce..3b9c122 100644
 -Felix Beck <felix.beck@de.ibm.com>.
 -.fi
 -- 
-2.21.0
+2.21.1
 
 
 From 259ad6e825da6a18ef7c1a7ba1117c3a39d09736 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 23 Jul 2014 15:01:04 +0200
-Subject: [PATCH 019/116] znetconf: Handle removal of offline'd ccwgroup
+Subject: [PATCH 019/120] znetconf: Handle removal of offline'd ccwgroup
  devices
 
 Description:  znetconf: Handle removal of offline'd ccwgroup devices
@@ -10420,13 +10420,13 @@ index 09f0904..383236d 100755
  		print_error "$ONLINE_FILE does not exist."
  		return 2
 -- 
-2.21.0
+2.21.1
 
 
 From 8f8926ff0e84f024788eed10eca42391dc0f0936 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 23 Jul 2014 15:01:43 +0200
-Subject: [PATCH 020/116] lsreipl: Show "fcp" instead of "fcp_dump" for fcp
+Subject: [PATCH 020/120] lsreipl: Show "fcp" instead of "fcp_dump" for fcp
  re-IPL target
 
 Description:  lsreipl: Show "fcp" instead of "fcp_dump" for fcp re-IPL target
@@ -10463,13 +10463,13 @@ index 4daac82..39fc892 100644
  		print_fcp(l.ipl_set, 1);
  	else if (strcmp(reipl_type_str, "ccw") == 0)
 -- 
-2.21.0
+2.21.1
 
 
 From 401ff485af52aea17a41879573963d3bfcd7cd5a Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 23 Jul 2014 15:04:28 +0200
-Subject: [PATCH 021/116] iucvterm: provide ttyrun/iucvtty system instance
+Subject: [PATCH 021/120] iucvterm: provide ttyrun/iucvtty system instance
  units
 
 Description:  iucvterm: provide ttyrun/iucvtty system instance units
@@ -10651,13 +10651,13 @@ index 0000000..8a979b0
 +[Install]
 +WantedBy=getty.target
 -- 
-2.21.0
+2.21.1
 
 
 From c7c67510fff9a980131e038180075f74ceb6a42a Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 23 Jul 2014 15:05:07 +0200
-Subject: [PATCH 022/116] lsqeth: put grep regex in quotes
+Subject: [PATCH 022/120] lsqeth: put grep regex in quotes
 
 Description:  lsqeth: put grep regex in quotes
 Symptom:      `lsqeth` output depends on the presence of '?' file
@@ -10687,13 +10687,13 @@ index bcd6277..7845c68 100755
  
  device_list_temp="`ls $interface_dir`"
 -- 
-2.21.0
+2.21.1
 
 
 From d49bebf2f51c4cf10330ff08ace1d08ea235ed3b Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 23 Jul 2014 15:05:58 +0200
-Subject: [PATCH 023/116] zipl: Fix virtblk device detection
+Subject: [PATCH 023/120] zipl: Fix virtblk device detection
 
 Description:  zipl: Fix virtblk device detection
 Symptom:      SCSI backed virtblk devices are recognized as FBA
@@ -10725,13 +10725,13 @@ index 804300f..a8db97f 100644
  		data->type = disk_type_scsi;
  		data->partnum = stats->st_rdev & SCSI_PARTN_MASK;
 -- 
-2.21.0
+2.21.1
 
 
 From 4f1b5f1d87d36f4418629835f81d20b6fc85a315 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 24 Jul 2014 09:53:14 +0200
-Subject: [PATCH 024/116] qethqoat: buffer overflow
+Subject: [PATCH 024/120] qethqoat: buffer overflow
 
 Description:  qethqoat: buffer overflow
 Symptom:      If too long string is passed as the interface name to the
@@ -10776,13 +10776,13 @@ index 6185da9..3029441 100644
  	ifr.ifr_ifru.ifru_data = (void *)&oat_data;
  
 -- 
-2.21.0
+2.21.1
 
 
 From 2fe663dc725cc225638b165a6bbfcf94805f9d60 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Fri, 3 Oct 2014 10:39:00 +0200
-Subject: [PATCH 025/116] dbginfo.sh: Add option to specify directory for data
+Subject: [PATCH 025/120] dbginfo.sh: Add option to specify directory for data
  collection
 
 Description:  dbginfo.sh: Add option to specify directory for data collection
@@ -11142,13 +11142,13 @@ index c0975cc..bd2b09b 100644
  Run the script with root authority.
  .br
 -- 
-2.21.0
+2.21.1
 
 
 From 71073da18298010780834af7d964b507e42db87a Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Fri, 3 Oct 2014 10:39:30 +0200
-Subject: [PATCH 026/116] dbginfo.sh: Improve data collection for systemd and
+Subject: [PATCH 026/120] dbginfo.sh: Improve data collection for systemd and
  lsdasd
 
 Description:  dbginfo.sh: Improve data collection for systemd and lsdasd
@@ -11195,13 +11195,13 @@ index 64fa622..4cb9f3f 100755
  
  ########################################
 -- 
-2.21.0
+2.21.1
 
 
 From f2544e24b74251617f0c3f4200af7e7303612adb Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 4 Dec 2014 10:47:49 +0100
-Subject: [PATCH 027/116] cpuplugd: allow more than 64 CPUs
+Subject: [PATCH 027/120] cpuplugd: allow more than 64 CPUs
 
 Description:  cpuplugd: allow more than 64 CPUs
 Symptom:      If more than 64 CPUs are present, they will be mostly ignored,
@@ -11319,13 +11319,13 @@ index a786607..243ca4d 100644
  #define PIDFILE		"/var/run/cpuplugd.pid"
  #define LOCKFILE	"/var/lock/cpuplugd.lock"
 -- 
-2.21.0
+2.21.1
 
 
 From 85efd4983d15bb71cbd5f5729792c3ee0a5ba0d3 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 10:34:38 +0200
-Subject: [PATCH 028/116] hyptop: Exploit diag 0c data
+Subject: [PATCH 028/120] hyptop: Exploit diag 0c data
 
 Summary:     hyptop: Exploit diag 0c data
 Description: The hyptop tool now reads the binary debugfs file
@@ -12356,13 +12356,13 @@ index 79eb092..686f152 100644
  }
  
 -- 
-2.21.0
+2.21.1
 
 
 From 723c3a67338212cdb8288a06b993d664785bce0c Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 10:35:22 +0200
-Subject: [PATCH 029/116] hyptop: Support for SMT
+Subject: [PATCH 029/120] hyptop: Support for SMT
 
 Summary:     hyptop: Support for SMT (SMT base support)
 Description: Add the following new fields to hyptop:
@@ -12912,13 +12912,13 @@ index bd0d511..7a32556 100644
  }
  
 -- 
-2.21.0
+2.21.1
 
 
 From ff0235be30e3d417b68ebd43cd911feced035817 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 10:42:24 +0200
-Subject: [PATCH 030/116] zipl: Re-write boot loaders in C
+Subject: [PATCH 030/120] zipl: Re-write boot loaders in C
 
 Summary:     zipl: Re-write boot loaders in C
 Description: Convert the zipl bootloader and dumper from assembler to
@@ -28346,13 +28346,13 @@ index 8caf0bc..c38a0fc 100644
  ($phy_type, $phy_blocksize, $phy_geometry, $phy_bootsectors, $phy_partstart) =
  	get_device_characteristics($phy_major, $phy_minor);
 -- 
-2.21.0
+2.21.1
 
 
 From 8b36462b03f24625b5f8647d5b9593440fa8cc55 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 10:53:47 +0200
-Subject: [PATCH 031/116] zipl: Add MT dump support for zipl dump tools
+Subject: [PATCH 031/120] zipl: Add MT dump support for zipl dump tools
 
 Summary:     zipl: Add MT dump support for zipl dump tools
 Description: Store register context of threads in case dumped system had
@@ -28500,13 +28500,13 @@ index 27771fb..d58db1d 100644
  	dt_dump_mem();
  	printf("Dump successful");
 -- 
-2.21.0
+2.21.1
 
 
 From b4247e7ae0df2223a27d002f8c584eb322a19504 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 10:54:10 +0200
-Subject: [PATCH 032/116] zipl: Add vector register support
+Subject: [PATCH 032/120] zipl: Add vector register support
 
 Summary:     zipl: Add vector register support
 Description: Save vector registers to "vector_save_area_addr" address
@@ -29143,13 +29143,13 @@ index d58db1d..f1bdd6a 100644
  	/* Restore absolute zero lowcore */
  	memcpy((void *) 0x1000, (void *) page, PAGE_SIZE);
 -- 
-2.21.0
+2.21.1
 
 
 From 7483cba930476e02be4be397630c4d78ca629a42 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 10:54:45 +0200
-Subject: [PATCH 033/116] lszcrypt: Add support for CEX5S crypto adapters
+Subject: [PATCH 033/120] lszcrypt: Add support for CEX5S crypto adapters
 
 Summary:     lszcrypt: Add support for CEX5S crypto adapters.
 Description: CEX5S crypto adapters are now detected and presented by lszcrypt.
@@ -29171,13 +29171,13 @@ index 99664bb..5e3a5b6 100755
  			if (( FUNC_VAL&$MASK_RSA4K )) ; then
  				CAPS+="$CAP_RSA4K"
 -- 
-2.21.0
+2.21.1
 
 
 From 63fa885df005e83c76f0c52ebf75c10397dd7b58 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 10:57:02 +0200
-Subject: [PATCH 034/116] s390/perf: add support for the CPU-measurement
+Subject: [PATCH 034/120] s390/perf: add support for the CPU-measurement
  sampling Facility
 
 Summary:     s390/perf: add support for the CPU-measurement sampling Facility
@@ -31470,13 +31470,13 @@ index 0000000..c3a47e3
 +.SH "SEE ALSO"
 +.BR chcpumf (8)
 -- 
-2.21.0
+2.21.1
 
 
 From b5452fdfaafadefc67b3179991ecad646ca03e94 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 10:57:45 +0200
-Subject: [PATCH 035/116] lsqeth: Add support for switch port attributes
+Subject: [PATCH 035/120] lsqeth: Add support for switch port attributes
 
 Summary:     lsqeth: Add support for switch port attributes
 Description: Include attribute 'switch_attrs' in lsqeth output
@@ -31508,13 +31508,13 @@ index 7845c68..e7c3f4a 100755
  				    fi
  				    count=$((count-1))
 -- 
-2.21.0
+2.21.1
 
 
 From 3ccd8f5be46c8ce179be4d86dd4b297ed779b74a Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 10:58:18 +0200
-Subject: [PATCH 036/116] fdasd: Add new partition type for IBM GPFS
+Subject: [PATCH 036/120] fdasd: Add new partition type for IBM GPFS
 
 Summary:     fdasd: Add new partition type for IBM GPFS
 Description: Introduce a new partition type to the fdasd tool to
@@ -31626,13 +31626,13 @@ index 572f6a6..f350ae1 100644
  static struct option fdasd_long_options[] = {
  	{ "version",     no_argument,       NULL, 'v'},
 -- 
-2.21.0
+2.21.1
 
 
 From 40718d32621be25f36da0eb2dfe9250b0d0aa1f7 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 11:04:27 +0200
-Subject: [PATCH 037/116] hmcdrvfs: SE/HMC file access
+Subject: [PATCH 037/120] hmcdrvfs: SE/HMC file access
 
 Summary:     hmcdrvfs: SE/HMC file access
 Description: Use the hmcdrvfs command to provide (read-only) access to
@@ -33970,13 +33970,13 @@ index 0000000..3d89a99
 +.B ls(1), chown(1), chgrp(1), chmod(1)
 +and Linux on System z: Device Drivers, Features and Commands
 -- 
-2.21.0
+2.21.1
 
 
 From 01be3ccd5975a7cb0344a8f6aadbd0efefedb84b Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 11:05:10 +0200
-Subject: [PATCH 038/116] dasdstat: avoid inconsistent data due to multiple
+Subject: [PATCH 038/120] dasdstat: avoid inconsistent data due to multiple
  reads/seeks
 
 Description:  dasdstat: avoid inconsistent data due to multiple reads/seeks
@@ -34010,13 +34010,13 @@ index 91b44f6..91c5085 100755
  	if [[ -n $total_requests ]] || [[ "$token" == "disabled" ]]
  	then
 -- 
-2.21.0
+2.21.1
 
 
 From 976bdce890474c2a930bec75842270fb4adc89b6 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 11:05:42 +0200
-Subject: [PATCH 039/116] qethqoat and qetharp: return codes fixed
+Subject: [PATCH 039/120] qethqoat and qetharp: return codes fixed
 
 Description:  qethqoat and qetharp: return codes fixed
 Symptom:      The qethqoat and qetharp tools did not return proper return
@@ -34397,13 +34397,13 @@ index 3029441..2c480a3 100644
  		parse_data((char *)(unsigned long)oat_data.ptr,
  			oat_data.response_len);
 -- 
-2.21.0
+2.21.1
 
 
 From 7141a5b39b1e0a61993248da7f77a039089e7c4a Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 11:06:14 +0200
-Subject: [PATCH 040/116] chreipl: virtio_ccw based disks cannot be used
+Subject: [PATCH 040/120] chreipl: virtio_ccw based disks cannot be used
 
 Description:  chreipl: virtio_ccw based disks cannot be used
 Symptom:      The chreipl tool cannot be used to configure a re-ipl device
@@ -34434,13 +34434,13 @@ index 35495db..edfe3a8 100644
  	if (access(path, R_OK) == 0)
  		return 1;
 -- 
-2.21.0
+2.21.1
 
 
 From 2cf9f11f6253d95c88126b30dd2301011fdcb423 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 11:06:53 +0200
-Subject: [PATCH 041/116] dbginfo.sh: Extend data collection for libvirt and
+Subject: [PATCH 041/120] dbginfo.sh: Extend data collection for libvirt and
  multipath
 
 Description:  dbginfo.sh: Extend data collection for libvirt and multipath
@@ -34777,13 +34777,13 @@ index bd2b09b..7c312b3 100644
  Run the script with root authority.
  .br
 -- 
-2.21.0
+2.21.1
 
 
 From ebfb2edeec1e145fd09e0ed1ec4236fdc577dc7d Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 11:07:33 +0200
-Subject: [PATCH 042/116] dbginfo.sh: Query virtual network settings for VM
+Subject: [PATCH 042/120] dbginfo.sh: Query virtual network settings for VM
  guests
 
 Description: dbginfo.sh: Query virtual network settings for VM guests
@@ -34813,13 +34813,13 @@ index ed49d4e..96c4df3 100755
    :q xstore\
    :q xstore user system\
 -- 
-2.21.0
+2.21.1
 
 
 From c24204aa3431d22a10c8c560fefb91756bb4a4a8 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 25 Jun 2015 11:07:58 +0200
-Subject: [PATCH 043/116] ziomon/ziorep: fix wrong assumption of 0.0.xxxx
+Subject: [PATCH 043/120] ziomon/ziorep: fix wrong assumption of 0.0.xxxx
  busids
 
 Description:  ziomon/ziorep: fix wrong assumption of 0.0.xxxx busids
@@ -35093,13 +35093,13 @@ index ea59987..bb1af4b 100644
  #endif
  
 -- 
-2.21.0
+2.21.1
 
 
 From b8d38a988289a69e57cf0f3783614f568720ac43 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Tue, 28 Jul 2015 10:26:43 +0200
-Subject: [PATCH 044/116] dumpconf: Fix DELAY_MINUTES feature on systemd
+Subject: [PATCH 044/120] dumpconf: Fix DELAY_MINUTES feature on systemd
  installations
 
 Description:  dumpconf: Fix DELAY_MINUTES feature on systemd installations
@@ -35143,13 +35143,13 @@ index b6fcd02..07246aa 100755
  
  # chkconfig: 0123456 01 99
 -- 
-2.21.0
+2.21.1
 
 
 From 1cb5a95436b365ae80798dc8a3b8c98e173152b0 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Tue, 28 Jul 2015 15:08:43 +0200
-Subject: [PATCH 045/116] zipl/zfcpdump: Re-add file system based dump
+Subject: [PATCH 045/120] zipl/zfcpdump: Re-add file system based dump
 
 Description:  zipl/zfcpdump: Re-add file system based dump
 Symptom:      The zipl -D option is no longer working.
@@ -36772,13 +36772,13 @@ index c38a0fc..5538c15 100644
  ($phy_type, $phy_blocksize, $phy_geometry, $phy_bootsectors, $phy_partstart) =
  	get_device_characteristics($phy_major, $phy_minor);
 -- 
-2.21.0
+2.21.1
 
 
 From 69f74c691f541881569625c3777dc13603deb430 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 19 Aug 2015 16:29:31 +0200
-Subject: [PATCH 046/116] zipl: Fix IPL from logical volumes
+Subject: [PATCH 046/120] zipl: Fix IPL from logical volumes
 
 Description:  zipl: Fix IPL from logical volumes
 Symptom:      IPL fails after running zipl on a system where /boot is
@@ -36866,13 +36866,13 @@ index 5538c15..c1f0924 100644
  }
  
 -- 
-2.21.0
+2.21.1
 
 
 From 8c904e40031eb9648b1d32e75ca89b7771e73974 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 31 Aug 2015 12:37:51 +0200
-Subject: [PATCH 047/116] lszfcp: display of incorrect device types
+Subject: [PATCH 047/120] lszfcp: display of incorrect device types
 
 Description:  lszfcp: display of incorrect device types
 Symptom:      lszfcp displays non-zfcp-host devices
@@ -36927,13 +36927,13 @@ index a872d05..684386c 100755
  
  	if [ -z "$SCSI_DEVICE_LIST" ]; then
 -- 
-2.21.0
+2.21.1
 
 
 From 8b55d2a585131bdd162787787d3b46b96d2a438c Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Tue, 8 Sep 2015 12:16:44 +0200
-Subject: [PATCH 048/116] lsluns: do not scan FCP devices no longer online or
+Subject: [PATCH 048/120] lsluns: do not scan FCP devices no longer online or
  in bad state
 
 Description:  lsluns: do not scan FCP devices no longer online or in bad state
@@ -37016,13 +37016,13 @@ index 8cd236c..c3d3467 100755
          foreach my $p (@{$res_hash{$a}}) {
              next if (! -e $drv_dir."/$a/$p");
 -- 
-2.21.0
+2.21.1
 
 
 From 92d066bb40f6b82c77b2475e250e8a6f430ee5b9 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 5 May 2016 15:10:51 +0200
-Subject: [PATCH 049/116] cmsfs-fuse: Fix time stamp handling for data sets
+Subject: [PATCH 049/120] cmsfs-fuse: Fix time stamp handling for data sets
 
 Description:  cmsfs-fuse: Fix time stamp handling for data sets
 Symptom:      Timestamps of files created on Linux are an hour ahead of z/VM
@@ -37090,13 +37090,13 @@ index fb86fd4..a451e3d 100644
  	if (century == FST_FLAG_CENTURY)
  		tm.tm_year += 100;
 -- 
-2.21.0
+2.21.1
 
 
 From 0d8af1a2aee910aee565d0d48d1d87c6d0145ba8 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 5 May 2016 15:11:35 +0200
-Subject: [PATCH 050/116] znetconf: cannot handle that no device is there
+Subject: [PATCH 050/120] znetconf: cannot handle that no device is there
 
 Description:  znetconf: cannot handle that no device is there
 Symptom:      znetconf -c shows an error message
@@ -37166,13 +37166,13 @@ index deb9cbd..9fd0e90 100644
  internal znetconf bug
  .SH AUTHOR
 -- 
-2.21.0
+2.21.1
 
 
 From 9dc1b07b9116afed5755c51e5e32b4c8f7f83267 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 5 May 2016 15:13:45 +0200
-Subject: [PATCH 051/116] dbginfo.sh: Extend data collection for Open vSwitch
+Subject: [PATCH 051/120] dbginfo.sh: Extend data collection for Open vSwitch
 
 Description:  dbginfo.sh: Extend data collection for Open vSwitch.
 Symptom:      dbginfo.sh does not collect data for Open vSwitch and some
@@ -37287,13 +37287,13 @@ index 96c4df3..6d2129b 100755
  
  create_package
 -- 
-2.21.0
+2.21.1
 
 
 From 2f320c0c02801ffe337fec6602d90568eb4dddf2 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 5 May 2016 15:14:24 +0200
-Subject: [PATCH 052/116] dbginfo.sh: Grant access of collected data only to
+Subject: [PATCH 052/120] dbginfo.sh: Grant access of collected data only to
  root user
 
 Description: dbginfo.sh: Grant access of collected data only to root user.
@@ -37336,13 +37336,13 @@ index 6d2129b..129bce7 100755
  
  
 -- 
-2.21.0
+2.21.1
 
 
 From be7b51b054aff8a2e26c6ffdd14bbfc81911dbb1 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 5 May 2016 15:14:50 +0200
-Subject: [PATCH 053/116] dbginfo.sh: Replace plain text passwords to asterisks
+Subject: [PATCH 053/120] dbginfo.sh: Replace plain text passwords to asterisks
 
 Description: dbginfo.sh: Replace plain text passwords to asterisks.
 Symptom:     dbginfo.sh collects data for libvirt. The files in the directory
@@ -37389,13 +37389,13 @@ index 129bce7..b9e3dad 100755
  }
  
 -- 
-2.21.0
+2.21.1
 
 
 From 39558f51983beb8a5e817bfe207048956c9c2b08 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 5 May 2016 15:15:12 +0200
-Subject: [PATCH 054/116] dbginfo.sh: Add collection of domain xml files
+Subject: [PATCH 054/120] dbginfo.sh: Add collection of domain xml files
 
 Description:  dbginfo.sh: Add collection of domain xml files.
 Symptom:      dbginfo.sh does not collect domain xml files for transient and
@@ -37596,13 +37596,13 @@ index 7c312b3..3db5a43 100644
  Finalizing: Creating archive with collected data
  .PP
 -- 
-2.21.0
+2.21.1
 
 
 From 4395a521191081258de97c37422d4747d279adc1 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 5 May 2016 15:15:43 +0200
-Subject: [PATCH 055/116] chmem: fix memory block number calculation with
+Subject: [PATCH 055/120] chmem: fix memory block number calculation with
  memory holes
 
 Description:  chmem: fix memory block number calculation with memory holes
@@ -37664,13 +37664,13 @@ index 1075c9d..26e029d 100755
  chmem_read_devices();
  chmem_check();
 -- 
-2.21.0
+2.21.1
 
 
 From b40990837bee0b974a90067846d49f272720d722 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 5 May 2016 15:16:16 +0200
-Subject: [PATCH 056/116] libu2s: Fix busid parsing
+Subject: [PATCH 056/120] libu2s: Fix busid parsing
 
 Description:  libu2s: Fix busid parsing
 Symptom:      dasdview displays a wrong busid and shows the error message
@@ -37705,13 +37705,13 @@ index 40e7716..4618927 100644
  		if ((maja == majb) && (mina == minb)) {
  			strncpy(busid, bus, BUSIDSIZE + 1);
 -- 
-2.21.0
+2.21.1
 
 
 From 5de64cf85340ea2b4c4ad9502e3ea4ea2d3d8dd5 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 5 May 2016 15:16:45 +0200
-Subject: [PATCH 057/116] dbginfo.sh: Extend data collection for network
+Subject: [PATCH 057/120] dbginfo.sh: Extend data collection for network
 
 Description:  dbginfo.sh: Extend data collection for network
 Symptom:      This update covers various symptoms on dbginfo.sh
@@ -37902,13 +37902,13 @@ index d838a63..fdbc601 100755
  
      directory_name=$(dirname "${file_name}" 2>/dev/null)
 -- 
-2.21.0
+2.21.1
 
 
 From 489a971551e42cfdbf594a5b35ff6188bbf3a1ce Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 30 Jun 2016 12:27:41 +0200
-Subject: [PATCH 058/116] zipl/boot: fix failed start subchannel in FBA loader
+Subject: [PATCH 058/120] zipl/boot: fix failed start subchannel in FBA loader
 
 Description:  zipl/boot: fix failed start subchannel in FBA loader
 Symptom:      IPL of a FBA device fails with:
@@ -37941,13 +37941,13 @@ index a280455..973d1a5 100644
  		blockptr->blockct -= MAX_BLOCKCT;
  	} else {
 -- 
-2.21.0
+2.21.1
 
 
 From 2a8427a6caf2ce49c1179d106cebe8160abdb8b5 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 21 Jul 2016 11:17:41 +0200
-Subject: [PATCH 059/116] chreipl/virtio: fix chreipl node for virtio-blk disks
+Subject: [PATCH 059/120] chreipl/virtio: fix chreipl node for virtio-blk disks
 
 Description:  chreipl/virtio: fix chreipl node for virtio-blk disks
 Symptom:      chreipl node <mount point> for a virtio-blk disk fails:
@@ -37994,13 +37994,13 @@ index edfe3a8..b4d13c5 100644
  }
  
 -- 
-2.21.0
+2.21.1
 
 
 From 847bf727c3aa8386441c08c8d4890cf76d19af9b Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 7 Sep 2016 21:36:58 +0200
-Subject: [PATCH 060/116] zipl: Fix installation on multipath target with
+Subject: [PATCH 060/120] zipl: Fix installation on multipath target with
  failed paths
 
 Description:  zipl: Fix installation on multipath target with failed paths
@@ -38134,13 +38134,13 @@ index c1f0924..5e352ab 100644
  			splice(@argv, 0, 1 + $num_path_args);
  		}
 -- 
-2.21.0
+2.21.1
 
 
 From 45017f0c8c285a5d61adcfbabd6ff87decbe0fab Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 6 Mar 2017 14:11:22 +0100
-Subject: [PATCH 061/116] qeth: Bridge HiperSockets to Ethernet
+Subject: [PATCH 061/120] qeth: Bridge HiperSockets to Ethernet
 
 Summary:     qeth: Bridge HiperSockets to Ethernet
 Description: Introduce querying and controlling of the BRIDGEPORT
@@ -38166,13 +38166,13 @@ index e7c3f4a..64fc8e1 100755
  # Array for sysfs values
  sysfs_entries=( "sw checksumming" "hw checksumming" "no checksumming"
 -- 
-2.21.0
+2.21.1
 
 
 From 344245c68623ef25ff68784b67d6d01c99760d02 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 6 Mar 2017 14:12:07 +0100
-Subject: [PATCH 062/116] qeth: enable default drain
+Subject: [PATCH 062/120] qeth: enable default drain
 
 Summary:     qeth: enable default drain
 Description: This feature extends bridgeport functionality
@@ -38200,13 +38200,13 @@ index 64fc8e1..875dbb4 100755
  # Array for sysfs values
  sysfs_entries=( "sw checksumming" "hw checksumming" "no checksumming"
 -- 
-2.21.0
+2.21.1
 
 
 From ada3177d6d80482c22695eb213b5960e01287650 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 6 Mar 2017 14:13:28 +0100
-Subject: [PATCH 063/116] qeth: Add IPv6 Priority Queuing
+Subject: [PATCH 063/120] qeth: Add IPv6 Priority Queuing
 
 Summary:     qeth: Add IPv6 Priority Queuing
 Description: NET1220 extends the existing support in the qeth device driver for
@@ -38241,13 +38241,13 @@ index 875dbb4..1779dad 100755
  
  	 for i in 7 8 9 10
 -- 
-2.21.0
+2.21.1
 
 
 From 7354e9dedbf9e5da35cb47d92188650a41844758 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 6 Mar 2017 14:19:06 +0100
-Subject: [PATCH 064/116] vmur: manage print spool options
+Subject: [PATCH 064/120] vmur: manage print spool options
 
 Summary:     vmur: manage print spool options
 Description: Introduce new command line parameters to specify spooling
@@ -39053,13 +39053,13 @@ index e2ec030..2f17b59 100644
  		break;
  	case PURGE:
 -- 
-2.21.0
+2.21.1
 
 
 From 2439474542c928bad70459a9bfe8486496402a00 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 6 Mar 2017 14:19:59 +0100
-Subject: [PATCH 065/116] lscss: allow to specify devices from ssid > 2
+Subject: [PATCH 065/120] lscss: allow to specify devices from ssid > 2
 
 Description:  lscss: allow to specify devices from ssid > 2
 Symptom:      Specifying devices with ssid > 2 results in:
@@ -39094,13 +39094,13 @@ index cd6c029..8304020 100755
  		return 1
  	    fi
 -- 
-2.21.0
+2.21.1
 
 
 From 34344b64f478bb404ace461277d5ee37376a3894 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 6 Mar 2017 14:21:02 +0100
-Subject: [PATCH 066/116] zipl: fix segmentation fault for -d on multipath
+Subject: [PATCH 066/120] zipl: fix segmentation fault for -d on multipath
  targets
 
 Description:  zipl: fix segmentation fault for -d on multipath targets
@@ -39131,13 +39131,13 @@ index cd259db..6fa90fb 100644
  		/* Run targetbase script */
  		strcpy(ppn_cmd, script_file);
 -- 
-2.21.0
+2.21.1
 
 
 From 7470d8a45d19990a86746120c3eeb8a0bce2f2ed Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 6 Mar 2017 14:22:00 +0100
-Subject: [PATCH 067/116] s390-tools/zipl: Enable DASD multi-volume dump for
+Subject: [PATCH 067/120] s390-tools/zipl: Enable DASD multi-volume dump for
  ssid != 0
 
 Summary:     s390-tools/zipl: Enable DASD multi-volume dump for ssid != 0
@@ -39495,13 +39495,13 @@ index b2cb042..05d16b2 100644
  	if (verbose) {
  		for (i = 0; i < count; i++) {
 -- 
-2.21.0
+2.21.1
 
 
 From 041f362f8d9ae0d75c85e62b03f1a0830e001493 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 6 Mar 2017 14:23:03 +0100
-Subject: [PATCH 068/116] mon_fsstatd: fix double free in error path and skip
+Subject: [PATCH 068/120] mon_fsstatd: fix double free in error path and skip
  virtual fs
 
 Description:  mon_fsstatd: fix double free in error path and skip virtual fs
@@ -39565,13 +39565,13 @@ index 005c7f4..f6c6764 100644
  
  			if (buf.f_blocks > 0)
 -- 
-2.21.0
+2.21.1
 
 
 From 94777e16c83f407516b1dfcd620359effffea150 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 6 Mar 2017 14:28:24 +0100
-Subject: [PATCH 069/116] lsdasd: Add path information
+Subject: [PATCH 069/120] lsdasd: Add path information
 
 Summary:     lsdasd: Add path information
 Description: Add DASD path information to lsdasd that show CUIR information
@@ -39782,13 +39782,13 @@ index 9c13644..167bf28 100644
  .BR -u | --uid
  Output includes and is sorted by UID.
 -- 
-2.21.0
+2.21.1
 
 
 From da1e4742ec19a2f483d9b54f2164b09d283ca335 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 6 Mar 2017 14:29:25 +0100
-Subject: [PATCH 070/116] dasd: add query host access to volume support
+Subject: [PATCH 070/120] dasd: add query host access to volume support
 
 Summary:     dasd: add query host access to volume support
 Description: With this feature, applications can query if a DASD volume is
@@ -40595,13 +40595,13 @@ index 0fe921a..fdd4216 100644
  	if (rc)
  		goto cleanup;
 -- 
-2.21.0
+2.21.1
 
 
 From 0ee0f373760eec89cb34b775fc3e25f5cfe3dba3 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 6 Mar 2017 14:36:12 +0100
-Subject: [PATCH 071/116] dasdfmt: Fix behaviour of -t combined with -y
+Subject: [PATCH 071/120] dasdfmt: Fix behaviour of -t combined with -y
 
 Summary:     dasdfmt: Add new formatting modes 'quick' and 'expand'
 Description: dasdfmt: Fix behaviour of -t combined with -y
@@ -40628,13 +40628,13 @@ index 537da93..c8c35c4 100644
  
  	count = u2s_get_host_access_count(info->devname);
 -- 
-2.21.0
+2.21.1
 
 
 From d38fede1dfca03d69ce032422a522d056bb1ea91 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 6 Mar 2017 14:36:48 +0100
-Subject: [PATCH 072/116] dasdfmt: Fix trailing whitespace
+Subject: [PATCH 072/120] dasdfmt: Fix trailing whitespace
 
 Summary:     dasdfmt: Add new formatting modes 'quick' and 'expand'
 Description: dasdfmt: Fix trailing whitespace
@@ -40900,13 +40900,13 @@ index c8c35c4..8098a09 100644
  
  	return 0;
 -- 
-2.21.0
+2.21.1
 
 
 From 0de2edba0b9f81384b9e8b3def93f9d2b1ed6fbc Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 6 Mar 2017 14:37:05 +0100
-Subject: [PATCH 073/116] dasdfmt: Apply coding convention
+Subject: [PATCH 073/120] dasdfmt: Apply coding convention
 
 Summary:     dasdfmt: Add new formatting modes 'quick' and 'expand'
 Description: dasdfmt: Apply coding convention
@@ -41864,13 +41864,13 @@ index 8098a09..d0bcc00 100644
  
  	check_disk(&info);
 -- 
-2.21.0
+2.21.1
 
 
 From b1e61cde267f3d51351acfb62dcaae7e1090380d Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 6 Mar 2017 14:37:25 +0100
-Subject: [PATCH 074/116] dasdfmt: Use enhanced DASD information
+Subject: [PATCH 074/120] dasdfmt: Use enhanced DASD information
 
 Summary:     dasdfmt: Add new formatting modes 'quick' and 'expand'
 Description: dasdfmt: Use enhanced DASD information
@@ -42254,13 +42254,13 @@ index 8518dd8..25f43c6 100644
          int   testmode;
          int   withoutprompt;
 -- 
-2.21.0
+2.21.1
 
 
 From d25cc5d3117e7c24a16fec078fe7694caa8b33a3 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 6 Mar 2017 14:37:52 +0100
-Subject: [PATCH 075/116] dasdfmt: Refactor do_format_dasd
+Subject: [PATCH 075/120] dasdfmt: Refactor do_format_dasd
 
 Summary:     dasdfmt: Add new formatting modes 'quick' and 'expand'
 Description: dasdfmt: Refactor do_format_dasd
@@ -42453,13 +42453,13 @@ index 5ee206a..58e5289 100644
  	if (close(filedes) != 0)
  		ERRMSG("%s: error during close: %s\ncontinuing...\n",
 -- 
-2.21.0
+2.21.1
 
 
 From cdead3a42bed0eb61849b2f25d095c495efcb060 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 6 Mar 2017 14:38:23 +0100
-Subject: [PATCH 076/116] dasdfmt: Make the IOCTL BLKSSZGET reusable
+Subject: [PATCH 076/120] dasdfmt: Make the IOCTL BLKSSZGET reusable
 
 Summary:     dasdfmt: Add new formatting modes 'quick' and 'expand'
 Description: dasdfmt: Make the IOCTL BLKSSZGET reusable
@@ -42536,13 +42536,13 @@ index 58e5289..50b16c1 100644
  	/*
  	 * Don't rely on the cylinders returned by HDIO_GETGEO, they might be
 -- 
-2.21.0
+2.21.1
 
 
 From 373cb364266bf537ab307090c72129a5ad936f60 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 6 Mar 2017 14:38:52 +0100
-Subject: [PATCH 077/116] dasdfmt: Add quick format support
+Subject: [PATCH 077/120] dasdfmt: Add quick format support
 
 Summary:     dasdfmt: Add new formatting modes 'quick' and 'expand'
 Description: dasdfmt: Add quick format support
@@ -43096,13 +43096,13 @@ index 25f43c6..108e1cb 100644
  };
  
 -- 
-2.21.0
+2.21.1
 
 
 From cf8590fa80557b3098dcdcf714caf3134dae62dd Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 6 Mar 2017 14:39:08 +0100
-Subject: [PATCH 078/116] dasdfmt: Make progress output reusable and add ETR
+Subject: [PATCH 078/120] dasdfmt: Make progress output reusable and add ETR
 
 Summary:     dasdfmt: Add new formatting modes 'quick' and 'expand'
 Description: dasdfmt: Make progress output reusable and add ETR
@@ -43365,13 +43365,13 @@ index 29e7b92..eecd354 100644
  
  static void dasdfmt_prepare_and_format(dasdfmt_info_t *info,
 -- 
-2.21.0
+2.21.1
 
 
 From f81701dc179af41444e2d82209f416128dfa593e Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 6 Mar 2017 14:39:29 +0100
-Subject: [PATCH 079/116] dasdfmt: Add command line argument --check
+Subject: [PATCH 079/120] dasdfmt: Add command line argument --check
 
 Summary:     dasdfmt: Add new formatting modes 'quick' and 'expand'
 Description: dasdfmt: Add command line argument --check
@@ -43809,13 +43809,13 @@ index 108e1cb..c7326fa 100644
  
  
 -- 
-2.21.0
+2.21.1
 
 
 From eb89e75d99010b54b2719693a39938414792a424 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 6 Mar 2017 14:39:49 +0100
-Subject: [PATCH 080/116] dasdfmt: Add expand format mode
+Subject: [PATCH 080/120] dasdfmt: Add expand format mode
 
 Summary:     dasdfmt: Add new formatting modes 'quick' and 'expand'
 Description: dasdfmt: Add expand format mode
@@ -44072,13 +44072,13 @@ index c7326fa..09fb5c9 100644
   * struct format_data_t
   * represents all data necessary to format a dasd
 -- 
-2.21.0
+2.21.1
 
 
 From e8aa52257955d87685d8dd018be6957c8ce9ba29 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 6 Mar 2017 14:42:37 +0100
-Subject: [PATCH 081/116] fdasd/dasdfmt: Add sanity check and introduce libdasd
+Subject: [PATCH 081/120] fdasd/dasdfmt: Add sanity check and introduce libdasd
 
 Summary:     lsdasd/tunedasd: Add channel path aware erp
 Description: fdasd/dasdfmt: Add sanity check and introduce libdasd
@@ -44294,13 +44294,13 @@ index 0000000..db8d1f7
 +	return (rc == 1) ? 1 : 0;
 +}
 -- 
-2.21.0
+2.21.1
 
 
 From c7ffad58500ab3abd1ec3754dfa33acdc7e6962d Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 6 Mar 2017 14:43:15 +0100
-Subject: [PATCH 082/116] fdasd/dasdfmt/libdasd: Fix message length and array
+Subject: [PATCH 082/120] fdasd/dasdfmt/libdasd: Fix message length and array
  size
 
 Summary:     lsdasd/tunedasd: Add channel path aware erp
@@ -44359,13 +44359,13 @@ index db8d1f7..598314d 100644
  	int rc;
  
 -- 
-2.21.0
+2.21.1
 
 
 From eb1cbefa6deb960286084c907227b6e1e05911cc Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 6 Mar 2017 14:43:51 +0100
-Subject: [PATCH 083/116] lsdasd/tunedasd: Add channel path aware erp
+Subject: [PATCH 083/120] lsdasd/tunedasd: Add channel path aware erp
 
 Summary:     lsdasd/tunedasd: Add channel path aware erp
 Description: Add tools support for channel path aware error recovery.
@@ -44935,13 +44935,13 @@ index 820953a..c213716 100755
  
  function host()
 -- 
-2.21.0
+2.21.1
 
 
 From 1a6a098150ac18e10a569921ddfe2fe3090d12cb Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 6 Mar 2017 14:45:27 +0100
-Subject: [PATCH 084/116] libutil: Add utility functions
+Subject: [PATCH 084/120] libutil: Add utility functions
 
 Summary:     libutil: Add utility functions
 Description: Introduce utility functions for use by s390-tools.
@@ -46052,13 +46052,13 @@ index 0000000..61cb7d5
 +	l.prg = prg;
 +}
 -- 
-2.21.0
+2.21.1
 
 
 From 579259115d19cc63de0d4ab941b2de3218db26be Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 6 Mar 2017 14:46:04 +0100
-Subject: [PATCH 085/116] dump2tar: Add sysfs collection helper for dbginfo.sh
+Subject: [PATCH 085/120] dump2tar: Add sysfs collection helper for dbginfo.sh
 
 Summary:     dump2tar: Add sysfs collection helper for dbginfo.sh
 Description: Certain files in virtual filesystems such as sysfs,
@@ -50825,13 +50825,13 @@ index 0000000..3f9f894
 +	return rc;
 +}
 -- 
-2.21.0
+2.21.1
 
 
 From c837a5eee5613f0ed2beb04bf666a0c6691f4cbf Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 6 Mar 2017 14:46:28 +0100
-Subject: [PATCH 086/116] dbginfo.sh: Make use of sysfs collection helper
+Subject: [PATCH 086/120] dbginfo.sh: Make use of sysfs collection helper
 
 Summary:     dbginfo.sh: Make use of sysfs collection helper
 Description: If available, use dump2tar in dbginfo.sh for sysfs
@@ -50902,13 +50902,13 @@ index fdbc601..fdd83e2 100755
  	if test ${debugfs_mounted} -eq 1; then
  	    umount "${MOUNT_POINT_DEBUGFS}"
 -- 
-2.21.0
+2.21.1
 
 
 From 94dbfb125bf43fb3c85d14436576b608d65e714b Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Wed, 10 May 2017 08:45:15 +0200
-Subject: [PATCH 087/116] ziomon: no blktrace kill which can corrupt kernel
+Subject: [PATCH 087/120] ziomon: no blktrace kill which can corrupt kernel
  blktrace state
 
 Description:  ziomon: no blktrace kill which can corrupt kernel blktrace state
@@ -51053,13 +51053,13 @@ index 97bccc7..ab5f663 100755
     if [ -e $WRP_MSG_Q_PATH ]; then
        if [ $WRP_DEBUG -gt 1 ]; then
 -- 
-2.21.0
+2.21.1
 
 
 From cee53baa076774bb825aae688d94d8ddc70093f2 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Fri, 25 Aug 2017 16:38:27 +0200
-Subject: [PATCH 088/116] qethqoat: fix OSA E6 detection
+Subject: [PATCH 088/120] qethqoat: fix OSA E6 detection
 
 Description:  qethqoat: fix OSA E6 detection
 Symptom:      qethqoat reports 'OSA Generation' for OSA E6 as 'unknown'.
@@ -51098,13 +51098,13 @@ index 8e9ee8b..f964a8f 100644
  #define OAT_PORT_SPEED_UNKNOWN      0x00
  #define OAT_PORT_SPEED_10mbs_half   0x01
 -- 
-2.21.0
+2.21.1
 
 
 From 0b3fe10ca5a844fc8d248fad510155141b0ca93d Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Fri, 25 Aug 2017 16:39:03 +0200
-Subject: [PATCH 089/116] lsdasd: Incomplete display of extended information
+Subject: [PATCH 089/120] lsdasd: Incomplete display of extended information
 
 Description:  lsdasd: Incomplete display of extended information
 Symptom:      lsdasd -l output is empty or incomplete when no paths to a DASD
@@ -51219,13 +51219,13 @@ index c213716..a963a9b 100755
  			BLOCKNAME="alias"
  		fi
 -- 
-2.21.0
+2.21.1
 
 
 From da4cd1acce3f0ff3947ff577469df2f330af626c Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 2 Oct 2017 09:54:24 +0200
-Subject: [PATCH 090/116] zkey: update utils library
+Subject: [PATCH 090/120] zkey: update utils library
 
 ---
  dump2tar/src/Makefile |   5 +-
@@ -51748,13 +51748,13 @@ index 61cb7d5..6c41a99 100644
  
  /**
 -- 
-2.21.0
+2.21.1
 
 
 From a2b5ad2ad0be866b867053004a2b4eb4b7af2cb5 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 2 Oct 2017 09:59:52 +0200
-Subject: [PATCH 091/116] zkey: add new tool
+Subject: [PATCH 091/120] zkey: add new tool
 
 Description: zkey is a tool to handle secure AES keys that are enciphered
              with a master key of an IBM cryptographic adapter in CCA
@@ -53302,13 +53302,13 @@ index 0000000..e8a47b5
 +	return rc;
 +}
 -- 
-2.21.0
+2.21.1
 
 
 From 210cb3e423bafb7560df4f001ea29d0777cf15d8 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 7 Dec 2017 11:18:19 +0100
-Subject: [PATCH 092/116] lsluns: do not scan (all) if filters match nothing
+Subject: [PATCH 092/120] lsluns: do not scan (all) if filters match nothing
 
 Fix the following undesired behavior of lsluns to scan all resources if the
 user provided filters did not match anything:
@@ -53373,13 +53373,13 @@ index c3d3467..632d21a 100755
      return %res_hash;
  }
 -- 
-2.21.0
+2.21.1
 
 
 From 7912bc92065a96713d5d0e1d7c4a825b84ca85ad Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 7 Dec 2017 15:17:06 +0100
-Subject: [PATCH 093/116] lsluns: do not print confusing messages when a filter
+Subject: [PATCH 093/120] lsluns: do not print confusing messages when a filter
  matches nothing
 
 lsluns printed potentially confusing messages when a filter or combination
@@ -53443,13 +53443,13 @@ index 632d21a..5c9c38f 100755
      if (!%res_hash) {
          print "$PROGRAM_NAME: Adapter and/or port filter(s) did not match anything\n";
 -- 
-2.21.0
+2.21.1
 
 
 From 5895589ff6a5e38c1249b64e1263cf590b2600ec Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 7 Dec 2017 15:18:08 +0100
-Subject: [PATCH 094/116] lsluns: fix flawed formatting of man page
+Subject: [PATCH 094/120] lsluns: fix flawed formatting of man page
 
 The formatting in the SYNOPSIS, OPTIONS, and EXAMPLES sections was flawed
 in the lsluns(8) man page:
@@ -53558,13 +53558,13 @@ index 59d1929..f63effd 100644
          port = 0x500507630300c562
                  lun = 0x401040a200000000(X)     /dev/sg0        Disk    IBM:2107900
 -- 
-2.21.0
+2.21.1
 
 
 From 338b59080f33d9eacf21eb70cff79578c961ab59 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 7 Dec 2017 15:19:00 +0100
-Subject: [PATCH 095/116] lsluns: enhance usage statement and man page
+Subject: [PATCH 095/120] lsluns: enhance usage statement and man page
 
 The wording in the lsluns usage statement and man page was misleading
 in several aspects:
@@ -53786,13 +53786,13 @@ index f63effd..186a09c 100644
 +.BR lszfcp (8),
 +.BR lsscsi (8)
 -- 
-2.21.0
+2.21.1
 
 
 From 5417f4ff0c3d6ab7d827b9eab10128992d2c686a Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 7 Dec 2017 15:19:40 +0100
-Subject: [PATCH 096/116] =?UTF-8?q?lsluns:=20clarify=20discovery=20use=20c?=
+Subject: [PATCH 096/120] =?UTF-8?q?lsluns:=20clarify=20discovery=20use=20c?=
  =?UTF-8?q?ase,=20relation=20to=20NPIV=20and=20to=20zfcp=20auto=E2=80=A6?=
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -53850,13 +53850,13 @@ index 186a09c..59c46a4 100644
  .TP
  .BR \-a ", " \-\-active
 -- 
-2.21.0
+2.21.1
 
 
 From db2ed0598f82bbe55b2f0a540db0937cc457dbc2 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 7 Dec 2017 15:20:20 +0100
-Subject: [PATCH 097/116] lsluns: point out IBM Storwize configuration
+Subject: [PATCH 097/120] lsluns: point out IBM Storwize configuration
  requirements
 
 https://github.com/ibm-s390-tools/s390-tools/commit/5f768dd52d87efddbd7efa23d57c6da62281728b
@@ -53904,13 +53904,13 @@ index 59c46a4..7c50579 100644
  .TP
  .BR \-a ", " \-\-active
 -- 
-2.21.0
+2.21.1
 
 
 From 6ffcfd61b5b30ce6f2114158afd21f95454d13ac Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 7 Dec 2017 15:22:38 +0100
-Subject: [PATCH 098/116] lsluns: document restriction to zfcp-only systems
+Subject: [PATCH 098/120] lsluns: document restriction to zfcp-only systems
 
 https://github.com/ibm-s390-tools/s390-tools/commit/55f0b001d15b3984967e7f87d6118232078e3fe5
 ---
@@ -53960,13 +53960,13 @@ index 7c50579..9b201aa 100644
  lists all logical unit numbers (LUNs) discovered in the
  Fibre Channel (FC) Storage Area Network (SAN).
 -- 
-2.21.0
+2.21.1
 
 
 From e9d946bb1ea4b3cda795104066a4c25aaa516be0 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 21 Dec 2017 08:30:36 +0100
-Subject: [PATCH 099/116] zcrypt: Add multidomain support
+Subject: [PATCH 099/120] zcrypt: Add multidomain support
 
 Description:  zcrypt: Multidomain support missing
 Symptom:      lszcrypt does not show multible domains on
@@ -58264,13 +58264,13 @@ index 0000000..502a687
 +
 +#endif /* MISC_H */
 -- 
-2.21.0
+2.21.1
 
 
 From 1029a2211874560391d3a079d7369c43966fab33 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Tue, 27 Feb 2018 08:11:16 +0100
-Subject: [PATCH 100/116] hmcdrvfs: fix parsing of link count >= 1000
+Subject: [PATCH 100/120] hmcdrvfs: fix parsing of link count >= 1000
 
 Description:  hmcdrvfs: fix parsing of link count >= 1000
 Symptom:      hmcdrvfs will ignore files with a link count >= 1000
@@ -58309,13 +58309,13 @@ index 2f696c8..866fb12 100644
  	} /* while */
  
 -- 
-2.21.0
+2.21.1
 
 
 From 45d005f83ba52805be4154afadfb3fce2cf153aa Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 14 Jun 2018 12:58:39 +0200
-Subject: [PATCH 101/116] dbginfo: Collect NVMe-related debug data
+Subject: [PATCH 101/120] dbginfo: Collect NVMe-related debug data
 
 Summary:     s390-tools/dbginfo: Collect NVMe-related debug data
 Description: Collect SMART (Self-Monitoring, Analysis and Reporting Technology)
@@ -58391,13 +58391,13 @@ index fdd83e2..0a7b254 100755
  
  create_package
 -- 
-2.21.0
+2.21.1
 
 
 From 50f4950b31eb40af004c806219cb3b50cb45313c Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 14 Jun 2018 13:10:42 +0200
-Subject: [PATCH 102/116] zkey: Add support of protected key crypto for
+Subject: [PATCH 102/120] zkey: Add support of protected key crypto for
  dm-crypt
 
 Summary:     zkey: Add support of protected key crypto for dm-crypt.
@@ -66438,13 +66438,13 @@ index e8a47b5..6e7053d 100644
  	return rc;
  }
 -- 
-2.21.0
+2.21.1
 
 
 From ab2de62409282906b45ecbc372bb3d163205fd3e Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 14 Jun 2018 13:24:54 +0200
-Subject: [PATCH 103/116] cpumf: Add CPU-MF hardware counters for z13/z13 and
+Subject: [PATCH 103/120] cpumf: Add CPU-MF hardware counters for z13/z13 and
  z14
 
 Summary:     cpumf: Add CPU-MF hardware counters for z13/z13s
@@ -67559,13 +67559,13 @@ index 9a84d39..a8a2846 100644
 +	3907		=> 'cpum-cf-extended-z14.ctr',
  };
 -- 
-2.21.0
+2.21.1
 
 
 From 64190bb9363e2497818009d8cf0fb3f50e9f3d71 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 14 Jun 2018 13:34:27 +0200
-Subject: [PATCH 104/116] lszcrypt: CEX6S exploitation
+Subject: [PATCH 104/120] lszcrypt: CEX6S exploitation
 
 Summary:     s390-tools: Exploitation Support for CEX6S
 Description: Exploitation Support for CEX6S
@@ -67701,13 +67701,13 @@ index 7ebec5a..32a9024 100644
  		}
  		break;
 -- 
-2.21.0
+2.21.1
 
 
 From 41d76ebbdada9d94153f3d88cba0b9f03ab36857 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 28 Jun 2018 09:17:35 +0200
-Subject: [PATCH 105/116] dbginfo.sh: Extend data collection
+Subject: [PATCH 105/120] dbginfo.sh: Extend data collection
 
 Description:    dbginfo.sh: Extend data collection
 Symptom:        This update covers various symptoms on dbginfo.sh data
@@ -68018,13 +68018,13 @@ index 3db5a43..9a97b42 100644
  Finalizing: Creating archive with collected data
  .PP
 -- 
-2.21.0
+2.21.1
 
 
 From 375176f8782083683cab845190eed57ecad3f21f Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Thu, 12 Jul 2018 16:35:40 +0200
-Subject: [PATCH 106/116] mon_procd: fix parsing of /proc/<pid>/stat
+Subject: [PATCH 106/120] mon_procd: fix parsing of /proc/<pid>/stat
 
 Description:  mon_procd: fix parsing of /proc/<pid>/stat
 Symptom:      Wrong data from /proc/<pid>/stat for processes that contain
@@ -68095,13 +68095,13 @@ index 9b52057..597bb57 100644
  	task->tty = (__u16)tty;
  	task->flags = (__u32)flags;
 -- 
-2.21.0
+2.21.1
 
 
 From 69f2ae9eeb864f8f672b16c0017579bde96932d1 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 5 Nov 2018 10:32:06 +0100
-Subject: [PATCH 107/116] chccwdev: fix typo in man page
+Subject: [PATCH 107/120] chccwdev: fix typo in man page
 
 ---
  zconf/chccwdev.8 | 2 +-
@@ -68121,13 +68121,13 @@ index a40f092..ef0ee11 100644
  .TP
  .BR -f | --forceonline
 -- 
-2.21.0
+2.21.1
 
 
 From 5415a73930d9bba9b469bb18465954924fc7e3e6 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Mon, 5 Nov 2018 10:56:58 +0100
-Subject: [PATCH 108/116] lstape, lsluns: handle non-zfcp; lin_tape multiple
+Subject: [PATCH 108/120] lstape, lsluns: handle non-zfcp; lin_tape multiple
  paths
 
 Description:  lstape, lsluns: handle non-zfcp; lin_tape multiple paths
@@ -68555,13 +68555,13 @@ index 52619a3..eed76de 100644
 +Show all SCSI tape or changer devices with maximum information.
 +.RE
 -- 
-2.21.0
+2.21.1
 
 
 From 0248b48ab98d1c637187bd1409c21ce6faf9d877 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Tue, 26 Mar 2019 09:27:45 +0100
-Subject: [PATCH 109/116] zpcictl: Add tool to manage PCI devices (#1519402)
+Subject: [PATCH 109/120] zpcictl: Add tool to manage PCI devices (#1519402)
 
 Summary:     zpcictl: Add tool to manage PCI devices
 Description: Use the zpcictl tool to manage PCI devices on the IBM Z
@@ -69180,13 +69180,13 @@ index 0000000..8a260f0
 +
 +#endif /* ZPCICTL_H */
 -- 
-2.21.0
+2.21.1
 
 
 From b8fbdf0247a944807bb33ded75068e2d62b6ff12 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Tue, 26 Mar 2019 09:31:32 +0100
-Subject: [PATCH 110/116] qethqoat: add OSA-Express7S support (#1640650)
+Subject: [PATCH 110/120] qethqoat: add OSA-Express7S support (#1640650)
 
 Summary:     qethqoat: add OSA-Express7S support
 Description: Add the missing identifiers to report the correct card name and
@@ -69241,13 +69241,13 @@ index f964a8f..865fe20 100644
  #define OAT_PORT_MEDIA_COPPER      0x01
  #define OAT_PORT_MEDIA_MULTI_MODE  0x02
 -- 
-2.21.0
+2.21.1
 
 
 From efed2411d555f04a166c644ecdbf61184c32ec4e Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Tue, 26 Mar 2019 09:33:34 +0100
-Subject: [PATCH 111/116] zcryptctl: new tool zcryptctl for multiple zcrypt
+Subject: [PATCH 111/120] zcryptctl: new tool zcryptctl for multiple zcrypt
  node (#1641028)
 
 Summary:     zcryptctl: new tool zcryptctl for multiple zcrypt node
@@ -70836,13 +70836,13 @@ index 0000000..8035128
 +	return rc;
 +}
 -- 
-2.21.0
+2.21.1
 
 
 From 2ba56cc0a82e4679e66f3e7f1f320a620187b48b Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Tue, 26 Mar 2019 09:36:37 +0100
-Subject: [PATCH 112/116] zkey: Support CCA master key change with LUKS2
+Subject: [PATCH 112/120] zkey: Support CCA master key change with LUKS2
  volumes using paes (#1641031)
 
 Summary: zkey: Support CCA master key change with LUKS2 volumes using paes
@@ -76045,13 +76045,13 @@ index 6e7053d..fc9aed9 100644
  			g.newname = optarg;
  			break;
 -- 
-2.21.0
+2.21.1
 
 
 From 166130bdd4ce796507523b198b8a3329aae26f41 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Tue, 26 Mar 2019 09:38:05 +0100
-Subject: [PATCH 113/116] zkey: Fails to run commands generated by 'zkey
+Subject: [PATCH 113/120] zkey: Fails to run commands generated by 'zkey
  cryptsetup' (#1650636)
 
 Description:  zkey: Fails to run commands generated by 'zkey cryptsetup'
@@ -76080,13 +76080,13 @@ index 3130885..a4f326b 100644
  		return rc;
  
 -- 
-2.21.0
+2.21.1
 
 
 From 40637e817241d9c7ddec87b143d913c29b1072f1 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Tue, 26 Mar 2019 09:38:52 +0100
-Subject: [PATCH 114/116] zkey: Enhance error message about missing CCA library
+Subject: [PATCH 114/120] zkey: Enhance error message about missing CCA library
  (#1656936)
 
 Description:  zkey: Enhance error message about missing CCA library.
@@ -76174,13 +76174,13 @@ index c04078c..0d02fb6 100644
  .SS "Import existing AES secure keys into the secure key repository"
  .
 -- 
-2.21.0
+2.21.1
 
 
 From 53ad66031e59a1639bae47d3ef359132819764b3 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Tue, 16 Apr 2019 11:06:51 +0200
-Subject: [PATCH 115/116] ziomon: fix utilization data recording with
+Subject: [PATCH 115/120] ziomon: fix utilization data recording with
  multi-digit scsi hosts (#1698893)
 
 390-tools-1.9.0 introduced a new way of recognizing of multipath
@@ -76227,13 +76227,13 @@ index ab5f663..92005cd 100755
                       ddebug "      adding ${checked_devs[${#checked_devs[@]}-1]}";
                       WRP_HOST_ADAPTERS[${#WRP_HOST_ADAPTERS[@]}]="host${line%%:*}";
 -- 
-2.21.0
+2.21.1
 
 
 From a4be33034acf2dc8d879a6fe536fa0784d43a624 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
 Date: Fri, 15 Nov 2019 13:09:23 +0100
-Subject: [PATCH 116/116] libdasd: fix buffer overflow (#1762148)
+Subject: [PATCH 116/120] libdasd: fix buffer overflow (#1762148)
 
 Description:   libdasd: fix buffer overflow
 Symptom:       Dasdfmt crashes with a buffer overflow.
@@ -76494,5 +76494,1109 @@ index e5ec538..e149ea9 100644
  install: all
  	$(INSTALL) -d -m 755 $(BINDIR)
 -- 
-2.21.0
+2.21.1
+
+
+From 5b4d566352c43b4bc9e02c6f58c489c1dca67b58 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Thu, 2 Apr 2020 10:07:12 +0200
+Subject: [PATCH 117/120] zkey: Fix listing of keys on file systems reporting
+ DT_UNKNOWN (#1792955)
+
+Description:   zkey: Fix listing of keys on file systems reporting DT_UNKNOWN.
+Symptom:       When the zkey key repository is located in a file system that
+               does not have full support for report the file type, such as
+               XFS, the 'zkey list' command does not show any keys, although
+               keys exist in the repository.
+Problem:       The zkey list function uses scandir() to look for files in the
+               zkey key repository directory. It checks the dirent.d_type field
+               to consider only regular files, but skips all others. File
+               systems that do not have full support for returning the file
+               type in d_type will return DT_UNKNOWN instead. zkey skips
+               those directory entries and thus does not show any keys.
+Solution:      Also consider directory entries with d_type = DT_UNKNOWN.
+Reproduction:  Use zkey with a zkey repository directory located in a file
+               system that does not have full support for returning the file
+               type, such as XFS. Generate a key in the repository and then
+               list the key s with 'zkey list'.
+               Note: Newly created XFS file systems usually support returning
+               the file type, but existing XFS file systems might not. To
+               create an XFS file system that does not support returning the
+               file type, use 'mkfs.xfs -f -m crc=0 -n ftype=0' to create
+               the file system.
+Upstream-ID:   0de533aef9def920fed751c6025e4f19c4cba763
+---
+ zkey/keystore.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/zkey/keystore.c b/zkey/keystore.c
+index a4f326b..e20b610 100644
+--- a/zkey/keystore.c
++++ b/zkey/keystore.c
+@@ -860,7 +860,7 @@ static int _keystore_info_file_filter(const struct dirent *dirent)
+ {
+ 	size_t len;
+ 
+-	if (dirent->d_type != DT_REG)
++	if (dirent->d_type != DT_REG && dirent->d_type != DT_UNKNOWN)
+ 		return 0;
+ 
+ 	len = strlen(dirent->d_name);
+-- 
+2.21.1
+
+
+From d26237d3e35f966baffb6c82daa166cbe4979299 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Thu, 2 Apr 2020 10:13:35 +0200
+Subject: [PATCH 118/120] zpcictl: Initiate recover after reset (#1814326)
+
+Description:   zpcictl: Initiate recover after reset
+Symptom:       If a PCI function is reset using zpcictl --reset, the function
+               is in an error state.
+Problem:       zpcictl --reset only issues a SCLP reset and leaves the PCI
+               function in an error state.
+Solution:      Initiate an OS level recovery by calling
+               /sys/bus/devices/<dev>/recover after the SCLP reset.
+Reproduction:  Call zpcictl --reset <dev>
+               Under z/VM check the state of the function with 'vmcp q pcif'
+Upstream-ID:   73bab8e1a1dd93a90ffb5a39e4dc91f194a2f063
+Upstream-ID:   bc0d40c5803d4c5426b17b6d59aa0f1e46a2aacc
+Upstream-ID:   d77234ddb68719819c7e8380c71dbebc555539ab
+Upstream-ID:   304c3d8086bc2a9230c5404f9c9fec72de08d229
+---
+ zpcictl/zpcictl.c | 63 ++++++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 57 insertions(+), 6 deletions(-)
+
+diff --git a/zpcictl/zpcictl.c b/zpcictl/zpcictl.c
+index d7ba7b3..1c6d516 100644
+--- a/zpcictl/zpcictl.c
++++ b/zpcictl/zpcictl.c
+@@ -96,6 +96,35 @@ static void fopen_err(char *path)
+ 	exit(EXIT_FAILURE);
+ }
+ 
++static void fclose_err(char *path)
++{
++	if (errno == EIO || errno == EOPNOTSUPP)
++		warnx("Unsupported operation: %s: %s", path, strerror(errno));
++	else
++		warnx("Could not close file: %s: %s", path, strerror(errno));
++	free(path);
++	exit(EXIT_FAILURE);
++
++}
++
++static void fread_err(FILE *fp, char *path)
++{
++	warnx("Could not read file: %s: %s", path, strerror(errno));
++	if (fclose(fp))
++		fclose_err(path);
++	free(path);
++	exit(EXIT_FAILURE);
++}
++
++static void fwrite_err(FILE *fp, char *path)
++{
++	warnx("Could not write to file: %s: %s", path, strerror(errno));
++	if (fclose(fp))
++		fclose_err(path);
++	free(path);
++	exit(EXIT_FAILURE);
++}
++
+ #define READ_CHUNK_SIZE		512
+ 
+ static char *collect_smart_data(struct zpci_device *pdev)
+@@ -150,14 +179,35 @@ static unsigned int sysfs_read_value(struct zpci_device *pdev, const char *attr)
+ 	fp = fopen(path, "r");
+ 	if (!fp)
+ 		fopen_err(path);
+-	fscanf(fp, "%x", &val);
+-	fclose(fp);
++	if (fscanf(fp, "%x", &val) != 1) {
++		fread_err(fp, path);
++	}
++	if (fclose(fp))
++		fclose_err(path);
+ 	free(path);
+ 
+ 	return val;
+ }
+ 
+-static void sysfs_write_data(struct zpci_report_error *report, char *slot)
++static void sysfs_write_value(struct zpci_device *pdev, const char *attr,
++				unsigned int val)
++{
++	char *path;
++	FILE *fp;
++
++	path = util_path_sysfs("bus/pci/devices/%s/%s", pdev->slot, attr);
++	fp = fopen(path, "w");
++	if (!fp)
++		fopen_err(path);
++	if (fprintf(fp, "%x", val) < 0) {
++		fwrite_err(fp, path);
++	}
++	if (fclose(fp))
++		fclose_err(path);
++	free(path);
++}
++
++static void sysfs_report_error(struct zpci_report_error *report, char *slot)
+ {
+ 	size_t r_size;
+ 	char *path;
+@@ -170,9 +220,9 @@ static void sysfs_write_data(struct zpci_report_error *report, char *slot)
+ 	if (!fp)
+ 		fopen_err(path);
+ 	if (fwrite(report, 1, r_size, fp) != r_size)
+-		warnx("Could not write to file: %s: %s", path, strerror(errno));
++		fwrite_err(fp, path);
+ 	if (fclose(fp))
+-		warnx("Could not close file: %s: %s", path, strerror(errno));
++		fclose_err(path);
+ 	free(path);
+ }
+ 
+@@ -312,7 +362,7 @@ static void sclp_issue_action(struct zpci_device *pdev, int action)
+ 		strncpy(report.data.log_data, sdata, sizeof(report.data.log_data));
+ 		free(sdata);
+ 	}
+-	sysfs_write_data(&report, pdev->slot);
++	sysfs_report_error(&report, pdev->slot);
+ }
+ 
+ /*
+@@ -321,6 +371,7 @@ static void sclp_issue_action(struct zpci_device *pdev, int action)
+ static void sclp_reset_device(struct zpci_device *pdev)
+ {
+ 	sclp_issue_action(pdev, SCLP_ERRNOTIFY_AQ_RESET);
++	sysfs_write_value(pdev, "recover", 1);
+ }
+ 
+ /*
+-- 
+2.21.1
+
+
+From 301328d112be3ec3fd1bd327e5f53aac90d903bd Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Thu, 2 Apr 2020 10:19:17 +0200
+Subject: [PATCH 119/120] dbginfo.sh: Extend data collection (#1814329)
+
+Description:   dbginfo.sh: Extend data collection
+Symptom:       This update covers various symptoms on dbginfo.sh data
+               collection:
+               - There is no data collection for ethtool, tc and bridge
+                 output for debugging network issues
+               - There is no data collection for hyptop output
+               - There is no data collection for nvme devices
+               - There is no data collection for smc devices
+               - Sometimes the lsof output is too long which makes the
+                 runtime.out hard to be opened
+               - The journalctl was limited to 50000 lines
+Problem:       Following problems exist:
+               - Missing data collection for ethtool, tc and bridge
+               - Missing data collection for hyptop output
+               - Missing data collection for nvme devices
+               - Missing data collection for smc devices
+               - Sometimes the lsof output is too long which makes the
+                 runtime.out hard to be opened
+               - The journalctl was limited to 50000 lines. A very long
+                 journalctl will overwrite the beginning part
+Solution:      - Extend the data collection to collect output for
+                 ethtool, tc, bridge and hyptop output
+               - Extend the data collection to collect nvme and smc
+                 device information
+               - Write the output of lsof to a separate file
+               - Extend journalctl to 100000 lines
+Reproduction:  Run this script and verify the output
+Upstream-ID:   bbd88f26c98c9be7e82c7a7e745d8d07b0be0e5b
+Upstream-ID:   60bda7ed0d29cfa840e7262663b097a6ef167c80
+Upstream-ID:   36292cb1663f703e9247e6b9e84f36748aaf44d0
+Upstream-ID:   e6a3b1810487f08eb0633172ee81b9fdcbcd1a6d
+Upstream-ID:   7a2a96e8a38023145bc700838ccc8fa30a6e4228
+Upstream-ID:   852fb9dfb8f0bf1aa742a89895132e2c78d2f8dd
+Upstream-ID:   125df5288779d17be3cc357c1eaa36c138e802ce
+Upstream-ID:   c079e48d7d398f7fdcd58dfeb734c924c780f789
+Upstream-ID:   235e997a7718298ed9d8208efc60069406b5bbdd
+Upstream-ID:   0652c687e3df6d570b0123d31c137faec9a8ffb3
+---
+ scripts/dbginfo.sh   | 132 ++++++++++++++++++++++++++++++++++++++-----
+ scripts/dbginfo.sh.1 |  38 ++++++++-----
+ 2 files changed, 142 insertions(+), 28 deletions(-)
+
+diff --git a/scripts/dbginfo.sh b/scripts/dbginfo.sh
+index 5aeae43..a775f1b 100755
+--- a/scripts/dbginfo.sh
++++ b/scripts/dbginfo.sh
+@@ -181,9 +181,21 @@ readonly OUTPUT_FILE_VMCMD="${WORKPATH}zvm_runtime.out"
+ # File that includes content of files from sysfs
+ readonly OUTPUT_FILE_SYSFS="${WORKPATH}sysfsfiles.out"
+ 
++# File that includes the output of lsof
++readonly OUTPUT_FILE_LSOF="${WORKPATH}open_files.out"
++
+ # File that includes content of OSA OAT
+ readonly OUTPUT_FILE_OSAOAT="${WORKPATH}osa_oat"
+ 
++# File that includes content of Ethtool commands
++readonly OUTPUT_FILE_ETHTOOL="${WORKPATH}ethtool.out"
++
++# File that includes content of tc commands
++readonly OUTPUT_FILE_TC="${WORKPATH}tc.out"
++
++# File that includes content of bridge commands
++readonly OUTPUT_FILE_BRIDGE="${WORKPATH}bridge.out"
++
+ # File that includes the output of journalctl
+ readonly OUTPUT_FILE_JOURNALCTL="${WORKPATH}journalctl.out"
+ 
+@@ -203,7 +215,7 @@ readonly OUTPUT_FILE_NVME="${WORKPATH}nvme.out"
+ readonly MOUNT_POINT_DEBUGFS="/sys/kernel/debug"
+ 
+ # The amount of steps running the whole collections
+-readonly COLLECTION_COUNT=12
++readonly COLLECTION_COUNT=15
+ 
+ # The kernel version (e.g. '2' from 2.6.32 or '3' from 3.2.1)
+ readonly KERNEL_VERSION=$(uname -r 2>/dev/null | cut -d'.' -f1)
+@@ -381,7 +393,7 @@ CONFIGFILES="\
+   $(find /lib/modules -name modules.dep 2>/dev/null)\
+   /etc/docker\
+   /lib/systemd/system/docker.service\
+-  /usr/lib/systemd/system/docker.service\
++  /usr/lib/systemd/system\
+   /etc/apparmor.d\
+   "
+ 
+@@ -408,6 +420,7 @@ CMDS="uname -a\
+   :ip link show\
+   :ip ntable\
+   :ip a sh\
++  :ip -s -s link\
+   :firewall-cmd --list-all\
+   :ipcs -a\
+   :netstat -pantu\
+@@ -455,7 +468,8 @@ CMDS="uname -a\
+   :SPident\
+   :rpm -qa | sort\
+   :sysctl -a\
+-  :lsof\
++  :lsof \
++   > '${OUTPUT_FILE_LSOF}'\
+   :mount\
+   :df -h\
+   :df -i\
+@@ -465,7 +479,7 @@ CMDS="uname -a\
+   :java -version\
+   :cat /root/.bash_history\
+   :env\
+-  :journalctl --all --no-pager --since=$(date -d '5 day ago' +%Y-%m-%d) --until=now --lines=50000 \
++  :journalctl --all --no-pager --lines=100000 --output=short-precise\
+    > '${OUTPUT_FILE_JOURNALCTL}'\
+   :openssl engine\
+   :systemd-delta\
+@@ -479,6 +493,10 @@ CMDS="uname -a\
+   :docker version\
+   :docker stats --no-stream\
+   :systemctl status docker.service\
++  :blockdev --report\
++  :lvdisplay\
++  :lspci -vv\
++  :smc_dbg\
+   "
+ 
+ ########################################
+@@ -562,6 +580,11 @@ collect_cmdsout() {
+     done
+     IFS="${ifs_orig}"
+ 
++    if echo "${RUNTIME_ENVIRONMENT}" | grep -qi "z/VM" >/dev/null 2>&1; then
++        call_run_command "hyptop -b -d 1 -n 5 -f \#,c,m,C:s,M:s,o -S c" "${OUTPUT_FILE_CMD}"
++    else call_run_command "hyptop -b -d 1 -n 5 -f \#,T,c,e,m,C:s,E:s,M:s,o -S c" "${OUTPUT_FILE_CMD}"
++    fi
++
+     pr_log_stdout " "
+ }
+ 
+@@ -756,6 +779,83 @@ collect_osaoat() {
+     pr_log_stdout " "
+ }
+ 
++########################################
++collect_ethtool() {
++    local network_devices
++    local network_device
++
++    network_devices=$(ls /sys/class/net 2>/dev/null)
++    if which ethtool >/dev/null 2>&1; then
++	if test -n "${network_devices}"; then
++	    pr_syslog_stdout "8 of ${COLLECTION_COUNT}: Collecting ethtool output"
++	    for network_device in ${network_devices}; do
++		call_run_command "ethtool ${network_device}" "${OUTPUT_FILE_ETHTOOL}"
++		call_run_command "ethtool -k ${network_device}" "${OUTPUT_FILE_ETHTOOL}"
++		call_run_command "ethtool -a ${network_device}" "${OUTPUT_FILE_ETHTOOL}"
++		call_run_command "ethtool -c ${network_device}" "${OUTPUT_FILE_ETHTOOL}"
++		call_run_command "ethtool -g ${network_device}" "${OUTPUT_FILE_ETHTOOL}"
++		call_run_command "ethtool -i ${network_device}" "${OUTPUT_FILE_ETHTOOL}"
++		call_run_command "ethtool -l ${network_device}" "${OUTPUT_FILE_ETHTOOL}"
++		call_run_command "ethtool -P ${network_device}" "${OUTPUT_FILE_ETHTOOL}"
++		call_run_command "ethtool -S ${network_device}" "${OUTPUT_FILE_ETHTOOL}"
++		call_run_command "ethtool -T ${network_device}" "${OUTPUT_FILE_ETHTOOL}"
++	    done
++	else
++	    pr_syslog_stdout "8 of ${COLLECTION_COUNT}: Collecting ethtool output skipped - no devices"
++	fi
++    else
++	pr_syslog_stdout "8 of ${COLLECTION_COUNT}: Collecting ethtool output skipped - not available"
++    fi
++
++    pr_log_stdout " "
++}
++
++########################################
++collect_tc() {
++    local network_devices
++    local network_device
++
++    network_devices=$(ls /sys/class/net 2>/dev/null)
++    if which tc >/dev/null 2>&1; then
++	if test -n "${network_devices}"; then
++	    pr_syslog_stdout "9 of ${COLLECTION_COUNT}: Collecting tc output"
++	    for network_device in ${network_devices}; do
++		call_run_command "tc -s qdisc show dev ${network_device}" "${OUTPUT_FILE_TC}"
++	    done
++	else
++	    pr_syslog_stdout "9 of ${COLLECTION_COUNT}: Collecting tc output skipped - no devices"
++	fi
++    else
++	pr_syslog_stdout "9 of ${COLLECTION_COUNT}: Collecting tc output skipped - not available"
++    fi
++
++    pr_log_stdout " "
++}
++
++########################################
++collect_bridge() {
++    local network_devices
++    local network_device
++
++    network_devices=$(ls /sys/class/net 2>/dev/null)
++    if which bridge >/dev/null 2>&1; then
++	if test -n "${network_devices}"; then
++	    pr_syslog_stdout "10 of ${COLLECTION_COUNT}: Collecting bridge output"
++	    for network_device in ${network_devices}; do
++		call_run_command "bridge -d link show dev ${network_device}" "${OUTPUT_FILE_BRIDGE}"
++		call_run_command "bridge -s fdb show dev ${network_device}" "${OUTPUT_FILE_BRIDGE}"
++		call_run_command "bridge -d mdb show dev ${network_device}" "${OUTPUT_FILE_BRIDGE}"
++	    done
++	else
++	    pr_syslog_stdout "10 of ${COLLECTION_COUNT}: Collecting bridge output skipped - no devices"
++	fi
++    else
++	pr_syslog_stdout "10 of ${COLLECTION_COUNT}: Collecting bridge output skipped - not available"
++    fi
++
++    pr_log_stdout " "
++}
++
+ ########################################
+ # OpenVSwitch
+ collect_ovs() {
+@@ -772,7 +872,7 @@ collect_ovs() {
+             :ovsdb-client dump\
+             "
+     if test -n "${br_list}"; then
+-        pr_syslog_stdout "8 of ${COLLECTION_COUNT}: Collecting OpenVSwitch output"
++        pr_syslog_stdout "11 of ${COLLECTION_COUNT}: Collecting OpenVSwitch output"
+         IFS=:
+           for ovscmd in ${ovscmds}; do
+             IFS=${ifs_orig} call_run_command "${ovscmd}" "${OUTPUT_FILE_OVS}.out"
+@@ -791,7 +891,7 @@ collect_ovs() {
+          IFS="${ifs_orig}"
+         done
+     else
+-        pr_syslog_stdout "8 of ${COLLECTION_COUNT}: Collecting OpenVSwitch output skipped"
++        pr_syslog_stdout "11 of ${COLLECTION_COUNT}: Collecting OpenVSwitch output skipped"
+     fi
+ 
+     pr_log_stdout " "
+@@ -804,12 +904,12 @@ collect_domain_xml() {
+ 
+     domain_list=$(virsh list --all --name)
+     if test -n "${domain_list}"; then
+-        pr_syslog_stdout "9 of ${COLLECTION_COUNT}: Collecting domain xml files"
++        pr_syslog_stdout "12 of ${COLLECTION_COUNT}: Collecting domain xml files"
+ 	  for domain in ${domain_list}; do
+ 	    call_run_command "virsh dumpxml ${domain}" "${OUTPUT_FILE_XML}_${domain}.xml"
+           done
+     else
+-        pr_syslog_stdout "9 of ${COLLECTION_COUNT}: Collecting domain xml files skipped"
++        pr_syslog_stdout "12 of ${COLLECTION_COUNT}: Collecting domain xml files skipped"
+     fi
+ 
+     pr_log_stdout " "
+@@ -823,23 +923,23 @@ collect_docker() {
+     # call docker inspect for all containers
+     item_list=$(docker ps -qa)
+     if test -n "${item_list}"; then
+-        pr_syslog_stdout "10a of ${COLLECTION_COUNT}: Collecting docker container output"
++        pr_syslog_stdout "13a of ${COLLECTION_COUNT}: Collecting docker container output"
+         for item in ${item_list}; do
+             call_run_command "docker inspect ${item}" "${OUTPUT_FILE_DOCKER}"
+         done
+     else
+-        pr_syslog_stdout "10a of ${COLLECTION_COUNT}: Collecting docker container output skipped"
++        pr_syslog_stdout "13a of ${COLLECTION_COUNT}: Collecting docker container output skipped"
+     fi
+ 
+     # call docker inspect for all networks
+     item_list=$(docker network ls -q)
+     if test -n "${item_list}"; then
+-        pr_syslog_stdout "10b of ${COLLECTION_COUNT}: Collecting docker network output"
++        pr_syslog_stdout "13b of ${COLLECTION_COUNT}: Collecting docker network output"
+         for item in ${item_list}; do
+             call_run_command "docker network inspect ${item}" "${OUTPUT_FILE_DOCKER}"
+         done
+     else
+-        pr_syslog_stdout "10b of ${COLLECTION_COUNT}: Collecting docker network output skipped"
++        pr_syslog_stdout "13b of ${COLLECTION_COUNT}: Collecting docker network output skipped"
+     fi
+ 
+     pr_log_stdout " "
+@@ -849,7 +949,7 @@ collect_docker() {
+ collect_nvme() {
+     local NVME
+ 
+-    pr_syslog_stdout "11 of ${COLLECTION_COUNT}: Collecting nvme output"
++    pr_syslog_stdout "14 of ${COLLECTION_COUNT}: Collecting nvme output"
+     call_run_command "nvme list" "${OUTPUT_FILE_NVME}"
+ 
+     for NVME in /dev/nvme[0-9]*; do
+@@ -1150,6 +1250,12 @@ collect_configfiles
+ 
+ collect_osaoat
+ 
++collect_ethtool
++
++collect_tc
++
++collect_bridge
++
+ collect_ovs
+ 
+ collect_domain_xml
+diff --git a/scripts/dbginfo.sh.1 b/scripts/dbginfo.sh.1
+index 9a97b42..6957d83 100644
+--- a/scripts/dbginfo.sh.1
++++ b/scripts/dbginfo.sh.1
+@@ -52,7 +52,7 @@ Sample invocation:
+ .br
+ dbginfo.sh: Debug information script version %S390_TOOLS_VERSION%
+ .br
+-Copyright IBM Corp. 2002, 2018
++Copyright IBM Corp. 2002, 2019
+ .PP
+ Hardware platform     = s390x
+ .br
+@@ -60,36 +60,44 @@ Kernel version        = <kernel\-version>
+ .br
+ Runtime environment   = z/VM
+ .PP
+-1 of 12: Collecting command output
++1 of 15: Collecting command output
+ .PP
+-2 of 12: Collecting z/VM command output
++2 of 15: Collecting z/VM command output
+ .PP
+-3 of 12: Collecting procfs
++3 of 15: Collecting procfs
+ .PP
+-4 of 12: Collecting sysfs
++4 of 15: Collecting sysfs
+ .PP
+-5 of 12: Collecting log files
++5 of 15: Collecting log files
+ .PP
+-6 of 12: Collecting config files
++6 of 15: Collecting config files
+ .PP
+-7 of 12: Collecting osa oat output skipped \- not available
++7 of 15: Collecting osa oat output skipped \- not available
+ .PP
+-8 of 12: Collecting OpenVSwitch output
++8 of 15: Collecting ethtool output
+ .PP
+-9 of 12: Collecting domain xml files
++9 of 15: Collecting tc output
++.pp
++10 of 15: Collecting bridge output
++.pp
++11 of 15: Collecting OpenVSwitch output
+ .PP
+-10a of 12: Collecting docker container output
+-10b of 12: Collecting docker network output
++12 of 15: Collecting domain xml files
+ .PP
+-11 of 12: Collecting nvme output
++13a of 15: Collecting docker container output
++13b of 15: Collecting docker network output
+ .PP
+-12 of 12: Postprocessing
++14 of 15: Collecting nvme output
++.PP
++15 of 15: Postprocessing
+ .PP
+ Finalizing: Creating archive with collected data
+ .PP
+ Collected data was saved to:
+ .br
+- >>  /data\-collection/DBGINFO\-2015\-02\-26\-21\-39\-16\-host\-012345.tgz  <<
++ >>  /data\-collection/DBGINFO\-2019\-08\-19\-21\-39\-16\-host\-012345.tgz  <<
++.br
++Review the collected data before sending to your service organization.
+ .SH HINTS
+ Run the script with root authority.
+ .br
+-- 
+2.21.1
+
+
+From 1d3f64e1f8f91deb43aa75777f27d434d0c4e6f2 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dan=20Hor=C3=A1k?= <dan@danny.cz>
+Date: Thu, 16 Apr 2020 11:43:59 +0200
+Subject: [PATCH 120/120] zipl/libc: Fix potential buffer overflow in printf
+ (#1807997)
+
+Description:   zipl/libc: Fix potential buffer overflow in printf
+Symptom:       Crash of the zipl boot loader during boot.
+Problem:       The zipl boot loaders have their own minimalistic libc
+               implementation. In it printf and sprintf use vsprintf for string
+               formatting. Per definition vsprintf assumes that the buffer it
+               writes to is large enough to contain the formatted string and
+               performs no size checks. This is problematic for the boot
+               loaders because the buffer they use are often allocated on the
+               stack. Thus even small changes to the string format can
+               potentially cause buffer overflows on the stack.
+Solution:      Implement vsnprintf and make use of it.
+Reproduction:  Use printf to print a string with >81 characters (exact number
+               depends on the stack layout/compiler used).
+Upstream-ID:   6fe9e6c55c69c14971dca55551009f5060418aae
+Upstream-ID:   8874b908254c47c8a6fd7a1aca2c7371c11035c4
+Upstream-ID:   f7430027b41d5ad6220e962a179c2a5213330a44
+Upstream-ID:   36fed0e6c6590631c4ce1707c8fe3c3397bcce4d
+---
+ zipl/boot/libc.c      | 380 +++++++++++++++++++++++++++++-------------
+ zipl/boot/libc.h      |   5 +-
+ zipl/boot/menu.c      |   2 +-
+ zipl/boot/menu.h      |   1 -
+ zipl/boot/tape2dump.c |   2 +-
+ 5 files changed, 269 insertions(+), 121 deletions(-)
+
+diff --git a/zipl/boot/libc.c b/zipl/boot/libc.c
+index fd9d1a3..7b768cc 100644
+--- a/zipl/boot/libc.c
++++ b/zipl/boot/libc.c
+@@ -56,6 +56,26 @@ void *memcpy(void *dest, const void *src, unsigned long n)
+ 	return dest;
+ }
+ 
++/*
++ * Move @n bytes of memory from @src to @dest. The memory regions may overlap.
++ */
++void *memmove(void *dest, const void *src, unsigned long n)
++{
++	const char *s = src;
++	char *d = dest;
++
++	if (s < d) {
++		d += n;
++		s += n;
++		while (n--)
++			*--d = *--s;
++	} else {
++		while (n--)
++			*d++ = *s++;
++	}
++	return dest;
++}
++
+ /*
+  * Copy string
+  */
+@@ -103,81 +123,6 @@ int strncmp(const char *s1, const char *s2, unsigned long count)
+ 	return 0;
+ }
+ 
+-/*
+- * Convert number to string
+- *
+- * Parameters:
+- *
+- * - buf:   Output buffer
+- * - base:  Base used for formatting (e.g. 10 or 16)
+- * - val:   Number to format
+- * - zero:  If > 0, fill with leading zeros, otherwise use blanks
+- * - count: Minimum number of characters used for output string
+- */
+-static int num_to_str(char *buf, int base, unsigned long val, int zero,
+-		      unsigned long count)
+-{
+-	static const char conv_vec[] = {'0', '1', '2', '3', '4', '5', '6', '7',
+-					'8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
+-	unsigned long num = 0, val_work = val, in_number = 1;
+-	int i;
+-
+-	/* Count number of characters needed for number */
+-	do {
+-		num++;
+-		val_work /= base;
+-	} while (val_work);
+-	/* Real character number overwrites count */
+-	if (count < num)
+-		count = num;
+-	/* Format number */
+-	for (i = count - 1; i >= 0; i--) {
+-		if (in_number) {
+-			buf[i] = conv_vec[val % base];
+-			val /= base;
+-			in_number = val ? 1 : 0;
+-		} else {
+-			buf[i] = zero ? '0' : ' ';
+-		}
+-	}
+-	buf[count] = 0;
+-	return count;
+-}
+-
+-/*
+- * Convert string to string with indentation
+- */
+-static int str_to_str(char *buf, const char *str, unsigned long count)
+-{
+-	unsigned long size;
+-
+-	size = strlen(str);
+-	if (count < size)
+-		count = size;
+-	else
+-		memset(buf, ' ', count - size);
+-	strcpy(buf + (count - size), str);
+-	return count;
+-}
+-
+-/*
+- * Convert string to number with given base
+- */
+-unsigned long strtoul(const char *nptr, char **endptr, int base)
+-{
+-	unsigned long val = 0;
+-
+-	while (isdigit(*nptr)) {
+-		if (val != 0)
+-			val *= base;
+-		val += *nptr - '0';
+-		nptr++;
+-	}
+-	if (endptr)
+-		*endptr = (char *) nptr;
+-	return val;
+-}
+-
+ /*
+  * Convert ebcdic string to number with given base
+  */
+@@ -196,79 +141,282 @@ unsigned long ebcstrtoul(char *nptr, char **endptr, int base)
+ 	return val;
+ }
+ 
+-/*
+- * Convert string to number with given base
+- */
+-static int sprintf_fmt(char type, char *buf, unsigned long val, int zero,
+-		       int count)
++static int skip_atoi(const char **c)
++{
++	int i = 0;
++
++	do {
++		i = i*10 + *((*c)++) - '0';
++	} while (isdigit(**c));
++
++	return i;
++}
++
++enum format_type {
++	FORMAT_TYPE_NONE,
++	FORMAT_TYPE_STR,
++	FORMAT_TYPE_ULONG,
++};
++
++struct printf_spec {
++	unsigned int	type:8;		/* format_type enum */
++	signed int	field_width:24;	/* width of output field */
++	unsigned int	zeropad:1;	/* pad numbers with zero */
++	unsigned int	base:8;		/* number base, 8, 10 or 16 only */
++	signed int	precision:16;	/* # of digits/chars */
++};
++
++#define FIELD_WIDTH_MAX ((1 << 23) - 1)
++
++static int format_decode(const char *fmt, struct printf_spec *spec)
+ {
+-	switch (type) {
++	const char *start = fmt;
++
++	spec->type = FORMAT_TYPE_NONE;
++	while (*fmt) {
++		if (*fmt == '%')
++			break;
++		fmt++;
++	}
++
++	/* return current non-format string */
++	if (fmt != start || !*fmt)
++		return fmt - start;
++
++	/* first char is '%', skip it */
++	fmt++;
++	if (*fmt == '0') {
++		spec->zeropad = 1;
++		fmt++;
++	}
++
++	spec->field_width = -1;
++	if (isdigit(*fmt))
++		spec->field_width = skip_atoi(&fmt);
++
++	spec->precision = -1;
++	if (*fmt == '.') {
++		fmt++;
++		if (isdigit(*fmt))
++			spec->precision = skip_atoi(&fmt);
++	}
++
++	/* always use long form, i.e. ignore long qualifier */
++	if (*fmt == 'l')
++		fmt++;
++
++	switch (*fmt) {
+ 	case 's':
+-		return str_to_str(buf, (const char *) val, count);
+-	case 'x':
+-		return num_to_str(buf, 16, val, zero, count);
++		spec->type = FORMAT_TYPE_STR;
++		break;
++
++	case 'o':
++		spec->base = 8;
++		spec->type = FORMAT_TYPE_ULONG;
++		break;
++
+ 	case 'u':
+-		return num_to_str(buf, 10, val, zero, count);
++		spec->base = 10;
++		spec->type = FORMAT_TYPE_ULONG;
++		break;
++
++	case 'x':
++		spec->base = 16;
++		spec->type = FORMAT_TYPE_ULONG;
++		break;
++
+ 	default:
+ 		libc_stop(EINTERNAL);
+ 	}
+-	return 0;
++
++	return ++fmt - start;
++}
++
++static char *string(char *buf, char *end, const char *s,
++		    struct printf_spec *spec)
++{
++	int limit = spec->precision;
++	int len = 0;
++	int spaces;
++
++	/* Copy string to buffer */
++	while (limit--) {
++		char c = *s++;
++		if (!c)
++			break;
++		if (buf < end)
++			*buf = c;
++		buf++;
++		len++;
++	}
++
++	/* right align if necessary */
++	if (len < spec->field_width && buf < end) {
++		spaces = spec->field_width - len;
++		if (spaces >= end - buf)
++			spaces = end - buf;
++		memmove(buf + spaces, buf, len);
++		memset(buf, ' ', spaces);
++		buf += spaces;
++	}
++
++	return buf;
++}
++
++static char *number(char *buf, char *end, unsigned long val,
++		    struct printf_spec *spec)
++{
++	/* temporary buffer to prepare the string.
++	 * Worst case: base = 8 -> 3 bits per char -> 2.67 chars per byte */
++	char tmp[3 * sizeof(val)];
++	static const char vec[] = {'0', '1', '2', '3', '4', '5', '6', '7',
++				   '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
++	int field_width = spec->field_width;
++	int precision = spec->precision;
++	int len;
++
++	/* prepare string in reverse order */
++	len = 0;
++	while (val) {
++		tmp[len++] = vec[val % spec->base];
++		val /= spec->base;
++	}
++
++	if (len > precision)
++		precision = len;
++
++	field_width -= precision;
++	while (field_width-- > 0) {
++		char c = spec->zeropad ? '0' : ' ';
++		if (buf < end)
++			*buf = c;
++		buf++;
++	}
++
++	/* needed if no field width but a precision is given */
++	while (len < precision--) {
++		if (buf < end)
++			*buf = '0';
++		buf++;
++	}
++
++	while (len-- > 0) {
++		if (buf < end)
++			*buf = tmp[len];
++		buf++;
++	}
++
++	return buf;
+ }
+ 
+ /*
+- * Print formated string (va version)
++ * vsnprintf - Format string and place in a buffer
++ *
++ * This funcion only supports a subset of format options defined in the
++ * C standard, i.e.
++ * specifiers:
++ *	* %s (strings)
++ *	* %o (unsigned int octal)
++ *	* %u (unsigned int decimal)
++ *	* %x (unsigned int hexadecimal)
++ *
++ * length modifier:
++ *	* 'l' (ignored, see below)
++ *
++ * flag:
++ *	* '0' (zero padding for integers)
++ *
++ * precision and field width as integers, i.e. _not_ by asterix '*'.
++ *
++ * The integer specifiers (o, u and, x) always use the long form, i.e.
++ * assume the argument to be of type 'unsigned long int'.
++ *
++ * Returns the number of characters the function would have generated for
++ * the given input (excluding the trailing '\0'. If the return value is
++ * greater than or equal @size the resulting string is trunctuated.
+  */
+-static void vsprintf(char *str, const char *fmt, va_list va)
++static int vsnprintf(char *buf, unsigned long size, const char *fmt,
++		     va_list args)
+ {
+-	unsigned long val, zero, count;
+-	char *fmt_next;
++	struct printf_spec spec = {0};
++	char *str, *end;
+ 
+-	do {
+-		if (*fmt == '%') {
+-			fmt++;
+-			if (*fmt == '0') {
+-				zero = 1;
+-				fmt++;
+-			} else {
+-				zero = 0;
++	str = buf;
++	end = buf + size;
++
++	/* use negative (large positive) buffer sizes as indication for
++	 * unknown/unlimited buffer sizes. */
++	if (end < buf) {
++		end = ((void *)-1);
++		size = end - buf;
++	}
++
++	while (*fmt) {
++		const char *old_fmt = fmt;
++		int read = format_decode(fmt, &spec);
++		int copy;
++
++		fmt += read;
++
++		switch (spec.type) {
++		case FORMAT_TYPE_NONE:
++			copy = read;
++			if (str < end) {
++				if (copy > end - str)
++					copy = end - str;
++				memcpy(str, old_fmt, copy);
+ 			}
+-			/* No number found by strtoul: count=0 fmt_next=fmt */
+-			count = strtoul(fmt, &fmt_next, 10);
+-			fmt = fmt_next;
+-			if (*fmt == 'l')
+-				fmt++;
+-			val = va_arg(va, unsigned long);
+-			str += sprintf_fmt(*fmt, str, val, zero, count);
+-			fmt++;
+-		} else {
+-			*str++ = *fmt++;
++			str += read;
++			break;
++
++		case FORMAT_TYPE_STR:
++			str = string(str, end, va_arg(args, char *), &spec);
++			break;
++
++		case FORMAT_TYPE_ULONG:
++			str = number(str, end, va_arg(args, unsigned long),
++				     &spec);
++			break;
+ 		}
+-	} while (*fmt);
+-	*str = 0;
++	}
++
++	if (size) {
++		if (str < end)
++			*str = '\0';
++		else
++			end[-1] = '\0';
++	}
++	return str - buf;
+ }
+ 
+ /*
+- * Write formated string to string
++ * Write formatted string to buffer
+  */
+-void sprintf(char *str, const char *fmt, ...)
++void snprintf(char *buf, unsigned long size, const char *fmt, ...)
+ {
+ 	va_list va;
+ 
+ 	va_start(va, fmt);
+-	vsprintf(str, fmt, va);
++	vsnprintf(buf, size, fmt, va);
+ 	va_end(va);
+ }
+ 
+ /*
+- * Print formated string
++ * Print formatted string to console
+  */
+ void printf(const char *fmt, ...)
+ {
+-	char buf[81];
++	char buf[LINE_LENGTH + 1];
++	int len;
+ 	va_list va;
+ 
+ 	va_start(va, fmt);
+-	vsprintf(buf, fmt, va);
++	len = vsnprintf(buf, sizeof(buf), fmt, va);
++	if (len > LINE_LENGTH) {
++		buf[LINE_LENGTH - 1] = '.';
++		buf[LINE_LENGTH - 2] = '.';
++		buf[LINE_LENGTH - 3] = '.';
++	}
+ 	sclp_print(buf);
+ 	va_end(va);
+ }
+diff --git a/zipl/boot/libc.h b/zipl/boot/libc.h
+index d66d230..2bd5063 100644
+--- a/zipl/boot/libc.h
++++ b/zipl/boot/libc.h
+@@ -39,6 +39,7 @@
+ #define ENOTTY		25	/* Not a typewriter */
+ 
+ #define MIB	(1024ULL * 1024)
++#define LINE_LENGTH 80 /* max line length printed by printf */
+ 
+ typedef unsigned long long uint64_t;
+ typedef unsigned int uint32_t;
+@@ -46,12 +47,12 @@ typedef unsigned short uint16_t;
+ typedef unsigned char uint8_t;
+ 
+ void printf(const char *, ...);
+-void sprintf(char *, const char *, ...);
++void snprintf(char *buf, unsigned long size, const char *fmt, ...);
+ void *memcpy(void *, const void *, unsigned long);
++void *memmove(void *, const void *, unsigned long);
+ void *memset(void *, int c, unsigned long);
+ char *strcat(char *, const char *);
+ int strncmp(const char *, const char *, unsigned long);
+-unsigned long strtoul(const char *, char **, int);
+ unsigned long ebcstrtoul(char *, char **, int);
+ int strlen(const char *);
+ char *strcpy(char *, const char *);
+diff --git a/zipl/boot/menu.c b/zipl/boot/menu.c
+index 7187156..e668bb9 100644
+--- a/zipl/boot/menu.c
++++ b/zipl/boot/menu.c
+@@ -184,7 +184,7 @@ boot:
+ 			(void *)&__stage2_params + TEXT_OFFSET));
+ 
+ 	/* append 'BOOT_IMAGE=<num>' to parmline */
+-	sprintf(endstring, " BOOT_IMAGE=%u", value);
++	snprintf(endstring, sizeof(endstring), " BOOT_IMAGE=%u", value);
+ 	if ((strlen(cmd_line_extra) + strlen(endstring)) < COMMAND_LINE_SIZE)
+ 		strcat(cmd_line_extra, endstring);
+ 
+diff --git a/zipl/boot/menu.h b/zipl/boot/menu.h
+index edfe240..84d27aa 100644
+--- a/zipl/boot/menu.h
++++ b/zipl/boot/menu.h
+@@ -18,7 +18,6 @@
+ /* max command line length */
+ #define COMMAND_LINE_SIZE	        896
+ #define BOOT_MENU_ENTRIES		63
+-#define LINE_LENGTH                     80
+ #define PARAM_SIZE                      8
+ #define TEXT_OFFSET                     4
+ 
+diff --git a/zipl/boot/tape2dump.c b/zipl/boot/tape2dump.c
+index e9c1764..3c4ee63 100644
+--- a/zipl/boot/tape2dump.c
++++ b/zipl/boot/tape2dump.c
+@@ -184,7 +184,7 @@ static void progress_print_disp(unsigned long addr)
+ 
+ 	if (addr % (1024 * 1024 * 16) != 0)
+ 		return;
+-	sprintf(msg, "%08u", addr >> 20);
++	snprintf(msg, sizeof(msg), "%08u", addr >> 20);
+ 	ccw_load_display(msg);
+ }
+ 
+-- 
+2.21.1
 
