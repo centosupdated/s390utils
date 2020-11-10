@@ -5,7 +5,7 @@ Name:           s390utils
 Summary:        Utilities and daemons for IBM z Systems
 Group:          System Environment/Base
 Version:        2.2.0
-Release:        4%{?dist}
+Release:        5%{?dist}
 Epoch:          2
 License:        MIT
 ExclusiveArch:  s390 s390x
@@ -28,8 +28,11 @@ Source16:       ccw_init
 Source17:       ccw.udev
 Source21:       normalize_dasd_arg
 
+# https://bugzilla.redhat.com/show_bug.cgi?id=1612968
 Patch0:         s390-tools-2.2.0-zkey.patch
 Patch1:         s390-tools-2.2.0-hardening.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1792954
+Patch2:         s390-tools-2.2.0-zkey-fix-listing.patch
 
 Patch1000:      cmsfs-1.1.8-warnings.patch
 Patch1001:      cmsfs-1.1.8-kernel26.patch
@@ -58,6 +61,7 @@ be used together with the zSeries (s390) Linux kernel and device drivers.
 # Fedora/RHEL changes
 %patch0 -p1
 %patch1 -p1 -b .hardening
+%patch2 -p1
 
 #
 # cmsfs
@@ -799,6 +803,10 @@ User-space development files for the s390/s390x architecture.
 
 
 %changelog
+* Mon Jan 27 2020 Dan Horák <dhorak@redhat.com> - 2:2.2.0-5
+- zkey: Fix listing of keys on file systems reporting DT_UNKNOWN (#1792954)
+- Resolves: #1792954
+
 * Thu May 30 2019 Dan Horák <dhorak@redhat.com> - 2:2.2.0-4
 - add zkey-cryptsetup tool (#1612968)
 - Resolves: #1612968
