@@ -9,7 +9,7 @@ Name:           s390utils
 Summary:        Utilities and daemons for IBM z Systems
 Group:          System Environment/Base
 Version:        2.6.0
-Release:        33%{?dist}
+Release:        33%{?dist}.2
 Epoch:          2
 License:        MIT
 ExclusiveArch:  s390 s390x
@@ -875,6 +875,17 @@ User-space development files for the s390/s390x architecture.
 
 
 %changelog
+* Thu Feb 04 2021 Dan Horák <dhorak@redhat.com> - 2:2.6.0-33.2
+- bump and rebuild
+- Related: #1905085 #1912479 #1917853 #1917854
+
+* Tue Jan 26 2021 Dan Horák <dhorak@redhat.com> - 2:2.6.0-33.1
+- lscpumf: adjust output for raw event number (#1917854)
+- dasdfmt: Fix bad file descriptor error when running on symlinks (#1917853)
+- zcryptstats: Fix handling of partial results with many domains (#1912479)
+- libdasd: Fix dasd_get_host_access_count() (#1905085)
+- Resolves: #1905085 #1912479 #1917853 #1917854
+
 * Fri Jul 31 2020 Dan Horák <dhorak@redhat.com> - 2:2.6.0-33
 - cpacfstats: Bugfix to remove libpfm from cpacfstats (#1861779)
 - Resolves: (#1861779)
