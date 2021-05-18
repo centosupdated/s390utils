@@ -1,15 +1,15 @@
 %define cmsfsver 1.1.8c
 %define vipaver 2.1.0
 
+# secure boot support is for RHEL only
 %if 0%{?rhel} >= 8
 %global signzipl 1
 %endif
 
 Name:           s390utils
 Summary:        Utilities and daemons for IBM z Systems
-Group:          System Environment/Base
-Version:        2.6.0
-Release:        33%{?dist}.2
+Version:        2.15.1
+Release:        5%{?dist}
 Epoch:          2
 License:        MIT
 ExclusiveArch:  s390 s390x
@@ -29,32 +29,30 @@ Source15:       device_cio_free.service
 Source16:       ccw_init
 Source17:       ccw.udev
 Source21:       normalize_dasd_arg
-Source22:       00-zipl-prepare.install
-Source23:       20-zipl-kernel.install
-Source24:       52-zipl-rescue.install
-Source25:       91-zipl.install
+Source23:       00-zipl-prepare.install
+Source24:       20-zipl-kernel.install
+Source25:       52-zipl-rescue.install
+Source26:       91-zipl.install
 
-# for secure boot
 %if 0%{?signzipl}
 %define pesign_name redhatsecureboot302
 %endif
 
-# backported stuff for RHEL
-Patch0:         s390-tools-rhel.patch
-# BLS support in zipl
 # change the defaults to match Fedora environment
-Patch100:       s390-tools-zipl-invert-script-options.patch
-# https://bugzilla.redhat.com/show_bug.cgi?id=1640968
-Patch102:       s390-tools-zipl-sort-like-rpm.patch
-# https://bugzilla.redhat.com/show_bug.cgi?id=1772054
-Patch103:       s390-tools-zipl-bls-loadaddr.patch
+Patch0:         s390-tools-zipl-invert-script-options.patch
+Patch1:         s390-tools-zipl-blscfg-rpm-nvr-sort.patch
+
+# backported fixes
+Patch100:       s390utils-2.15.1-rhel.patch
 
 Patch1000:      cmsfs-1.1.8-warnings.patch
 Patch1001:      cmsfs-1.1.8-kernel26.patch
 Patch1002:      cmsfs-1.1.8-use-detected-filesystem-block-size-on-FBA-devices.patch
+Patch1003:      cmsfs-1.1.8-args.patch
 
 Patch2000:      src_vipa-2.1.0-deprecate.patch
 
+Requires:       s390utils-core = %{epoch}:%{version}-%{release}
 Requires:       s390utils-base = %{epoch}:%{version}-%{release}
 Requires:       s390utils-osasnmpd = %{epoch}:%{version}-%{release}
 Requires:       s390utils-cpuplugd = %{epoch}:%{version}-%{release}
@@ -64,7 +62,6 @@ Requires:       s390utils-ziomon = %{epoch}:%{version}-%{release}
 Requires:       s390utils-cmsfs = %{epoch}:%{version}-%{release}
 
 BuildRequires:  gcc-c++
-BuildRequires:  rpm-devel
 
 %description
 This is a meta package for installing the default s390-tools sub packages.
@@ -77,13 +74,11 @@ be used together with the zSeries (s390) Linux kernel and device drivers.
 %prep
 %setup -q -n s390-tools-%{version} -a 4 -a 6
 
-# Backported stuff for RHEL
-%patch0 -p1
+# Fedora/RHEL changes
+%patch0 -p1 -b .zipl-invert-script-options
+%patch1 -p1 -b .blscfg-rpm-nvr-sort
 
-# BLS support in zipl
-%patch100 -p1 -b .zipl-invert-script-options
-%patch102 -p1 -b .zipl-sort-like-rpm
-%patch103 -p1 -b .zipl-bls-loadaddr
+%patch100 -p1
 
 #
 # cmsfs
@@ -97,6 +92,9 @@ pushd cmsfs-%{cmsfsver}
 
 # use detected filesystem block size (#651012)
 %patch1002 -p1 -b .use-detected-block-size
+
+# fix args processing (#1866872)
+%patch1003 -p1 -b .args
 popd
 
 #
@@ -141,7 +139,7 @@ popd
 %install
 make install \
         HAVE_DRACUT=1 \
-        DESTDIR=$RPM_BUILD_ROOT \
+        DESTDIR=%{buildroot} \
         BINDIR=/usr/sbin \
         SYSTEMDSYSTEMUNITDIR=%{_unitdir} \
         DISTRELEASE=%{release} \
@@ -159,66 +157,154 @@ else
 fi
 %endif
 
-mkdir -p $RPM_BUILD_ROOT{/boot,%{_udevrulesdir},%{_sysconfdir}/{profile.d,sysconfig},%{_prefix}/lib/modules-load.d}
-install -p -m 644 zipl/boot/tape0.bin $RPM_BUILD_ROOT/boot/tape0
-install -p -m 755 %{SOURCE5} $RPM_BUILD_ROOT%{_sbindir}
-install -p -m 755 %{SOURCE13} $RPM_BUILD_ROOT%{_sbindir}
-install -p -m 755 %{SOURCE21} $RPM_BUILD_ROOT%{_sbindir}
-install -p -m 644 %{SOURCE7} $RPM_BUILD_ROOT%{_udevrulesdir}/56-zfcp.rules
-install -p -m 644 %{SOURCE12} $RPM_BUILD_ROOT%{_udevrulesdir}/56-dasd.rules
+# move tools to searchable dir
+mv %{buildroot}%{_datadir}/s390-tools/netboot/mk-s390image %{buildroot}%{_bindir}
 
-touch $RPM_BUILD_ROOT%{_sysconfdir}/{zfcp.conf,dasd.conf}
+mkdir -p %{buildroot}{/boot,%{_udevrulesdir},%{_sysconfdir}/{profile.d,sysconfig},%{_prefix}/lib/modules-load.d}
+install -p -m 644 zipl/boot/tape0.bin %{buildroot}/boot/tape0
+install -p -m 755 %{SOURCE5} %{buildroot}%{_sbindir}
+install -p -m 755 %{SOURCE13} %{buildroot}%{_sbindir}
+install -p -m 755 %{SOURCE21} %{buildroot}%{_sbindir}
+install -p -m 644 %{SOURCE7} %{buildroot}%{_udevrulesdir}/56-zfcp.rules
+install -p -m 644 %{SOURCE12} %{buildroot}%{_udevrulesdir}/56-dasd.rules
+
+touch %{buildroot}%{_sysconfdir}/{zfcp.conf,dasd.conf}
 
 # upstream udev rules
-install -Dp -m 644 etc/udev/rules.d/*.rules $RPM_BUILD_ROOT%{_udevrulesdir}
+install -Dp -m 644 etc/udev/rules.d/*.rules %{buildroot}%{_udevrulesdir}
 
 # upstream modules config
-install -Dp -m 644 etc/modules-load.d/*.conf $RPM_BUILD_ROOT%{_prefix}/lib/modules-load.d
+install -Dp -m 644 etc/modules-load.d/*.conf %{buildroot}%{_prefix}/lib/modules-load.d
 
 # Install kernel-install scripts
 install -d -m 0755 %{buildroot}%{_prefix}/lib/kernel/install.d/
-install -D -m 0755 -t %{buildroot}%{_prefix}/lib/kernel/install.d/ %{SOURCE22}
 install -D -m 0755 -t %{buildroot}%{_prefix}/lib/kernel/install.d/ zfcpdump/10-zfcpdump.install
 install -D -m 0755 -t %{buildroot}%{_prefix}/lib/kernel/install.d/ %{SOURCE23}
 install -D -m 0755 -t %{buildroot}%{_prefix}/lib/kernel/install.d/ %{SOURCE24}
 install -D -m 0755 -t %{buildroot}%{_prefix}/lib/kernel/install.d/ %{SOURCE25}
+install -D -m 0755 -t %{buildroot}%{_prefix}/lib/kernel/install.d/ %{SOURCE26}
 install -d -m 0755 %{buildroot}%{_sysconfdir}/kernel/install.d/
 install -m 0644 /dev/null %{buildroot}%{_sysconfdir}/kernel/install.d/20-grubby.install
 
 # cmsfs tools must be available in /sbin
 for f in cat lst vol cp ck; do
-    install -p -m 755 cmsfs-%{cmsfsver}/cmsfs${f} $RPM_BUILD_ROOT%{_sbindir}
-    install -p -m 644 cmsfs-%{cmsfsver}/cmsfs${f}.8 $RPM_BUILD_ROOT%{_mandir}/man8
+    install -p -m 755 cmsfs-%{cmsfsver}/cmsfs${f} %{buildroot}%{_sbindir}
+    install -p -m 644 cmsfs-%{cmsfsver}/cmsfs${f}.8 %{buildroot}%{_mandir}/man8
 done
 
 # src_vipa
 pushd src_vipa-%{vipaver}
-make install LIBDIR=%{_libdir} SBINDIR=%{_bindir} INSTROOT=$RPM_BUILD_ROOT LDCONFIG=/bin/true
+make install LIBDIR=%{_libdir} SBINDIR=%{_bindir} INSTROOT=%{buildroot} LDCONFIG=/bin/true
 popd
 
 # install usefull headers for devel subpackage
-mkdir -p $RPM_BUILD_ROOT%{_includedir}/%{name}
-install -p -m 644 include/lib/vtoc.h $RPM_BUILD_ROOT%{_includedir}/%{name}
+mkdir -p %{buildroot}%{_includedir}/%{name}
+install -p -m 644 include/lib/vtoc.h %{buildroot}%{_includedir}/%{name}
 
 # device_cio_free
-install -p -m 755 %{SOURCE14} $RPM_BUILD_ROOT%{_sbindir}
-pushd $RPM_BUILD_ROOT%{_sbindir}
+install -p -m 755 %{SOURCE14} %{buildroot}%{_sbindir}
+pushd %{buildroot}%{_sbindir}
 for lnk in dasd zfcp znet; do
     ln -sf device_cio_free ${lnk}_cio_free
 done
 popd
-install -p -m 644 %{SOURCE15} $RPM_BUILD_ROOT%{_unitdir}
+install -p -m 644 %{SOURCE15} %{buildroot}%{_unitdir}
 
 # ccw
-install -p -m 755 %{SOURCE16} $RPM_BUILD_ROOT/usr/lib/udev/ccw_init
-install -p -m 644 %{SOURCE17} $RPM_BUILD_ROOT%{_udevrulesdir}/81-ccw.rules
+install -p -m 755 %{SOURCE16} %{buildroot}/usr/lib/udev/ccw_init
+install -p -m 644 %{SOURCE17} %{buildroot}%{_udevrulesdir}/81-ccw.rules
 
 # zipl.conf to be ghosted
-touch $RPM_BUILD_ROOT%{_sysconfdir}/zipl.conf
+touch %{buildroot}%{_sysconfdir}/zipl.conf
 
 
 %files
 %doc README.md
+
+# ************************* s390-tools core package  *************************
+#
+%package core
+License:        MIT
+Summary:        S390 core tools
+Requires:       coreutils
+%{?systemd_requires}
+# BRs are covered via the base package
+
+
+%description core
+This package provides minimal set of tools needed to system to boot.
+
+%post core
+%if 0
+# enable in F-31
+%systemd_post device_cio_free.service
+%else
+# explicit enable for upgrade patch from s390utils-base < 2.6.0-4
+systemctl --no-reload preset device_cio_free.service >/dev/null 2>&1 || :
+%endif
+%systemd_post cpi.service
+
+%preun core
+%systemd_preun device_cio_free.service
+%systemd_preun cpi.service
+
+%postun core
+%systemd_postun_with_restart cpi.service
+
+%files core
+%doc README.md zdev/src/chzdev_usage.txt
+%doc LICENSE
+%{_sbindir}/chreipl
+%{_sbindir}/chzdev
+%{_sbindir}/cio_ignore
+%{_sbindir}/dasdfmt
+%{_sbindir}/dasdinfo
+%{_sbindir}/zipl
+%dir /lib/s390-tools/
+/lib/s390-tools/{zipl,chreipl}_helper.*
+/lib/s390-tools/cpictl
+/lib/s390-tools/stage3.bin
+/lib/s390-tools/zdev-root-update
+/lib/s390-tools/zipl.conf
+%ghost %config(noreplace) %{_sysconfdir}/zipl.conf
+%{_unitdir}/cpi.service
+%config(noreplace) %{_sysconfdir}/sysconfig/cpi
+/usr/lib/dracut/modules.d/95zdev/
+%{_mandir}/man5/zipl.conf.5*
+%{_mandir}/man8/chreipl.8*
+%{_mandir}/man8/chzdev.8*
+%{_mandir}/man8/cio_ignore.8*
+%{_mandir}/man8/dasdfmt.8*
+%{_mandir}/man8/dasdinfo.8*
+%{_mandir}/man8/zipl.8*
+
+# Additional Fedora/RHEL specific stuff
+%ghost %config(noreplace) %{_sysconfdir}/dasd.conf
+%ghost %config(noreplace) %{_sysconfdir}/zfcp.conf
+%{_sbindir}/dasdconf.sh
+%{_sbindir}/normalize_dasd_arg
+%{_sbindir}/zfcpconf.sh
+%{_sbindir}/device_cio_free
+%{_sbindir}/dasd_cio_free
+%{_sbindir}/zfcp_cio_free
+%{_sbindir}/znet_cio_free
+%{_unitdir}/device_cio_free.service
+/usr/lib/udev/ccw_init
+%{_udevrulesdir}/40-z90crypt.rules
+%{_udevrulesdir}/56-dasd.rules
+%{_udevrulesdir}/56-zfcp.rules
+%{_udevrulesdir}/59-dasd.rules
+%{_udevrulesdir}/60-readahead.rules
+%{_udevrulesdir}/81-ccw.rules
+%{_udevrulesdir}/90-cpi.rules
+%{_sysconfdir}/kernel/install.d/20-grubby.install
+%{_prefix}/lib/kernel/install.d/00-zipl-prepare.install
+%{_prefix}/lib/kernel/install.d/10-zfcpdump.install
+%{_prefix}/lib/kernel/install.d/20-zipl-kernel.install
+%{_prefix}/lib/kernel/install.d/52-zipl-rescue.install
+%{_prefix}/lib/kernel/install.d/91-zipl.install
+%{_prefix}/lib/modules-load.d/s390-pkey.conf
+
 
 #
 # ************************* s390-tools base package  *************************
@@ -227,17 +313,19 @@ touch $RPM_BUILD_ROOT%{_sysconfdir}/zipl.conf
 # src_vipa is CPL
 License:        MIT and CPL
 Summary:        S390 base tools
-Group:          System Environment/Base
 Requires:       gawk sed coreutils
 Requires:       sysfsutils
 Requires:       sg3_utils
 Requires:       ethtool
+Requires:       tar
+Requires:       s390utils-core = %{epoch}:%{version}-%{release}
 %{?systemd_requires}
 BuildRequires:  perl-generators
 BuildRequires:  ncurses-devel
 BuildRequires:  glibc-static
 BuildRequires:  cryptsetup-devel >= 2.0.3
 BuildRequires:  json-c-devel
+BuildRequires:  rpm-devel
 BuildRequires:  glib2-devel
 
 
@@ -380,45 +468,30 @@ For more information refer to the following publications:
 getent group zkeyadm > /dev/null || groupadd -r zkeyadm
 
 %post base
-%systemd_post cpi.service
-%if 0
-# enable in F-31
-%systemd_post device_cio_free.service
-%else
-# explicit enable for upgrade patch from s390utils-base < 2.6.0-4
-systemctl --no-reload preset device_cio_free.service >/dev/null 2>&1 || :
-%endif
 %systemd_post dumpconf.service
 
 %preun base
-%systemd_preun cpi.service
-%systemd_preun device_cio_free.service
 %systemd_preun dumpconf.service
 
 %postun base
-%systemd_postun_with_restart cpi.service
 %systemd_postun_with_restart dumpconf.service
 
 %files base
-%doc README.md zdev/src/*.txt
-%doc LICENSE
+%doc README.md zdev/src/lszdev_usage.txt
 %{_sbindir}/chccwdev
 %{_sbindir}/chchp
 %{_sbindir}/chcpumf
-%{_sbindir}/chreipl
 %{_sbindir}/chshut
 %{_sbindir}/chzcrypt
-%{_sbindir}/chzdev
-%{_sbindir}/cio_ignore
-%{_sbindir}/dasdfmt
-%{_sbindir}/dasdinfo
 %{_sbindir}/dasdstat
 %{_sbindir}/dasdview
 %{_sbindir}/dbginfo.sh
 %{_sbindir}/fdasd
+%{_sbindir}/hsci
 %{_sbindir}/hyptop
 %{_sbindir}/ip_watcher.pl
 %{_sbindir}/lschp
+%{_sbindir}/lscpumf
 %{_sbindir}/lscss
 %{_sbindir}/lsdasd
 %{_sbindir}/lsqeth
@@ -426,6 +499,7 @@ systemctl --no-reload preset device_cio_free.service >/dev/null 2>&1 || :
 %{_sbindir}/lsreipl
 %{_sbindir}/lsscm
 %{_sbindir}/lsshut
+%{_sbindir}/lsstp
 %{_sbindir}/lstape
 %{_sbindir}/lszcrypt
 %{_sbindir}/lszdev
@@ -446,23 +520,25 @@ systemctl --no-reload preset device_cio_free.service >/dev/null 2>&1 || :
 %{_sbindir}/zcryptstats
 %{_sbindir}/zfcpdbf
 %{_sbindir}/zgetdump
-%{_sbindir}/zipl
 %{_sbindir}/zipl-switch-to-blscfg
 %{_sbindir}/znetconf
 %{_sbindir}/zpcictl
-%{_bindir}/lscpumf
 %{_bindir}/dump2tar
 %{_bindir}/genprotimg
+%{_bindir}/mk-s390image
 %{_bindir}/vmconvert
 %{_bindir}/zkey
 %{_bindir}/zkey-cryptsetup
-%{_unitdir}/cpi.service
 %{_unitdir}/dumpconf.service
 %ghost %config(noreplace) %{_sysconfdir}/zipl.conf
-%config(noreplace) %{_sysconfdir}/sysconfig/cpi
 %config(noreplace) %{_sysconfdir}/sysconfig/dumpconf
-/lib/s390-tools/
-/usr/lib/dracut/modules.d/95zdev/
+/lib/s390-tools/dumpconf
+/lib/s390-tools/lsznet.raw
+%dir /lib/s390-tools/zfcpdump
+/lib/s390-tools/zfcpdump/zfcpdump-initrd
+/lib/s390-tools/znetcontrolunits
+%{_libdir}/libekmfweb.so.*
+%{_libdir}/zkey/zkey-ekmfweb.so
 %{_mandir}/man1/dbginfo.sh.1*
 %{_mandir}/man1/dump2tar.1*
 %{_mandir}/man1/lscpumf.1*
@@ -471,23 +547,20 @@ systemctl --no-reload preset device_cio_free.service >/dev/null 2>&1 || :
 %{_mandir}/man1/zipl-switch-to-blscfg.1*
 %{_mandir}/man1/zkey.1*
 %{_mandir}/man1/zkey-cryptsetup.1*
+%{_mandir}/man1/zkey-ekmfweb.1*
 %{_mandir}/man4/prandom.4*
 %{_mandir}/man5/zipl.conf.5*
 %{_mandir}/man8/chccwdev.8*
 %{_mandir}/man8/chchp.8*
 %{_mandir}/man8/chcpumf.8*
-%{_mandir}/man8/chreipl.8*
 %{_mandir}/man8/chshut.8*
 %{_mandir}/man8/chzcrypt.8*
-%{_mandir}/man8/chzdev.8*
-%{_mandir}/man8/cio_ignore.8*
-%{_mandir}/man8/dasdfmt.8*
-%{_mandir}/man8/dasdinfo.8*
 %{_mandir}/man8/dasdstat.8*
 %{_mandir}/man8/dasdview.8*
 %{_mandir}/man8/dumpconf.8*
 %{_mandir}/man8/fdasd.8*
 %{_mandir}/man8/genprotimg.8.*
+%{_mandir}/man8/hsci.8*
 %{_mandir}/man8/hyptop.8*
 %{_mandir}/man8/lschp.8*
 %{_mandir}/man8/lscss.8*
@@ -497,6 +570,7 @@ systemctl --no-reload preset device_cio_free.service >/dev/null 2>&1 || :
 %{_mandir}/man8/lsreipl.8*
 %{_mandir}/man8/lsscm.8*
 %{_mandir}/man8/lsshut.8*
+%{_mandir}/man8/lsstp.8*
 %{_mandir}/man8/lstape.8*
 %{_mandir}/man8/lszcrypt.8*
 %{_mandir}/man8/lszdev.8*
@@ -513,43 +587,17 @@ systemctl --no-reload preset device_cio_free.service >/dev/null 2>&1 || :
 %{_mandir}/man8/zcryptctl.8*
 %{_mandir}/man8/zcryptstats.8*
 %{_mandir}/man8/zgetdump.8*
-%{_mandir}/man8/zipl.8*
 %{_mandir}/man8/znetconf.8*
 %{_mandir}/man8/zpcictl.8*
 %dir %{_datadir}/s390-tools/
-%{_datadir}/s390-tools/cpumf/
 %{_datadir}/s390-tools/genprotimg/
 %{_datadir}/s390-tools/netboot/
 %dir %attr(0770,root,zkeyadm) %{_sysconfdir}/zkey
 %dir %attr(0770,root,zkeyadm) %{_sysconfdir}/zkey/repository
+%config(noreplace) %attr(0660,root,zkeyadm)%{_sysconfdir}/zkey/kms-plugins.conf
 
-# Additional Redhat specific stuff
+# Additional Fedora/RHEL specific stuff
 /boot/tape0
-%ghost %config(noreplace) %{_sysconfdir}/dasd.conf
-%ghost %config(noreplace) %{_sysconfdir}/zfcp.conf
-%{_sbindir}/dasdconf.sh
-%{_sbindir}/zfcpconf.sh
-%{_sbindir}/dasd_cio_free
-%{_sbindir}/device_cio_free
-%{_sbindir}/zfcp_cio_free
-%{_sbindir}/znet_cio_free
-%{_sbindir}/normalize_dasd_arg
-%{_unitdir}/device_cio_free.service
-/usr/lib/udev/ccw_init
-%{_udevrulesdir}/40-z90crypt.rules
-%{_udevrulesdir}/56-zfcp.rules
-%{_udevrulesdir}/56-dasd.rules
-%{_udevrulesdir}/59-dasd.rules
-%{_udevrulesdir}/60-readahead.rules
-%{_udevrulesdir}/81-ccw.rules
-%{_udevrulesdir}/90-cpi.rules
-%{_sysconfdir}/kernel/install.d/20-grubby.install
-%{_prefix}/lib/kernel/install.d/00-zipl-prepare.install
-%{_prefix}/lib/kernel/install.d/10-zfcpdump.install
-%{_prefix}/lib/kernel/install.d/20-zipl-kernel.install
-%{_prefix}/lib/kernel/install.d/52-zipl-rescue.install
-%{_prefix}/lib/kernel/install.d/91-zipl.install
-%{_prefix}/lib/modules-load.d/s390-pkey.conf
 
 # src_vipa
 %{_bindir}/src_vipa.sh
@@ -561,7 +609,6 @@ systemctl --no-reload preset device_cio_free.service >/dev/null 2>&1 || :
 #
 %package osasnmpd
 Summary:        SNMP sub-agent for OSA-Express cards
-Group:          System Environment/Daemons
 Requires:       net-snmp
 Requires:       psmisc
 BuildRequires:  net-snmp-devel
@@ -581,7 +628,6 @@ ATM Ethernet LAN Emulation in QDIO mode.
 #
 %package mon_statd
 Summary:         Monitoring daemons for Linux in z/VM
-Group:           System Environment/Daemons
 Requires:        coreutils
 %{?systemd_requires}
 
@@ -621,7 +667,6 @@ Monitoring daemons for Linux in z/VM:
 #
 %package cpuplugd
 Summary:         Daemon that manages CPU and memory resources
-Group:           System Environment/Daemons
 %{?systemd_requires}
 BuildRequires: systemd
 
@@ -651,7 +696,6 @@ memory can be increased or decreased exploiting the CMM1 feature.
 #
 %package ziomon
 Summary:        S390 ziomon tools
-Group:          Applications/System
 Requires:       blktrace
 Requires:       coreutils
 Requires:       device-mapper-multipath
@@ -690,7 +734,6 @@ Tool set to collect data for zfcp performance analysis and report.
 #
 %package iucvterm
 Summary:        z/VM IUCV terminal applications
-Group:          Applications/System
 Requires(pre):  shadow-utils
 Requires(post): grep
 Requires(postun): grep
@@ -753,7 +796,6 @@ fi
 %package cmsfs
 License:        GPLv2
 Summary:        CMS file system tools
-Group:          System Environment/Base
 URL:            http://www.casita.net/pub/cmsfs/cmsfs.html
 # Requires:
 
@@ -777,7 +819,6 @@ This package contains the CMS file system tools.
 #
 %package cmsfs-fuse
 Summary:        CMS file system based on FUSE
-Group:          System Environment/Base
 BuildRequires:  fuse-devel
 Requires:       fuse
 
@@ -795,8 +836,8 @@ This package contains the CMS file system based on FUSE.
 #
 %package zdsfs
 Summary:        z/OS data set access based on FUSE
-Group:          System Environment/Base
 BuildRequires:  fuse-devel
+BuildRequires:  libcurl-devel
 Requires:       fuse
 
 %description zdsfs
@@ -811,7 +852,6 @@ This package contains the z/OS data set access based on FUSE.
 #
 %package hmcdrvfs
 Summary:       HMC drive file system based on FUSE
-Group:         System Environment/Base
 BuildRequires: fuse-devel
 Requires:      fuse
 
@@ -830,7 +870,6 @@ to list files and directories.
 #
 %package cpacfstatsd
 Summary:       Monitor and maintain CPACF activity counters
-Group:         System Environment/Base
 Requires(post): systemd
 Requires(preun): systemd
 Requires(postun): systemd
@@ -865,26 +904,46 @@ getent group cpacfstats >/dev/null || groupadd -r cpacfstats
 #
 %package devel
 Summary:        Development files
-Group:          Development/Libraries
+
+Requires: %{name}-base%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description devel
 User-space development files for the s390/s390x architecture.
 
 %files devel
-%{_includedir}/%{name}
+%{_includedir}/%{name}/
+%{_includedir}/ekmfweb/
+%{_libdir}/libekmfweb.so
 
 
 %changelog
-* Thu Feb 04 2021 Dan Horák <dhorak@redhat.com> - 2:2.6.0-33.2
-- bump and rebuild
-- Related: #1905085 #1912479 #1917853 #1917854
+* Fri Mar 12 2021 Dan Horák <dhorak@redhat.com> - 2:2.15.1-5
+- fdasd: Use increased retry count for dasd_reread_partition_table (#1933766)
+- zipl: fix reading 4k disk's geometry (#1933235)
+- Resolves: #1933235 #1933766
 
-* Tue Jan 26 2021 Dan Horák <dhorak@redhat.com> - 2:2.6.0-33.1
-- lscpumf: adjust output for raw event number (#1917854)
-- dasdfmt: Fix bad file descriptor error when running on symlinks (#1917853)
-- zcryptstats: Fix handling of partial results with many domains (#1912479)
-- libdasd: Fix dasd_get_host_access_count() (#1905085)
-- Resolves: #1905085 #1912479 #1917853 #1917854
+* Mon Dec 07 2020 Dan Horák <dhorak@redhat.com> - 2:2.15.1-4
+- zkey: Fix KMS plugin configuration to store APQNs correctly. (#1901968)
+- dasdfmt: Fix bad file descriptor error when running on symlinks (#1901963)
+- zcryptstats: Fix handling of partial results with many domains (#1901962)
+- s390-tools: add hsci tool (#1847434)
+- genprotimg: add host-key document verification support (#1845925)
+- genprotimg: require argument for 'ramdisk' and 'parmfile' options (#1845925)
+- genprotimg: fix two memory leaks (#1845925)
+- genprotimg: abort if one of the recursive targets is failing (#1845925)
+- zdev/lsdasd: Add FC Endpoint Security information (#1723844)
+- Resolves: #1723844 #1845925 #1847434 #1901962 #1901963 #1901968
+
+* Fri Nov 27 2020 Javier Martinez Canillas <javierm@redhat.com> - 2:2.15.1-2
+- add again the 00-zipl-prepare.install script that got dropped (#1902273)
+  Resolves: #1902273
+
+* Wed Nov 04 2020 Dan Horák <dhorak@redhat.com> - 2:2.15.1-2
+- rebased to 2.15.1 (#1851111)
+- implement improved auto LUN scan (#1552697)
+- fix crash when device is missing in cmsfslst (#1866872)
+- introduce s390utils-core to avoid dependency on Perl (#1886201)
+- Resolves: #1851111 #1552697 #1866872 #1886201
 
 * Fri Jul 31 2020 Dan Horák <dhorak@redhat.com> - 2:2.6.0-33
 - cpacfstats: Bugfix to remove libpfm from cpacfstats (#1861779)
