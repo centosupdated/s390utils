@@ -5,7 +5,7 @@ Name:           s390utils
 Summary:        Utilities and daemons for IBM z Systems
 Group:          System Environment/Base
 Version:        1.23.0
-Release:        46%{?dist}.1
+Release:        49%{?dist}
 Epoch:          2
 License:        GPLv2 and GPLv2+ and CPL
 ExclusiveArch:  s390 s390x
@@ -810,9 +810,22 @@ User-space development files for the s390/s390x architecture.
 
 
 %changelog
-* Mon May 18 2020 Dan Horák <dhorak@redhat.com> - 2:1.23.0-46.1
-- zipl/libc: Fix potential buffer overflow in printf (#1834809)
-- Resolves: #1834809
+* Thu Apr 16 2020 Dan Horák <dhorak@redhat.com> - 2:1.23.0-49
+- dbginfo.sh: Collect /proc/kallsyms, issue additional commands (#1972709)
+- zipl/boot: Always clear COMMAND_LINE_EXTRA region (#2015429)
+- vmcp: Change sequence of failed exit (#1858868)
+- Resolves: #1972709 #2015429 #1858868
+
+* Thu Apr 16 2020 Dan Horák <dhorak@redhat.com> - 2:1.23.0-48
+- zipl/libc: Fix potential buffer overflow in printf (#1807997)
+- Resolves: #1807997
+
+* Thu Apr 02 2020 Dan Horák <dhorak@redhat.com> - 2:1.23.0-47
+- fix service order after switching to real root file system (#1790496)
+- dbginfo.sh: Extend data collection (#1814329)
+- zpcictl: Initiate recover after reset (#1814326)
+- zkey: Fix listing of keys on file systems reporting DT_UNKNOWN (#1792955)
+- Resolves: #1790496 #1814329 #1814326 #1792955
 
 * Fri Nov 15 2019 Dan Horák <dhorak@redhat.com> - 2:1.23.0-46
 - libdasd: fix buffer overflow (#1762148)
