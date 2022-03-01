@@ -6,7 +6,7 @@
 Name:           s390utils
 Summary:        Utilities and daemons for IBM z Systems
 Version:        2.19.0
-Release:        1%{?dist}.1
+Release:        2%{?dist}
 Epoch:          2
 License:        MIT
 ExclusiveArch:  s390 s390x
@@ -875,6 +875,10 @@ User-space development files for the s390/s390x architecture.
 
 
 %changelog
+* Tue Dec 14 2021 Dan Horák <dan[at]danny.cz> - 2:2.19.0-2
+- update ccw udev rules for synthetic events (#2027357)
+- Resolves: #2027357
+
 * Tue Nov 23 2021 Dan Horák <dan[at]danny.cz> - 2:2.19.0-1.1
 - rebuild
 - Related: #2022347
