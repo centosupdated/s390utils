@@ -6,7 +6,7 @@
 Name:           s390utils
 Summary:        Utilities and daemons for IBM z Systems
 Version:        2.19.0
-Release:        2%{?dist}
+Release:        2%{?dist}.3
 Epoch:          2
 License:        MIT
 ExclusiveArch:  s390 s390x
@@ -875,6 +875,19 @@ User-space development files for the s390/s390x architecture.
 
 
 %changelog
+* Wed Jul 20 2022 Dan Horák <dhorak@redhat.com> - 2:2.19.0-2.3
+- zkey: KMIP plugin fails to connection to KMIP server (#2109102)
+- Resolves: #2109102
+
+* Tue Jul 12 2022 Dan Horák <dhorak@redhat.com> - 2:2.19.0-2.2
+- hyptop: observable value fluctuations on initial iteration (#2101808)
+- Resolves: #2101808
+
+* Tue May 03 2022 Dan Horák <dhorak@redhat.com> - 2:2.19.0-2.1
+- genprotimg: certificate verification is too strict (#2081271)
+- zkey: fix re-enciphering of EP11 identity key of KMIP plugin (#2081272)
+- Resolves: #2081271 #2081272
+
 * Tue Dec 14 2021 Dan Horák <dan[at]danny.cz> - 2:2.19.0-2
 - update ccw udev rules for synthetic events (#2027357)
 - Resolves: #2027357
