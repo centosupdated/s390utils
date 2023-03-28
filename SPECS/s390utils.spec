@@ -12,7 +12,7 @@
 
 Name:           s390utils
 Summary:        Utilities and daemons for IBM z Systems
-Version:        2.22.0
+Version:        2.25.0
 Release:        2%{?dist}
 Epoch:          2
 License:        MIT
@@ -46,8 +46,8 @@ Source26:       91-zipl.install
 Patch0:         s390-tools-zipl-invert-script-options.patch
 Patch1:         s390-tools-zipl-blscfg-rpm-nvr-sort.patch
 
-# backported fixes
-Patch100:       s390utils-%{version}-rhel.patch
+# upstream fixes/updates
+Patch100:       s390utils-%%{version}-rhel.patch
 
 Patch1000:      cmsfs-1.1.8-warnings.patch
 Patch1001:      cmsfs-1.1.8-kernel26.patch
@@ -82,7 +82,8 @@ be used together with the zSeries (s390) Linux kernel and device drivers.
 %patch0 -p1 -b .zipl-invert-script-options
 %patch1 -p1 -b .blscfg-rpm-nvr-sort
 
-%patch100 -p1
+# upstream fixes/updates
+%%patch100 -p1
 
 #
 # cmsfs
@@ -132,7 +133,6 @@ make \
 %endif
         NO_PIE_LDFLAGS="" \
         BINDIR=/usr/sbin \
-        UDEVRUNDIR=/run/udev \
         DISTRELEASE=%{release} \
         V=1
 
@@ -155,7 +155,6 @@ make install \
         DESTDIR=%{buildroot} \
         BINDIR=/usr/sbin \
         SYSTEMDSYSTEMUNITDIR=%{_unitdir} \
-        UDEVRUNDIR=/run/udev \
         DISTRELEASE=%{release} \
         V=1
 
@@ -353,7 +352,6 @@ BuildRequires:  json-c-devel
 BuildRequires:  rpm-devel
 BuildRequires:  glib2-devel
 BuildRequires:  libxml2-devel
-BuildRequires:  liblockfile-devel
 
 
 %description base
@@ -564,6 +562,11 @@ getent group zkeyadm > /dev/null || groupadd -r zkeyadm
 %config(noreplace) %{_sysconfdir}/sysconfig/dumpconf
 %{_sysconfdir}/mdevctl.d/*
 /usr/lib/dracut/modules.d/99ngdump/
+# own the mdevctl dirs until new release is available
+%dir /usr/lib/mdevctl
+%dir /usr/lib/mdevctl/scripts.d
+%dir /usr/lib/mdevctl/scripts.d/callouts
+/usr/lib/mdevctl/scripts.d/callouts/ap-check
 /lib/s390-tools/dumpconf
 /lib/s390-tools/lsznet.raw
 %dir /lib/s390-tools/zfcpdump
@@ -919,6 +922,7 @@ Requires(preun): systemd
 Requires(postun): systemd
 Requires(pre): shadow-utils
 BuildRequires: systemd
+BuildRequires: systemd-devel
 
 %description cpacfstatsd
 The cpacfstats tools provide a client/server application set to monitor
@@ -1006,6 +1010,20 @@ User-space development files for the s390/s390x architecture.
 
 
 %changelog
+* Fri Feb 03 2023 Dan Horák <dhorak@redhat.com> - 2:2.25.0-2
+- zkey: Support EP11 host library version 4 (#2165811)
+- Resolves: #2165811
+
+* Tue Dec 13 2022 Dan Horák <dhorak@redhat.com> - 2:2.25.0-1
+- rebased to 2.25.0 (#2110312)
+- KVM: Tool to process encrypted Secure Execution guest dumps (#2043851)
+- zipl: Support for Secure Boot IPL and Dump from ECKD DASD (#2043852)
+- zdev: Site-aware device configuration (#2043858)
+- Display Processor Activity Instrumentation CPACF counters (#2111013)
+- Transparent DASD PPRC (Peer-to-Peer Remote Copy) handling (#2126618)
+- zipl: Add secure boot trailer (#2142884)
+- Resolves: #2110312 #2043851 #2043852 #2043858 #2111013 #2126618 #2142884
+
 * Fri Aug 05 2022 Dan Horák <dhorak@redhat.com> - 2:2.22.0-2
 - zipl: Add missing check for a nullpointer (#2113976)
 - Resolves: #2113976
