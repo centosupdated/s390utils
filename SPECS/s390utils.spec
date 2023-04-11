@@ -10,7 +10,7 @@
 Name:           s390utils
 Summary:        Utilities and daemons for IBM z Systems
 Version:        2.22.0
-Release:        2%{?dist}
+Release:        2%{?dist}.1
 Epoch:          2
 License:        MIT
 ExclusiveArch:  s390 s390x
@@ -903,6 +903,10 @@ User-space development files for the s390/s390x architecture.
 
 
 %changelog
+* Thu Dec 08 2022 Dan Horák <dhorak@redhat.com> - 2:2.22.0-2.1
+- zipl: Add secure boot trailer (#2151818)
+- Resolves: #2151818
+
 * Thu Aug 04 2022 Dan Horák <dhorak@redhat.com> - 2:2.22.0-2
 - zipl: Add missing check for a nullpointer (#2113884)
 - Resolves: #2113884
