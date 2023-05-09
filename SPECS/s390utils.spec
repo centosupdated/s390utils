@@ -9,8 +9,8 @@
 
 Name:           s390utils
 Summary:        Utilities and daemons for IBM z Systems
-Version:        2.22.0
-Release:        2%{?dist}.1
+Version:        2.25.0
+Release:        4%{?dist}
 Epoch:          2
 License:        MIT
 ExclusiveArch:  s390 s390x
@@ -37,8 +37,8 @@ Source25:       91-zipl.install
 Patch0:         s390-tools-zipl-invert-script-options.patch
 Patch1:         s390-tools-zipl-blscfg-rpm-nvr-sort.patch
 
-# backported fixes
-Patch100:       s390utils-%{version}-rhel.patch
+# upstream fixes/updates
+Patch100:       s390utils-%%{version}-rhel.patch
 
 Requires:       s390utils-core = %{epoch}:%{version}-%{release}
 Requires:       s390utils-base = %{epoch}:%{version}-%{release}
@@ -66,6 +66,7 @@ be used together with the zSeries (s390) Linux kernel and device drivers.
 %patch0 -p1 -b .zipl-invert-script-options
 %patch1 -p1 -b .blscfg-rpm-nvr-sort
 
+# upstream fixes/updates
 %patch100 -p1
 
 # drop -Werror from genprotimg to allow building with GCC 12
@@ -84,7 +85,6 @@ make \
 %endif
         NO_PIE_LDFLAGS="" \
         BINDIR=/usr/sbin \
-        UDEVRUNDIR=/run/udev \
         DISTRELEASE=%{release} \
         V=1
 
@@ -98,7 +98,6 @@ make install \
         DESTDIR=%{buildroot} \
         BINDIR=/usr/sbin \
         SYSTEMDSYSTEMUNITDIR=%{_unitdir} \
-        UDEVRUNDIR=/run/udev \
         DISTRELEASE=%{release} \
         V=1
 
@@ -277,7 +276,6 @@ BuildRequires:  json-c-devel
 BuildRequires:  rpm-devel
 BuildRequires:  glib2-devel
 BuildRequires:  libxml2-devel
-BuildRequires:  liblockfile-devel
 
 
 %description base
@@ -488,6 +486,11 @@ getent group zkeyadm > /dev/null || groupadd -r zkeyadm
 %config(noreplace) %{_sysconfdir}/sysconfig/dumpconf
 %{_sysconfdir}/mdevctl.d/*
 /usr/lib/dracut/modules.d/99ngdump/
+# own the mdevctl dirs until new release is available
+%dir /usr/lib/mdevctl
+%dir /usr/lib/mdevctl/scripts.d
+%dir /usr/lib/mdevctl/scripts.d/callouts
+/usr/lib/mdevctl/scripts.d/callouts/ap-check
 /lib/s390-tools/dumpconf
 /lib/s390-tools/lsznet.raw
 %dir /lib/s390-tools/zfcpdump
@@ -816,6 +819,7 @@ Requires(preun): systemd
 Requires(postun): systemd
 Requires(pre): shadow-utils
 BuildRequires: systemd
+BuildRequires: systemd-devel
 
 %description cpacfstatsd
 The cpacfstats tools provide a client/server application set to monitor
@@ -903,9 +907,33 @@ User-space development files for the s390/s390x architecture.
 
 
 %changelog
-* Thu Dec 08 2022 Dan Horák <dhorak@redhat.com> - 2:2.22.0-2.1
-- zipl: Add secure boot trailer (#2151818)
-- Resolves: #2151818
+* Thu Feb 02 2023 Dan Horák <dhorak@redhat.com> - 2:2.25.0-4
+- zkey: Support EP11 host library version 4 (#2165812)
+- Resolves: #2165812
+
+* Wed Jan 25 2023 Dan Horák <dhorak@redhat.com> - 2:2.25.0-3
+- revert the last change
+- Related: #2161740
+
+* Thu Jan 19 2023 Dan Horák <dhorak@redhat.com> - 2:2.25.0-2
+- update kernel install script to write /etc/kernel/cmdline (#2161740)
+- Resolves: #2161740
+
+* Tue Dec 13 2022 Dan Horák <dhorak@redhat.com> - 2:2.25.0-1
+- rebased to 2.25.0 (#2110310)
+- zipl: Support for Secure Boot IPL and Dump from ECKD DASD (#2044200)
+- zipl: Add secure boot trailer (#2142883)
+- Resolves: #2110310 #2044200 #2142883
+
+* Thu Nov 24 2022 Dan Horák <dhorak@redhat.com> - 2:2.24.0-1
+- rebased to 2.24.0 (#2110310)
+- KVM: Tool to process encrypted Secure Execution guest dumps (#2044198)
+- zdev: Site-aware device configuration (#2044202)
+- Support IBM z16 Processor-Activity-Instrumentation Facility (#2110298)
+- Transparent DASD PPRC (Peer-to-Peer Remote Copy) handling (#2126617)
+- Support IBM z16 Processor Activity Instrumentation Extension 1 (#2127435)
+- Display Processor Activity Instrumentation CPACF counters (#2111012)
+- Resolves: #2110310 #2044198 #2044202 #2110298 #2126617 #2127435 #2111012
 
 * Thu Aug 04 2022 Dan Horák <dhorak@redhat.com> - 2:2.22.0-2
 - zipl: Add missing check for a nullpointer (#2113884)
