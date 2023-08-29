@@ -5,7 +5,7 @@ Name:           s390utils
 Summary:        Utilities and daemons for IBM z Systems
 Group:          System Environment/Base
 Version:        1.23.0
-Release:        49%{?dist}
+Release:        50%{?dist}
 Epoch:          2
 License:        GPLv2 and GPLv2+ and CPL
 ExclusiveArch:  s390 s390x
@@ -810,7 +810,11 @@ User-space development files for the s390/s390x architecture.
 
 
 %changelog
-* Thu Apr 16 2020 Dan Horák <dhorak@redhat.com> - 2:1.23.0-49
+* Fri Mar 31 2023 Dan Horák <dhorak@redhat.com> - 2:1.23.0-50
+- ziomon: failure when a disk with PQual=1 and Device_type=0 is present (#2178802)
+- Resolves: #2178802
+
+* Fri Nov 12 2021 Dan Horák <dhorak@redhat.com> - 2:1.23.0-49
 - dbginfo.sh: Collect /proc/kallsyms, issue additional commands (#1972709)
 - zipl/boot: Always clear COMMAND_LINE_EXTRA region (#2015429)
 - vmcp: Change sequence of failed exit (#1858868)
